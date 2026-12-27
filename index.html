@@ -1,0 +1,2400 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三軍總醫院 腎臟內科工作手冊 · 重點總結 Ver.2022.09</title>
+<style>
+:root{
+  --ink:#0b3c3a; --teal:#0f6e6b; --teal-soft:#e3f1ef; --teal-line:#9cc8c3;
+  --red:#c9403f; --red-soft:#fbe9e7; --amber:#d98a1f; --amber-soft:#fdf3e0;
+  --blue:#2e6fd8; --blue-soft:#e8f0fc; --violet:#7c5cbf; --violet-soft:#f0ebfa;
+  --green:#2e9e6b; --green-soft:#e5f5ec;
+  --paper:#f6f4ee; --card:#ffffff; --line:#dcd8cc; --mut:#6b7a77; --scrim:rgba(11,60,58,.55);
+  --side-w:288px; --top-h:60px;
+  --shadow:0 1px 2px rgba(11,60,58,.06),0 8px 24px -12px rgba(11,60,58,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--top-h) + 16px)}
+body{
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;
+  background:
+    radial-gradient(1100px 500px at 85% -100px, rgba(15,110,107,.08), transparent 60%),
+    radial-gradient(900px 420px at -10% 30%, rgba(217,138,31,.06), transparent 55%),
+    var(--paper);
+  color:var(--ink); line-height:1.75; font-size:15.5px;
+}
+::selection{background:var(--teal);color:#fff}
+/* ---------- scrollbars ---------- */
+*{scrollbar-width:thin;scrollbar-color:var(--teal-line) transparent}
+*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-track{background:transparent}
+*::-webkit-scrollbar-thumb{background:linear-gradient(var(--teal-line),#7fb5af);border-radius:8px;border:2px solid var(--paper)}
+*::-webkit-scrollbar-thumb:hover{background:var(--teal)}
+/* ---------- top bar ---------- */
+#topbar{
+  position:fixed;inset:0 0 auto 0;height:var(--top-h);z-index:60;
+  display:flex;align-items:center;gap:14px;padding:0 18px;
+  background:rgba(246,244,238,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+#burger{display:none;background:none;border:1px solid var(--line);border-radius:8px;width:38px;height:38px;cursor:pointer;color:var(--teal);font-size:18px;line-height:1}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand .logo{width:34px;height:34px;flex:none;border-radius:9px;background:linear-gradient(135deg,var(--teal),#14958f);display:grid;place-items:center;box-shadow:var(--shadow)}
+.brand .logo svg{width:22px;height:22px}
+.brand b{font-size:15px;letter-spacing:.02em;white-space:nowrap}
+.brand small{display:block;font-size:11px;color:var(--mut);letter-spacing:.08em;white-space:nowrap}
+#topnav{display:flex;gap:4px;margin-left:auto;align-items:center}
+#topnav a{font-size:12.5px;color:var(--teal);text-decoration:none;padding:6px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+#topnav a:hover{background:var(--teal-soft);border-color:var(--teal-line)}
+#progress{position:fixed;top:var(--top-h);left:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--amber),var(--red));width:0;z-index:61;transition:width .1s linear}
+/* ---------- sidebar ---------- */
+#sidebar{
+  position:fixed;top:var(--top-h);left:0;bottom:0;width:var(--side-w);z-index:55;
+  border-right:1px solid var(--line);background:rgba(255,255,255,.72);backdrop-filter:blur(8px);
+  display:flex;flex-direction:column;
+}
+#navsearch{padding:14px 14px 8px}
+#navsearch input{
+  width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:13.5px;
+  background:#fff;color:var(--ink);outline:none;transition:border .15s, box-shadow .15s;
+}
+#navsearch input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,110,107,.15)}
+#navlist{overflow-y:auto;padding:4px 10px 24px;flex:1}
+#navlist a{
+  display:flex;align-items:baseline;gap:9px;padding:6.5px 10px;border-radius:9px;text-decoration:none;
+  color:var(--ink);font-size:13px;line-height:1.45;border-left:3px solid transparent;
+}
+#navlist a .no{font-size:10.5px;color:var(--mut);font-variant-numeric:tabular-nums;min-width:20px}
+#navlist a .dot{width:7px;height:7px;border-radius:50%;flex:none;align-self:center}
+#navlist a:hover{background:var(--teal-soft)}
+#navlist a.on{background:var(--teal-soft);border-left-color:var(--teal);font-weight:600;color:var(--teal)}
+#navlist .empty{padding:16px 12px;color:var(--mut);font-size:13px;display:none}
+#sidefoot{padding:10px 16px;border-top:1px solid var(--line);font-size:11px;color:var(--mut)}
+#scrim{display:none;position:fixed;inset:0;background:var(--scrim);z-index:54}
+/* ---------- layout ---------- */
+main{margin-left:var(--side-w);padding:calc(var(--top-h) + 26px) 34px 90px;max-width:calc(var(--side-w) + 1060px)}
+section.topic{margin:0 0 54px;opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+section.topic.vis{opacity:1;transform:none}
+/* ---------- hero ---------- */
+#hero{
+  position:relative;border-radius:20px;overflow:hidden;margin-bottom:46px;color:#eafaf6;
+  background:linear-gradient(130deg,#0b3c3a 0%,#0f6e6b 46%,#177f74 72%,#b4741d 130%);
+  padding:44px 42px 38px;box-shadow:var(--shadow);
+}
+#hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(600px 260px at 90% 0%,rgba(255,255,255,.14),transparent 60%),
+  repeating-linear-gradient(115deg,transparent 0 26px,rgba(255,255,255,.03) 26px 27px)}
+#hero>*{position:relative}
+#hero .kicker{font-size:12px;letter-spacing:.28em;color:#ffd9a0;text-transform:uppercase}
+#hero h1{font-size:clamp(26px,4vw,40px);line-height:1.3;margin:10px 0 6px;font-weight:800}
+#hero p.sub{color:#cfe8e2;font-size:14.5px;max-width:760px}
+#herostats{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+#herostats .st{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:10px 16px;min-width:118px}
+#herostats .st b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+#herostats .st span{font-size:11.5px;color:#bfe0da;letter-spacing:.05em}
+#herojump{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+#herojump a{font-size:12.5px;text-decoration:none;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:6px 13px;border-radius:999px;transition:background .15s}
+#herojump a:hover{background:rgba(255,255,255,.28)}
+/* ---------- section headers ---------- */
+.thead{display:flex;align-items:center;gap:14px;margin-bottom:6px;flex-wrap:wrap}
+.thead .num{
+  font-size:13px;font-weight:800;color:#fff;background:var(--teal);border-radius:10px;
+  min-width:40px;height:40px;display:grid;place-items:center;padding:0 8px;box-shadow:var(--shadow);
+  font-variant-numeric:tabular-nums;
+}
+.thead h2{font-size:clamp(20px,2.6vw,26px);font-weight:800;letter-spacing:.01em}
+.chip{font-size:11px;padding:3px 11px;border-radius:999px;font-weight:600;letter-spacing:.06em;border:1px solid}
+.chip.admin{color:var(--teal);background:var(--teal-soft);border-color:var(--teal-line)}
+.chip.urgent{color:var(--red);background:var(--red-soft);border-color:#eec3c0}
+.chip.lyte{color:var(--blue);background:var(--blue-soft);border-color:#c3d5f2}
+.chip.gn{color:var(--violet);background:var(--violet-soft);border-color:#d6c9ef}
+.chip.dial{color:#a06414;background:var(--amber-soft);border-color:#ecd3a8}
+.chip.tox{color:var(--green);background:var(--green-soft);border-color:#bfe4cf}
+.tsub{color:var(--mut);font-size:13px;margin-bottom:18px}
+/* ---------- cards & content ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:14px 0;box-shadow:var(--shadow)}
+.card h3{font-size:16.5px;font-weight:800;color:var(--teal);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.card h3::before{content:"";width:8px;height:8px;border-radius:2px;background:linear-gradient(135deg,var(--teal),var(--amber));flex:none;transform:rotate(45deg)}
+.card h4{font-size:14px;font-weight:700;margin:14px 0 6px;color:var(--ink)}
+.card ul,.card ol{padding-left:22px;margin:6px 0}
+.card li{margin:4px 0}
+.card p{margin:6px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid2>*,.grid3>*{min-width:0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:1100px){.grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+b.k{color:var(--teal)}
+.num-hi{font-weight:700;color:var(--red);font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 9px;border-radius:6px;margin-right:4px}
+.tag.red{background:var(--red-soft);color:var(--red)}
+.tag.blue{background:var(--blue-soft);color:var(--blue)}
+.tag.green{background:var(--green-soft);color:var(--green)}
+.tag.amber{background:var(--amber-soft);color:#a06414}
+.tag.violet{background:var(--violet-soft);color:var(--violet)}
+/* callouts */
+.note{border-left:4px solid var(--amber);background:linear-gradient(90deg,var(--amber-soft),#fff 70%);border-radius:0 12px 12px 0;padding:12px 18px;margin:12px 0;font-size:14px}
+.note .who{font-size:11.5px;font-weight:800;color:#a06414;letter-spacing:.1em;display:block;margin-bottom:2px}
+.danger{border-left:4px solid var(--red);background:linear-gradient(90deg,var(--red-soft),#fff 70%);border-radius:0 12px 12px 0;padding:12px 18px;margin:12px 0;font-size:14px}
+.danger .who{font-size:11.5px;font-weight:800;color:var(--red);letter-spacing:.1em;display:block;margin-bottom:2px}
+.info{border-left:4px solid var(--blue);background:linear-gradient(90deg,var(--blue-soft),#fff 70%);border-radius:0 12px 12px 0;padding:12px 18px;margin:12px 0;font-size:14px}
+.info .who{font-size:11.5px;font-weight:800;color:var(--blue);letter-spacing:.1em;display:block;margin-bottom:2px}
+/* formula */
+.formula{font-family:"Cambria Math",Georgia,serif;background:var(--teal-soft);border:1px dashed var(--teal-line);border-radius:10px;padding:10px 16px;margin:8px 0;font-size:15px;overflow-x:auto;white-space:nowrap}
+.formula i{color:var(--teal)}
+/* tables */
+.tblwrap{overflow-x:auto;margin:10px 0;border-radius:12px;border:1px solid var(--line)}
+table.tbl{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;min-width:560px}
+table.tbl th{background:linear-gradient(180deg,#11726e,#0f6460);color:#fff;padding:9px 12px;text-align:left;font-weight:700;font-size:12.5px;letter-spacing:.03em;white-space:nowrap}
+table.tbl td{padding:8px 12px;border-top:1px solid #ece8dd;vertical-align:top}
+table.tbl tr:nth-child(even) td{background:#faf8f2}
+table.tbl tr:hover td{background:var(--teal-soft)}
+table.tbl td.hl{color:var(--red);font-weight:700}
+table.tbl td b{color:var(--teal)}
+/* flow figure */
+figure.flowfig{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:16px 0;box-shadow:var(--shadow);overflow:hidden}
+figure.flowfig .fhead{display:flex;align-items:center;gap:10px;padding:13px 20px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,var(--teal-soft),#fff)}
+figure.flowfig .fhead .ft{font-weight:800;font-size:14.5px;color:var(--teal)}
+figure.flowfig .fhead .fbtns{margin-left:auto;display:flex;gap:6px}
+.fbtn{font:inherit;font-size:11.5px;font-weight:600;color:var(--teal);background:#fff;border:1px solid var(--teal-line);border-radius:8px;padding:4px 11px;cursor:pointer;transition:all .15s}
+.fbtn:hover{background:var(--teal);color:#fff}
+.fbody{padding:16px 14px;overflow-x:auto}
+.fbody svg{display:block;margin:0 auto;max-width:100%;height:auto}
+figcaption{font-size:12px;color:var(--mut);padding:0 20px 14px}
+/* calculator */
+.calc{border:1px solid var(--teal-line);border-radius:16px;background:linear-gradient(160deg,#fff, #f2faf8);padding:20px 22px;margin:16px 0;box-shadow:var(--shadow)}
+.calc .ctitle{display:flex;align-items:center;gap:9px;font-weight:800;color:var(--teal);font-size:15.5px;margin-bottom:4px}
+.calc .ctitle .cicon{width:26px;height:26px;border-radius:8px;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:13px;flex:none}
+.calc .cdesc{font-size:12.5px;color:var(--mut);margin-bottom:12px}
+.crow{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0}
+.cfield{display:flex;flex-direction:column;gap:3px;min-width:120px;flex:1}
+.cfield label{font-size:12px;font-weight:700;color:var(--ink)}
+.cfield input,.cfield select{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);outline:none;width:100%}
+.cfield input:focus,.cfield select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,110,107,.14)}
+.cchecks{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.cchecks label{display:flex;align-items:center;gap:6px;font-size:13px;background:#fff;border:1px solid var(--line);padding:6px 12px;border-radius:999px;cursor:pointer;user-select:none;transition:all .15s}
+.cchecks label:has(input:checked){background:var(--teal-soft);border-color:var(--teal);color:var(--teal);font-weight:700}
+.cchecks input{accent-color:var(--teal)}
+.cout{margin-top:12px;border-radius:12px;padding:14px 18px;background:var(--ink);color:#eafaf6;display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center}
+.cout .big{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+.cout .lbl{font-size:11px;color:#9fc4be;letter-spacing:.08em;display:block}
+.cout .verdict{margin-left:auto;font-size:13.5px;font-weight:700;padding:7px 15px;border-radius:999px;text-align:center}
+.verdict.ok{background:rgba(46,158,107,.25);color:#7fe0b0;border:1px solid rgba(46,158,107,.6)}
+.verdict.warn{background:rgba(217,138,31,.25);color:#ffcf87;border:1px solid rgba(217,138,31,.6)}
+.verdict.bad{background:rgba(201,64,63,.3);color:#ff9d97;border:1px solid rgba(201,64,63,.65)}
+.verdict.na{background:rgba(255,255,255,.1);color:#9fc4be;border:1px solid rgba(255,255,255,.2)}
+.cnote{font-size:11.5px;color:var(--mut);margin-top:8px}
+/* pill list */
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pills span{font-size:12.5px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 13px}
+.pills span.hot{border-color:#eec3c0;background:var(--red-soft);color:var(--red);font-weight:700}
+/* steps */
+.steps{counter-reset:st;list-style:none;padding:0!important}
+.steps li{counter-increment:st;position:relative;padding:8px 0 8px 46px;border-bottom:1px dashed #e7e3d6}
+.steps li:last-child{border-bottom:none}
+.steps li::before{content:counter(st);position:absolute;left:0;top:9px;width:30px;height:30px;border-radius:50%;background:var(--teal-soft);border:1.5px solid var(--teal);color:var(--teal);font-weight:800;font-size:13px;display:grid;place-items:center}
+/* phone grid */
+.phones{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:10px 0}
+.phones .ph{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.phones .ph b{display:block;font-size:12.5px;color:var(--mut);font-weight:600}
+.phones .ph span{font-size:17px;font-weight:800;color:var(--teal);font-variant-numeric:tabular-nums;letter-spacing:.03em}
+/* modal */
+#modal{display:none;position:fixed;inset:0;z-index:80;background:var(--scrim);backdrop-filter:blur(4px);padding:30px;overflow:auto}
+#modal.open{display:block}
+#modalbox{background:#fff;border-radius:16px;max-width:1400px;margin:20px auto;padding:20px 24px;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+#modalbox .mhead{display:flex;align-items:center;margin-bottom:10px}
+#modalbox .mhead b{font-size:16px;color:var(--teal)}
+#modalclose{margin-left:auto;background:var(--red-soft);color:var(--red);border:1px solid #eec3c0;border-radius:9px;padding:5px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+#modalbody{overflow:auto}
+#modalbody svg{min-width:900px;width:100%;height:auto}
+/* back to top */
+#totop{position:fixed;right:22px;bottom:22px;z-index:50;width:44px;height:44px;border-radius:50%;border:none;background:var(--teal);color:#fff;font-size:18px;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s}
+#totop.show{opacity:1;pointer-events:auto}
+footer{margin-left:var(--side-w);padding:26px 34px 46px;color:var(--mut);font-size:12.5px;border-top:1px solid var(--line)}
+/* responsive */
+@media(max-width:960px){
+  #sidebar{transform:translateX(-100%);transition:transform .25s ease;width:min(320px,84vw)}
+  #sidebar.open{transform:none}
+  #scrim.show{display:block}
+  #burger{display:block}
+  main,footer{margin-left:0;padding-left:18px;padding-right:18px}
+  #topnav{display:none}
+  #hero{padding:30px 24px}
+  .brand small{display:none}
+}
+@media print{
+  #topbar,#sidebar,#totop,#progress,.fbtns,#herojump{display:none!important}
+  main,footer{margin:0;max-width:none}
+  section.topic{opacity:1;transform:none;break-inside:avoid-page}
+}
+</style>
+</head>
+<body>
+<header id="topbar">
+  <button id="burger" aria-label="開啟目錄">☰</button>
+  <div class="brand">
+    <div class="logo"><svg viewBox="0 0 24 24" fill="none"><path d="M9.5 3.5C6 3.5 3.5 7 3.5 12s2.5 8.5 6 8.5c2.2 0 3.2-1.6 3.2-3.2 0-2-1.6-2.6-1.6-5.3s1.6-3.3 1.6-5.3c0-1.6-1-3.2-3.2-3.2Z" fill="#fff" opacity=".95"/><path d="M14.5 3.5c3.5 0 6 3.5 6 8.5s-2.5 8.5-6 8.5c-2.2 0-3.2-1.6-3.2-3.2 0-2 1.6-2.6 1.6-5.3s-1.6-3.3-1.6-5.3c0-1.6 1-3.2 3.2-3.2Z" fill="#ffd9a0"/></svg></div>
+    <div><b>腎臟內科工作手冊 · 重點總結</b><small>三軍總醫院 NEPHROLOGY · Ver. 2022.09</small></div>
+  </div>
+  <nav id="topnav">
+    <a href="#t05">急症流程</a><a href="#t08">低血鉀</a><a href="#t14">透析時機</a><a href="#t16">酸中毒</a><a href="#t29">圖表總覽</a><a href="#t31">移植</a>
+  </nav>
+</header>
+<div id="progress"></div>
+<div id="scrim"></div>
+<aside id="sidebar">
+  <div id="navsearch"><input id="navq" type="search" placeholder="搜尋專題…（如：低血鉀、TMA、腹膜炎）" autocomplete="off"></div>
+  <nav id="navlist"><div class="empty">找不到符合的專題</div></nav>
+  <div id="sidefoot">依原手冊目錄順序排列 · 33 個專題<br>本頁為教學整理，臨床處置請依主治醫師指示</div>
+</aside>
+<main>
+<div id="hero">
+  <div class="kicker">TRI-SERVICE GENERAL HOSPITAL · DIVISION OF NEPHROLOGY</div>
+  <h1>腎臟內科工作手冊<br>全書重點總結與流程圖重繪</h1>
+  <p class="sub">涵蓋原手冊 33 個專題：科務規範、健保用藥、急症處置（中暑／橫紋肌溶解／低血鉀麻痺）、電解質與酸鹼鑑別診斷、腎絲球疾病、透析與血漿置換、毒理學、腎臟移植與 CKD 營養。所有重要流程圖均以向量重繪，並附上線互動計算工具（透析時機評分、eGFR、離子排除分率、酸鹼判讀、血鈉矯正、nPCR）。</p>
+  <div id="herostats">
+    <div class="st"><b>33</b><span>專題完整收錄</span></div>
+    <div class="st"><b>20+</b><span>流程圖向量重繪</span></div>
+    <div class="st"><b>6</b><span>互動計算工具</span></div>
+    <div class="st"><b>177</b><span>原手冊頁數</span></div>
+  </div>
+  <div id="herojump">
+    <a href="#t05">中暑處置流程</a><a href="#t07">低血鉀麻痺流程</a><a href="#t10">水分禁斷檢查</a><a href="#t12">TMA 鑑別</a><a href="#t14">血液透析時機評分</a><a href="#t21">CAPD 腹膜炎</a><a href="#t23">急性腎衰竭</a><a href="#t29">低血鈉／高血鉀圖表</a>
+  </div>
+</div>
+<!-- ═══════════ 01 一般工作說明 ═══════════ -->
+<section class="topic" id="t01" data-title="腎臟內科一般工作說明" data-cat="admin">
+  <div class="thead"><span class="num">01</span><h2>腎臟內科一般工作說明</h2><span class="chip admin">科務行政</span></div>
+  <p class="tsub">晨會與教學時程、值班與照顧床數規範、尿毒症與腎病症候群收案要點、科內聯絡電話。</p>
+  <div class="grid2">
+    <div class="card"><h3>教學與會議時程</h3>
+      <ul>
+        <li><b class="k">週一 07:30</b> 晨間教學（吳家兆主任）；<b class="k">週四 10:00</b> 晨間教學（楊松昇主任）— I2(AR) 事先聯絡。</li>
+        <li><b class="k">週一、三 12:15</b> 林石化院長教學（32 病房第二護理站），帶交班手冊並準備問題；I2 做會議紀錄與簽名檔。</li>
+        <li><b class="k">週二、五 07:30</b> 內科部會議；<b class="k">週二 14:00</b>（207 會議室）、<b class="k">週四 07:30</b>（208 會議室）科內會議，全體醫師準時參加。</li>
+        <li>每月<b>第一個週二</b>：死亡暨併發症討論會（M&amp;M）；<b>第一個週四</b>：實證醫學會議（須完成 PICO、文獻搜尋、分析與病患應用）。</li>
+        <li>其餘週四：特殊病例討論會（實習醫學生整理病史、住院醫師文獻搜尋，報告前須與住院及主治醫師討論）；<b>最後一週全英文報告</b>。</li>
+        <li>每月<b>最後一週週四 12:30</b> 病理討論會（病理部會議室，備便當）。客座許輝吉教授常問實習生：先學會判讀<b>超音波、urine analysis 與初步 lab data</b>。</li>
+        <li>會議記錄次月交班後一週內上傳 <b class="k">CTMS</b>，內容須有中文問答、勿偏離主題，不合格退件。</li>
+      </ul>
+    </div>
+    <div class="card"><h3>值班與病人照顧規範</h3>
+      <ul>
+        <li><span class="tag red">科部重點</span>務必<b>出院前一天開立出院醫囑</b>！</li>
+        <li><b>值班後隔日實習不接新病人</b>：不參與新入住病人一切醫療照護；若被要求處理，按規定直接拒絕。</li>
+        <li>實習醫學生照顧上限 <span class="num-hi">10 床</span>；超過由另一位實習醫學生分擔，再超過請 NP 協助。</li>
+        <li>前晚值班者可自行決定是否參加隔天晨會（不強迫），但 I2(AR) 須維持開會紀律與人數。</li>
+        <li>本科學習目標：工作安全、醫學倫理與法律、本科訓練計畫目標。</li>
+      </ul>
+      <h4>尿毒症（Uremia）照護要點</h4>
+      <ul>
+        <li>需血液透析者<b>盡快聯絡洗腎室安排</b>；輸血建議在病房完成（洗腎室輸血 AK 易 clot，非禁忌但緊急才用）。</li>
+        <li>急診尿毒症病人透析前應測血液及生化；新收案者下次洗腎前抽 BUN/Cr，依尿量與數值決定是否續洗（一般 <span class="num-hi">Cr &gt; 6 mg/dL</span> 可能要繼續透析）。長期透析者<b>勿在透析後採血</b>。</li>
+        <li><b>第一次血液透析</b>必驗：ABO/RH typing、Hepatitis B/C markers、EKG、CXR、intact PTH、SI/TIBC、Ferritin、(anti-HIV)。</li>
+        <li>申請腹部超音波應註明<b>測量 kidney size</b> → ESRD 申請重大傷病使用。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card"><h3>腎病症候群（Nephrotic syndrome）收案檢查</h3>
+    <div class="grid2">
+      <div>
+        <h4>尿液</h4>
+        <ul><li>收 <b>24 小時尿液</b>（Ccr、DPL）。</li><li>第一次 spot urine：Na、K、Cl、UUN、Cr、protein、osmolality、Ca、Mg、inorganic phosphate、uric acid；抽血 SMA。</li></ul>
+      </div>
+      <div>
+        <h4>血液（基本）</h4>
+        <ul><li>CBC、E-8、CRP、PT/PTT、D-dimer、ANA、ESR、anti-dsDNA、C3/C4、IgX(G,A,D,E,M)、RF、RPR-VDRL/TPHA、Hepatitis B/C markers、Tumor markers（CEA、CA-199、AFP、SCC）、LDH。</li>
+        <li>依症狀加測：ASOT、cANCA/pANCA（anti-MPO/PR3）、anti-GBM、cryoglobulin、anti-thrombin III、FDP、fibrinogen、anti-HIV、血尿 kappa/lambda light chain、血尿蛋白電泳。</li></ul>
+      </div>
+    </div>
+    <div class="danger"><span class="who">腎臟切片前</span>停用抗凝血劑，測 CBC、PT/PTT；病人填寫同意書（表單至腎臟科辦公室領取）；病理申請單<b>務必打臨床診斷</b>（含相關症狀與檢查結果）；檢體<b>立刻送病理科</b>。林校長病人記得 call 19188 實驗室多留一管。</div>
+  </div>
+  <div class="card"><h3>科內聯絡電話</h3>
+    <div class="phones">
+      <div class="ph"><b>腎臟內科辦公室</b><span>87927213 ／ 88099</span></div>
+      <div class="ph"><b>辦公室傳真</b><span>87927134</span></div>
+      <div class="ph"><b>血液透析室</b><span>87927322 ／ 88100</span></div>
+      <div class="ph"><b>值班透析醫師</b><span>24466</span></div>
+      <div class="ph"><b>值班腹膜透析護理員</b><span>24212</span></div>
+      <div class="ph"><b>松山透析室</b><span>671405</span></div>
+      <div class="ph"><b>基隆透析室</b><span>79851</span></div>
+      <div class="ph"><b>腎臟科實驗室（國防 7 樓）</b><span>19065 ／ 19089</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 02 特別醫療技術 ═══════════ -->
+<section class="topic" id="t02" data-title="腎臟內科特別醫療技術" data-cat="admin">
+  <div class="thead"><span class="num">02</span><h2>腎臟內科特別醫療技術</h2><span class="chip admin">科務行政</span></div>
+  <p class="tsub">雙腔靜脈導管置放術與超音波導引腎臟切片。操作前住院醫師必填 Procedure Note（progress note 套餐內有）。</p>
+  <div class="grid2">
+    <div class="card"><h3>雙腔靜脈導管置放術</h3>
+      <ol class="steps">
+        <li>術前抽血評估凝血功能（CBC、PT/PTT）。</li>
+        <li>術前<b>不須禁食</b>。</li>
+        <li>平躺，醫師無菌消毒及鋪單（32 病房為 Bundle care 示範病房，可行 sono-guided puncture）。</li>
+        <li>入針處局部麻醉後以 <b>Seldinger technique</b> 置放；可放置處：股靜脈、內頸靜脈、鎖骨下靜脈。</li>
+        <li>移除導管時確實<b>加壓止血</b>、收 tip culture，視情況使用沙袋。</li>
+      </ol>
+      <div class="danger"><span class="who">安全提醒</span>執行過程如有不順，<b>立即撤針並聯絡腎臟科總醫師</b>。</div>
+      <div class="info"><span class="who">股靜脈定位口訣 NAVY</span>由外而內：<b>N</b>erve（神經）→ <b>A</b>rtery（動脈）→ <b>V</b>ein（靜脈）→ <b>Y</b>（inguinal region 空區）。打靜脈在動脈搏動<b>內側</b>。</div>
+    </div>
+    <div class="card"><h3>超音波導引腎臟切片</h3>
+      <p>會診放射科吳清俊／高浩倫醫師。</p>
+      <ol class="steps">
+        <li>檢查前抽血評估凝血功能；術前不需禁食。</li>
+        <li>側躺，局部清潔消毒、鋪無菌布單。</li>
+        <li>超音波探頭定位腎臟位置與入針方位。</li>
+        <li>局部麻醉後，切片針經皮下置入側腹部取出小塊腎臟組織，紗布壓迫止血。</li>
+        <li>術後追蹤 <b>Hgb</b>；若劇烈腹痛，<b>聯絡總醫師及主治醫師</b>。</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 03 健保藥物 ═══════════ -->
+<section class="topic" id="t03" data-title="健保藥物使用須知" data-cat="admin">
+  <div class="thead"><span class="num">03</span><h2>健保藥物使用須知</h2><span class="chip admin">科務行政</span><span class="chip dial">透析用藥</span></div>
+  <p class="tsub">EPO、鐵劑、活性維生素 D、磷結合劑、擬鈣製劑之健保規範與劑量原則。</p>
+  <div class="card"><h3>1. Erythropoietin（EPO）</h3>
+    <div class="pills"><span>短效 Eprex / Recormon（每週 3 次）</span><span>中效 NESP（每週 1 次）</span><span>長效 Mircera（每月 1 次）</span></div>
+    <ul>
+      <li><b>給付條件</b>：末期腎臟病透析病人 Hgb &lt; <span class="num-hi">9 g/dL</span>；或 CKD 第五期（eGFR &lt; 15、Cr &gt; 6 mg/dL）且 Hgb &lt; 9 g/dL。</li>
+      <li>使用前評估<b>體內鐵儲存</b>，每 3–6 個月追蹤：Hb &lt; 8 g/dL 且 ferritin &lt; 100（非透析）或 &lt; 200 mg/dL（透析）代表儲存不足；TSAT 正常 20–45%，&lt; 20% 可能缺鐵。</li>
+      <li>須排除 B12／葉酸缺乏、腸胃道出血、感染發炎。住院中感染或出血性貧血→<b>暫停 EPO 改輸血</b>；出現抗體致純紅血球再生不良（PRCA）→ 停用所有 ESA。</li>
+      <li>小劑量開始，<b>Hb 目標 10 g/dL</b>；達標穩定 1–2 個月後逐次減量求最低維持劑量。反應不良時劑量<b>不超過起始或原穩定劑量 2 倍</b>。</li>
+      <li><span class="tag red">立即暫停</span>Hgb &gt; <span class="num-hi">11 g/dL</span>；或治療第 6–8 週 Hb 上升未達 1 g/dL。</li>
+      <li>每月劑量上限：<b>20,000 U</b>（Eprex/Recormon）或 <b>100 mcg</b>（Aranesp/Mircera）；超量須附臨床資料與理由。</li>
+      <li>監測 Hgb：透析（HD/CAPD）<b>每月</b>；未透析<b>至少每 3 個月</b>；初次使用治療後 6–8 週。</li>
+      <li>未透析病人：病房直接開立 EPO 施打（不用自費）；已透析病人：開<b>自備醫囑</b>並聯絡洗腎室種類劑量頻率，由血透室領藥施打（含於透析總額）。攜回至多兩週。</li>
+    </ul>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>2. 鐵劑</h3>
+      <ul>
+        <li>洗腎室每 3 個月測 Ferritin/TIBC。</li>
+        <li><b>絕對適應症</b>：TSAT &lt; 20% 且 ferritin &lt; 100；<b>相對適應症</b>：TSAT 20–50% 或 ferritin 100–200。</li>
+        <li>Fe-back 使用前做 <b>allergy test</b>；100 mg in 100 mL N/S TIW while HD（收針前）或 50 mg TIW，共 10 次（total 1 g 或 0.5 g）；一年 1–2 輪。過敏改用 <b>Sucrofer</b> 100 mg in 100 mL N/S。</li>
+        <li>安全上限：每月 <span class="num-hi">≤ 200 mg</span>（可 100 mg Q2W 或 50 mg QW × 4 月）。</li>
+        <li>2015 台灣 CKD 指引：ferritin &lt; 300 ng/mL、TSAT &lt; 30% 即可用鐵；2012 KDIGO：TSAT &lt; 30% 且 ferritin &lt; 500 ng/mL 時口服或 IV 鐵劑 1–3 月。</li>
+        <li>教科書目標：HD ferritin &gt; 200、TSAT &gt; 20%、CHr &gt; 29 pg/cell；PD/ND-CKD ferritin &gt; 100、TSAT &gt; 20%。</li>
+      </ul>
+    </div>
+    <div class="card"><h3>3–6. 維生素 D 與其他常規用藥</h3>
+      <ul>
+        <li><b>Calcitriol（U-Ca 0.25 mcg cap）</b>適應症：Vit D 依賴型／低血磷佝僂症、副甲狀腺機能低下、慢性腎不全低血鈣。限 BUN ≥ 80 或 Cr ≥ 4.0 mg/dL；<span class="tag red">血鈣 &gt; 10.5 mg/dL 不可用</span>。一般 1# QD / 2# QOD post HD（含透析總額）。</li>
+        <li><b>Calcijex 1 mcg/mL inj</b>：iPTH 太高時 1 amp TIW post HD。</li>
+        <li>Carnitine、Nephrosteril（胺基酸）為<b>自費</b>，依病人意願。</li>
+        <li>洗腎常規：Folic acid 1# QD、kentamin 1# QD、CaCO3 1–3# TID（自費）/ Procal 1# TID（鈣片依數據）。</li>
+        <li>洗腎掉血壓：<b>Midodrine 2.5 mg 2# st</b>（onset 0.5–1 hr，最大 12#）；血壓不穩仍以 dopamine support 並找 underlying cause。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card"><h3>7. 磷結合劑（Phosphate binders）</h3>
+    <p>正常人血磷 2.5–4.5 mg/dL；每日攝取 1000 mg、吸收率 60%，HD 每次可移除約 900 mg → <b>1000×7×60% − 900×3 = 1500 mg 正平衡</b>，故洗腎病人需限磷飲食或磷結合劑。治療元素鈣 &lt; 1.5 g/day（飲食＋治療 &lt; 2 g/day）。目標：CKD 3–4 期 P 2.7–4.6；CKD 5 期 3.5–5.5（K/DOQI）；HD &lt; 4.5 mg/dL。</p>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>類別／藥物</th><th>劑量與用法</th><th>優點</th><th>缺點／注意</th></tr>
+      <tr><td><b>CaCO3</b>（碳酸鈣）</td><td>元素鈣 &lt; 1.5 g/day；<b>磨粉/咬碎＋食物</b>；500 mg 含 200 mg 元素鈣</td><td>便宜、有效</td><td>高血鈣、腸胃副作用；受 pH 影響</td></tr>
+      <tr><td><b>Calcium acetate</b> 普羅鈣 667 mg（元素鈣 25%，169 mg）</td><td>整顆＋食物，不需咬碎；磷結合能力為碳酸鈣<b>兩倍</b>（1 g 結合 45 mg P）</td><td>鈣吸收較 CaCO3 少</td><td>血鈣↑、GI 副作用、搔癢、便祕、異位鈣化</td></tr>
+      <tr><td class="hl">Ca&gt;10.2 mg/dL 或 iPTH&lt;150 pg/mL（連 2 次）→ 不應使用含鈣結合劑</td><td colspan="3">Calcium citrate（Calwell）<b>不建議用於 CKD</b>：會促進鋁吸收</td></tr>
+      <tr><td><b>Al(OH)3</b> Supergel</td><td>P &gt; 7.0 mg/dL 時<b>短期用 ≤ 4 週</b></td><td>結合磷有效（15.3 mg P/顆）</td><td>便祕/糞便嵌塞、骨病變、腦病變、貧血</td></tr>
+      <tr><td><b>Ferric citrate</b> 護腎康（Auryxia）</td><td>—</td><td>不含鈣鋁</td><td>GI 副作用、糞便變色</td></tr>
+      <tr><td><b>Lanthanum</b> 福斯利諾 250–1000 mg</td><td>1500–3000 mg/day（最大 4500）；750 mg 可剝半/磨粉</td><td>不含鈣鋁</td><td>GI 副作用、昂貴</td></tr>
+      <tr><td><b>Sevelamer HCl</b> 磷能解 800 mg</td><td>3–6#/day，<b>不可剝半</b></td><td>無 Ca/Al</td><td>GI 副作用、<b>代謝性酸中毒</b>、↓Vit D 吸收、昂貴</td></tr>
+      <tr><td><b>Sevelamer carbonate</b> 磷減樂 800 mg/pk</td><td>3–6#/day，不可剝半</td><td>無 Ca/Al；↓TC/LDL、↓冠狀動脈鈣化</td><td>↓Vit D 吸收、昂貴</td></tr>
+      <tr><td><b>Mg carbonate</b> ALGITAB</td><td>400 mg（含 alginic acid、Al(OH)3）</td><td>減少鈣負荷</td><td>血鎂↑、潛在鋁毒性、GI 副作用</td></tr>
+    </table></div>
+  </div>
+  <div class="card"><h3>8. 續發性副甲狀腺亢進治療</h3>
+    <div class="grid2">
+      <div>
+        <ul>
+          <li><b>Cinacalcet（Regpara，本院 25 mg）</b>：擬鈣製劑，增加副甲狀腺 CaSR 敏感度。適應症：透析 CKD 之續發性 HPT（K/DOQI 目標 iPTH 150–300 pg/mL）、副甲狀腺癌高血鈣。<span class="tag red">CKD 3–5 期不建議</span>（安全性資料不足）。</li>
+          <li>25 mg QD 起始 → 最大 180 mg QD；起始每週驗 Ca/P，iPTH 每 1–4 週；穩定後 Ca/P 每月、iPTH 每 3 月。</li>
+          <li><span class="tag red">停藥</span>Ca &lt; 8.4 mg/dL（低血鈣）；iPTH &lt; 100 pg/mL（adynamic bone disease）或 iPTH &lt; 2 倍正常上限。</li>
+          <li>K/DOQI 2009：CKD 5D 只要 iPTH 高即可用 calcitriol／vitamin D analogues／calcimimetics 或合併；<b>Ca 或 P 高則停 calcitriol</b>。iPTH 目標：檢驗正常上限 2–9 倍（2009 建議 130–600 pg/mL）。Ca×P 乘積 &lt; 55 mg²/dL²。</li>
+        </ul>
+      </div>
+      <div>
+        <div class="tblwrap"><table class="tbl" style="min-width:0">
+          <tr><th></th><th>Primary HPT</th><th>Secondary HPT</th><th>Tertiary HPT</th></tr>
+          <tr><td><b>一句話</b></td><td>副甲狀腺本身問題</td><td>腎衰竭造成</td><td>洗腎之後出現</td></tr>
+          <tr><td><b>Ca</b></td><td class="hl">↑</td><td>↓</td><td class="hl">↑</td></tr>
+          <tr><td><b>P</b></td><td>↓</td><td class="hl">↑</td><td class="hl">↑</td></tr>
+          <tr><td><b>iPTH</b></td><td>↑</td><td>↑</td><td>↑</td></tr>
+          <tr><td><b>病理</b></td><td>多為 adenoma</td><td>hyperplasia</td><td>adenoma</td></tr>
+          <tr><td><b>腎鈣化</b></td><td>最常相關</td><td>無關</td><td>無關</td></tr>
+        </table></div>
+        <div class="danger"><span class="who">禁忌</span>Calciphylaxis 或 tertiary HPT 為使用 calcitriol 之禁忌症。iPTH 高但 Ca 低的原因：低鈣透析藥水、poor intake、未用 albumin 校正。</div>
+      </div>
+    </div>
+    <div class="note"><span class="who">院長小叮嚀 · Hungry bone syndrome</span>副甲狀腺切除術前 <b>alkine phosphatase 高</b>者易發生 hungry bone syndrome。補鈣量 = ECF × 欲上升濃度。例：60 kg，ECF = 1/3 × 0.6 × 60 = 12 L；Ca 7.0 → 10 mg/dL（+3 mg/dL = 30 mg/L）→ 需 12 × 30 = <b>360 mg</b>。本院 Vitacal 1 amp = 5.44 mEq = 217 mg Ca → 約 1.6 amp。</div>
+  </div>
+</section>
+
+<!-- ═══════════ 04 每月繳交作業 ═══════════ -->
+<section class="topic" id="t04" data-title="每月繳交作業" data-cat="admin">
+  <div class="thead"><span class="num">04</span><h2>每月繳交作業</h2><span class="chip admin">科務行政</span></div>
+  <p class="tsub">實習醫學生會議作業、共同作業與教學住診時間表。</p>
+  <div class="grid2">
+    <div class="card"><h3>會議作業（實習醫學生）</h3>
+      <div class="tblwrap"><table class="tbl" style="min-width:0">
+        <tr><th>作業</th><th>時間</th><th>份數</th></tr>
+        <tr><td>晨報會</td><td>—</td><td><b>6</b></td></tr>
+        <tr><td>雜誌研討會</td><td>W2</td><td>1–2</td></tr>
+        <tr><td>臨床研討會</td><td>W4</td><td>2</td></tr>
+        <tr><td>死亡討論會</td><td>第 1 週 W2</td><td>1</td></tr>
+        <tr><td>病理討論會</td><td>第 4 週 W4</td><td>1</td></tr>
+        <tr><td>透析討論會</td><td>第 4 週 W2</td><td>1</td></tr>
+        <tr><td>實證醫學操作紀錄</td><td>第 1 週 W4</td><td>1</td></tr>
+      </table></div>
+      <ul><li>內容須有中文問答、詳實記載討論主題；須附 PowerPoint 檔（晨報會可不用）。</li><li>交班後次月第一週內上傳 CTMS，不符規定退件；作業列入總成績，詳實者加分。</li></ul>
+    </div>
+    <div class="card"><h3>共同作業與教學住診</h3>
+      <ul>
+        <li>教學住診每人每月 <b>4 份</b>；教學門診每人每月 <b>1 份</b>；考核表、mini-CEX。</li>
+        <li>Primary care 病歷：I2 <b>3 份</b>、I1 <b>2 份</b>、M5 <b>1 份</b>。</li>
+      </ul>
+      <div class="tblwrap"><table class="tbl" style="min-width:0">
+        <tr><th>主治醫師</th><th>週次</th><th>時間</th></tr>
+        <tr><td>林石化</td><td>W1/3</td><td>12:15 PM</td></tr>
+        <tr><td>朱柏齡</td><td>W4</td><td>15:00 PM</td></tr>
+        <tr><td>吳家兆</td><td>W1</td><td>07:30 AM</td></tr>
+        <tr><td>楊松昇</td><td>W4</td><td>10:00 AM</td></tr>
+        <tr><td>許育瑞</td><td>W5</td><td>13:30 PM</td></tr>
+        <tr><td>鄭智仁</td><td>W1</td><td>15:00 PM</td></tr>
+        <tr><td>宋志建</td><td>W3</td><td>07:30 AM</td></tr>
+      </table></div>
+      <p>I2 負責將每週一、二院長上課紀錄印出附簽名表，交腎臟科辦公室邱姐。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 05 中暑 ═══════════ -->
+<section class="topic" id="t05" data-title="中暑病人處置" data-cat="urgent">
+  <div class="thead"><span class="num">05</span><h2>中暑病人處置</h2><span class="chip urgent">急症處置</span></div>
+  <p class="tsub">2016.06.30 廖宸逸／朱柏齡編修。降溫、輸液、監測與院內啟動流程（軍中勤務、民眾路跑等熱傷害）。</p>
+  <figure class="flowfig" data-flow="heatstroke" data-ftitle="中暑病人緊急就醫標準作業流程（急診室 → 輻傷中心 → 加護病房）">
+    <figcaption>重繪自手冊「中暑病人緊急就醫標準作業流程」：啟動窗口 → 醫護小組 10 分鐘內集合 → 降溫 → 轉送 MICU。</figcaption>
+  </figure>
+  <div class="grid2">
+    <div class="card"><h3>降溫原則</h3>
+      <ol class="steps">
+        <li>詢問家屬或後送者詳細病史；備妥<b>肛溫導線、灑水瓶</b>。</li>
+        <li>確定電扇發揮效果；<b>裸露全身皮膚並噴水</b>。</li>
+        <li>大動脈通過處（鼠蹊、腋窩、頸部）放<b>冰袋</b>。</li>
+        <li><b>每 5 分鐘記錄肛溫</b>。</li>
+        <li>肛溫 &gt; <span class="num-hi">42°C</span> 或 BMI &gt; 28 → 準備以 <b>CVVH 降溫</b>。</li>
+        <li>肛溫 &lt; <span class="num-hi">38.5°C</span> → <b>停止降溫</b>。</li>
+      </ol>
+    </div>
+    <div class="card"><h3>輸液與支持治療</h3>
+      <ul>
+        <li>N/S <b>500–1000 mL 快速輸液</b>，隨後 60 mL/hr（1 mL/kg/hr）維持，視尿量調整。</li>
+        <li>輸液 &gt; 1000 mL 血壓仍低 → <b>升壓劑</b>。</li>
+        <li>廣效<b>預防性抗生素</b>＋<b>PPI</b> 預防潰瘍。</li>
+        <li>躁動或 convulsion → 優先 <b>benzodiazepine</b>；coma 病人 <b>early intubation</b>。</li>
+      </ul>
+      <h4>檢驗</h4>
+      <ul>
+        <li>入院：B/R、BUN/Cr、Na/K/Cl/Ca/Mg/P、Lactate、D-dimer、PT/INR/aPTT、fibrinogen、CK、Tro I、AST/ALT、ABG。</li>
+        <li>第一天：BUN/Cr、電解質、ABG、Lactate <b>Q6H</b>；之後每天 renal function、ABG、electrolyte、B/R、CK、D-dimer、AST/ALT。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 06 橫紋肌溶解 ═══════════ -->
+<section class="topic" id="t06" data-title="橫紋肌溶解症" data-cat="urgent">
+  <div class="thead"><span class="num">06</span><h2>橫紋肌溶解症（Rhabdomyolysis）</h2><span class="chip urgent">急症處置</span></div>
+  <p class="tsub">2018/04/09 林石化院長授課。定義、AST 預估法、輸液配方與鹼化尿液。</p>
+  <div class="card"><h3>診斷與判讀重點</h3>
+    <ul>
+      <li><b>定義</b>：CK &gt; 5 倍正常上限（三總 URL 192 U/L ≈ 200）→ 至少 <span class="num-hi">&gt; 1000 U/L</span>。</li>
+      <li><b>AST 預估值 = CK / 100</b>；實際 AST 比預估高 → 想到 underlying disease。初期 <b>AST &gt; ALT</b>；恢復期反轉 <b>ALT &gt; AST</b>。</li>
+      <li>合併低血鉀多為 <b>renal loss</b>（hydration 造成 force diuresis）；estimated HCO3 多 &gt; 26–27（23–25 為正常酸鹼）。</li>
+      <li><span class="tag amber">院長觀點</span>Rhabdomyolysis 本身不會造成 AKI，通常是 underlying disease related。</li>
+    </ul>
+  </div>
+  <div class="card"><h3>治療：Hydration ＋ 鹼化尿液</h3>
+    <div class="formula">Half saline 1500 mL（77 mmol/包 × 3 = 231 mmol Na）＋ NaHCO3 2 amp（16 mmol/amp × 2 = 32）→ 共 263 mmol ≈ 血清滲透壓（isotonic）</div>
+    <ul>
+      <li>Hydration 配方<b>看血鈉</b>調整（上述為等張配方）。</li>
+      <li><b>Alkalinization</b>：NaHCO3 鹼化尿液，維持 <b>urine pH &gt; 6.5</b>，減少 myoglobin 在腎小管沉澱。</li>
+      <li><b>Mannitol</b> 可減少肌肉腫脹。</li>
+    </ul>
+    <p style="font-size:12px;color:var(--mut)">Reference: Orphanet Journal of Rare Diseases 2015;10:51</p>
+  </div>
+</section>
+
+<!-- ═══════════ 07 低血鉀麻痺處置 ═══════════ -->
+<section class="topic" id="t07" data-title="低血鉀麻痺症處置流程" data-cat="urgent">
+  <div class="thead"><span class="num">07</span><h2>低血鉀麻痺症（HP）處置流程</h2><span class="chip urgent">急症處置</span><span class="chip lyte">電解質</span></div>
+  <p class="tsub">急診室與病房兩階段：監測、檢體收集（研究管）、補鉀速率與 TPP 特別病歷。</p>
+  <figure class="flowfig" data-flow="hpflow" data-ftitle="低血鉀麻痺症處置流程：急診室 → 病房">
+    <figcaption>依手冊處置流程重繪。靜脈補鉀速率：K⁺ shifting &lt; 10 mmol/hr；K⁺ wasting &lt; 20 mmol/hr。</figcaption>
+  </figure>
+  <div class="grid2">
+    <div class="card"><h3>急診室</h3>
+      <ol class="steps">
+        <li>Check ECG、on ECG monitor、<b>注意呼吸狀況</b>。</li>
+        <li>急診所有電解質：Na、K、Cl、BUN、Cr、free Ca、Mg、Pi、vein gas、CPK、albumin、total protein。</li>
+        <li>抽血留小便（call <b>13839 魏光宇醫師</b>協助）：特殊<b>藍頭管 for RNA</b>（至標線，−80°C 冰箱，7 樓實驗室）、<b>大紫管 for DNA</b>（科內冰箱下層）。</li>
+        <li>Spot urine 尿十項：Na、K、Cl、Ca、Mg、Pi、UA、urea、Cr、Osm、protein；收完<b>立刻開始收 24 小時尿液</b>（尚未上病房可先拿病房 24 hr 桶）。</li>
+        <li>多留 <b>4 管 urine</b>（45 mL 管，科內冰箱），各加 1/4# protease inhibitor，搖至溶解；白天送國防 7337（call 19188），晚上先放 −80°C。</li>
+      </ol>
+    </div>
+    <div class="card"><h3>上病房後</h3>
+      <ol class="steps">
+        <li>On EKG monitor，持續補鉀（shifting &lt; 10、wasting &lt; 20 mmol/hr）。</li>
+        <li>Check SMA（UA、total cholesterol、Alk-P、Ca、Mg、Alb/total protein）；確認急診有無留藍頭及大紫管。</li>
+        <li>懷疑 <b>TPP</b>：加驗 Ab-TSH、T3、T4、TSH、free T4、insulin；填 <b>TPP special chart ＋ Wayne's index</b>（放病歷首頁並 copy 至電子病歷）。</li>
+        <li>Alkalosis＋K wasting：驗 <b>plasma renin activity、aldosterone、cortisol、ACTH</b>。</li>
+        <li>24 hr urine 中間<b>第 12 小時</b>再收一次 spot urine。</li>
+        <li>懷疑 TPP/SPP：會診 RAD 許一智做 <b>muscle biopsy</b>（檢體通知 18943 實驗室；同意書洽 13839）。</li>
+        <li><b>Check K Q2H</b> 直到下肢肌力恢復 → 改 Q6H；記錄總補鉀量與恢復時間至電子病歷。</li>
+        <li>恢復時再留 4 管 urine（＋protease inhibitor）。</li>
+        <li>麻痺恢復後由主治醫師決定是否進行 <b>glucose induction test</b>。</li>
+      </ol>
+    </div>
+  </div>
+  <div class="card"><h3>Wayne's index（甲狀腺亢進嚴重度評分）</h3>
+    <p>1959 年發表、1970 年修訂。症狀＋徵象分數加總：<b>&lt; 11 euthyroid</b>；<b>11–19 equivocal</b>；<b>&gt; 19 toxic</b>。TPP 病人僅約 20% 達到 thyrotoxic 分數——<b>評分正常不能排除 TPP</b>。</p>
+    <p>TPP special chart 內容：診斷時血鉀、發作時間/季節/頻率、誘發因子（運動、休息、碳水化合物、壓力）、神經/自主神經/皮膚徵象、體重變化、ECG、實驗室（血清＋spot urine＋內分泌＋其他）、治療反應（KCl 5 cc/hr、Inderal 劑量；ER→2→4→6→8→10 hr 之血鉀與肌力追蹤）、glucose induction test 與兩次藍頭管/尿液收集時間。</p>
+  </div>
+</section>
+
+<!-- ═══════════ 08 低血鉀基本概念 ═══════════ -->
+<section class="topic" id="t08" data-title="低血鉀基本概念" data-cat="lyte">
+  <div class="thead"><span class="num">08</span><h2>低血鉀基本概念</h2><span class="chip lyte">電解質酸鹼</span></div>
+  <p class="tsub">鄭智仁醫師編修。定義 K⁺ &lt; 3.5 mmol/L。血鉀取決於三大因素：細胞內外淨移動、醛固酮感應遠端腎小管排泄、腸胃道排泄。</p>
+  <div class="card"><h3>三大機轉（圖一）</h3>
+    <div class="grid3">
+      <div><h4>① 細胞內外移動</h4><p>Na⁺-K⁺ ATPase 將 K⁺ 打入細胞；Na⁺-H⁺ exchanger 間接刺激幫浦；K⁺ 通道被動流出。受<b>兒茶酚胺、咖啡因/茶鹼、胰島素、甲狀腺素、醛固酮</b>影響。</p></div>
+      <div><h4>② 腎臟排泄（ASDN）</h4><p>醛固酮刺激基底膜 Na⁺-K⁺ ATPase 與尿液端 <b>ENaC、ROMK、Maxi-K</b>；上游鈉輸送與尿流量增加、管腔 HCO3⁻/不可吸收陰離子增加（負電位↑）皆促排鉀。</p></div>
+      <div><h4>③ 腸胃道</h4><p>吸收主要在十二指腸及空腸（80–90%），每日糞便排 K⁺ 約 5–15 mmol；高醛固酮、CKD、高鉀飲食時吸收受抑制。<b>小腸吸收減少是低血鉀主因</b>。</p></div>
+    </div>
+  </div>
+  <figure class="flowfig" data-flow="kshift" data-ftitle="圖二（上）：K⁺ shifting 疾病鑑別診斷">
+    <figcaption>急性、非預期性低血鉀合併麻痺；體內 K⁺ 總量不減少。亞洲人最常見為非遺傳性（TPP 約 3/4、SPP 約 1/4）。</figcaption>
+  </figure>
+  <figure class="flowfig" data-flow="kwaste" data-ftitle="圖二（下）：K⁺ wasting 疾病鑑別診斷">
+    <figcaption>慢性大量 K⁺ 流失；依血壓分高血壓性（mineralocorticoids 過多）與正常/偏低血壓性（腎小管或腸胃道流失），再以 renin/aldosterone 與尿 Na/Cl 細分。</figcaption>
+  </figure>
+  <div class="grid2">
+    <div class="card"><h3>Shifting 疾病要點</h3>
+      <ul>
+        <li>表現：急性、凌晨發作、下肢為主，數小時至數天自行恢復；誘發因子：<b>激烈運動、高碳水/高鈉飲食</b>。</li>
+        <li><b>遺傳性</b>（自體顯性，白人較多）：familial hypoKPP（CACNA1S/SCN4A 突變，盛行率 1/10⁵）；Andersen-Tawil syndrome（KCNJ2/Kir2.1，triad：骨骼肌肉變形＋心室心律不整 QT 延長明顯 U 波＋週期性癱瘓）。</li>
+        <li><b>TPP</b>：約 2% 甲狀腺亢進病人發生，好發年輕男性；癱瘓與甲狀腺素濃度無明顯相關；類固醇常誘發；與 Kir2.1/Kir2.6 基因變異有關。</li>
+        <li><b>SPP</b>：無甲狀腺亢進與家族史，發生較晚、頻率較少；GWAS 顯示與 TPP 帶相同 SNP。</li>
+        <li><b>藥物/毒物</b>：擬交感藥物（咖啡因、麻黃素、安非他命、古柯鹼、快樂丸）刺激幫浦；K⁺ 通道拮抗劑：<b>鋇中毒（趴病）、氟化物、chloroquine、巴比妥鹽</b>過量。</li>
+      </ul>
+    </div>
+    <div class="card"><h3>Wasting 疾病要點</h3>
+      <ul>
+        <li><b>高血壓性</b>：原發性醛固酮過多症占 90%（約新診斷高血壓 10%；60% BAH、40% APA；癱瘓者常 K &lt; 2，需大量補鉀；APA 40–70% 帶 KCNJ5 體突變）。續發性（renin 高）較少癱瘓。甘草（licorice）抑制 11β-HSD2 → cortisol 無法代謝為 cortisone。</li>
+        <li><b>正常/偏低血壓＋代謝性鹼中毒</b>：<b>Gitelman（GS，台灣最常見先天腎小管疾病，SLC12A3/NCC，低血鉀低血鎂低尿鈣，約 6% 曾癱瘓）</b>、classic Bartter（CLCNKB）、利尿劑過度使用（減肥、心衰竭）。</li>
+        <li><b>＋代謝性酸中毒</b>：RTA type 1（無法分泌 H⁺；後天最常見 <b>Sjögren</b>）／type 2（無法回收 HCO3⁻；Fanconi：aristolochic acid、tenofovir、rifampin、lead、骨髓瘤）；強力膠吸食（hippurate）；尿液分流（大腸導管比迴腸易發生）。</li>
+        <li><b>腸胃道</b>：嘔吐/腹瀉、厭食症/暴食症、酒精濫用、瀉劑濫用；常合併低磷、低鎂、低鈣與營養不良。</li>
+      </ul>
+    </div>
+  </div>
+  <figure class="flowfig" data-flow="ksteps" data-ftitle="低血鉀鑑別診斷五步驟（林院長）">
+    <figcaption>沒有 HCO3 數據時：假設 AG = 10，estimated HCO3 = Na − Cl − 10。</figcaption>
+  </figure>
+  <div class="card"><h3>診斷線索與尿液指標</h3>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>快速區分</th><th>K⁺ shifting</th><th>K⁺ wasting</th></tr>
+      <tr><td>發生時間</td><td>快速</td><td>漸進性</td></tr>
+      <tr><td>低血鉀原因</td><td>K⁺ 移入細胞</td><td>K⁺ 流失</td></tr>
+      <tr><td>尿 K⁺ 排出</td><td><b>低</b>（UK/UCr &lt; 0.1、TTKG &lt; 3、FEK &lt; 3%）</td><td>通常<b>高</b>（UK/UCr &gt; 0.1、TTKG &gt; 5、FEK &gt; 5%）</td></tr>
+      <tr><td>二價離子異常（Mg/Ca/P）</td><td>少（TPP 常低血磷）</td><td>常常（GS 低血鎂）</td></tr>
+      <tr><td>酸鹼平衡</td><td>正常</td><td>異常</td></tr>
+      <tr><td>急性治療</td><td>少量 K⁺；非選擇性 β-blocker（高交感）；acetazolamide（familial hypoKPP）</td><td>大量 K⁺；MgCl2（合併低血鎂）</td></tr>
+      <tr><td>需 K⁺ 劑量／恢復</td><td>約 1 mmol/kg，恢復快</td><td>約 3.5–4 mmol/kg，恢復慢</td></tr>
+      <tr><td>矛盾性低血鉀</td><td>1/4（危險因子：嚴重交感興奮）</td><td>1/2（危險因子：低體液容量）</td></tr>
+      <tr><td>反彈性高血鉀</td><td class="hl">40–60%</td><td>≈ 0</td></tr>
+    </table></div>
+    <ul>
+      <li>尿 Na/Cl：腎小管疾病 <b>UNa/UCl ≈ 1</b>；嘔吐（代謝鹼）&gt; 1；腹瀉/瀉劑（NH4⁺ 排出）&lt; 1。尿 Na、Cl 皆低→先前利尿劑/瀉劑/GI 流失；皆高→腎性漏鹽。尿鈣鎂：亨利氏管病（BS、furosemide）高尿鈣高尿鎂；遠曲小管（GS、thiazide）低尿鈣高尿鎂。<b>UAG = UNa + UK − UCl</b>：RTA、強力膠、代謝性鹼中毒均 &gt; 0。</li>
+      <li>高血壓性低血鉀：驗血清 <b>renin、aldosterone、cortisol</b>（低 renin 低 aldo 時驗 cortisol）。</li>
+    </ul>
+    <div class="danger"><span class="who">林院長提醒 · 低血鉀三大併發症</span>① Acute respiratory failure ② Arrhythmia ③ <b>Encephalopathy（最容易被遺忘）</b>。低血鉀促進胺離子生成（近曲小管細胞內酸化 → glutamine 分解 ×2 NH4⁺）；代謝性鹼中毒主因為排 ammonia 出問題；細胞酸化影響尿 citrate → 結石。</div>
+  </div>
+  <div class="card"><h3>治療原則</h3>
+    <ul>
+      <li><b>心率監測＋即時補鉀</b>；途徑選<b>靜脈</b>（低血鉀使腸胃蠕動差）、<b>不含糖溶液</b>（糖誘發胰島素使 K⁺ 入細胞）。代謝性鹼中毒用 KCl；酸中毒用 KHCO3 或 K-citrate。</li>
+      <li>速率：shifting &lt; <span class="num-hi">10 mmol/hr</span>；wasting &lt; <span class="num-hi">20 mmol/hr</span>；危及生命心律不整可推注 3–6 mmol 並提高至 <span class="num-hi">40 mmol/hr</span>。低血鎂同時補 MgCl2（低鎂會增強尿鉀排泄）。</li>
+      <li>Shifting：補到 paradoxical depolarization 閾值之上（K 約 2.0–3.0），平均 1 mmol/kg 即恢復；高交感者恢復慢且易 rebound hyperkalemia。TPP 出現 paradoxical hypokalemia（補鉀後 K 續降 ≥ 0.1）→ <b>propranolol 3–4 mg/kg PO 或 1–2 mg/kg IV</b>。</li>
+      <li>Wasting：終極治療為<b>治療原發疾病</b>；腎小管疾病可用 K-sparing diuretics、ACEI 或 aldosterone receptor inhibitors；腸胃道疾病避免利尿劑瀉劑，必要時心理師營養師介入。</li>
+    </ul>
+    <h4>低血鉀臨床表徵（表一）</h4>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>系統</th><th>表徵</th></tr>
+      <tr><td><b>心臟</b></td><td>心律不整、心肌收縮力下降、血壓上升、增加毛地黃毒性</td></tr>
+      <tr><td><b>神經肌肉</b></td><td>感覺異常、DTR 減少；肌肉痠痛無力、抽筋、震顫、橫紋肌溶解、癱瘓、呼吸衰竭</td></tr>
+      <tr><td><b>平滑肌</b></td><td>便祕（腸蠕動↓）、排尿困難（膀胱收縮↓）</td></tr>
+      <tr><td><b>腎臟</b></td><td>高血壓（NCC 活化）、腎結石（尿鈣↑草酸↓）、多尿（濃縮能力↓）、腎囊泡、CKD（腎血管收縮/慢性間質病變）</td></tr>
+      <tr><td><b>骨骼／代謝</b></td><td>骨質疏鬆；醛固酮分泌↓、胰島素抗性↑、腎素↑、胺離子生成↑</td></tr>
+    </table></div>
+  </div>
+</section>
+<!-- ═══════════ 09 腎病症候群治療 ═══════════ -->
+<section class="topic" id="t09" data-title="腎病症候群治療" data-cat="gn">
+  <div class="thead"><span class="num">09</span><h2>腎病症候群治療</h2><span class="chip gn">腎絲球疾病</span></div>
+  <p class="tsub">免疫與非免疫治療、MCD/FSGS 類固醇療程、MGN 抗體指引診療（PLA2R/THSD7A）、紅斑性狼瘡腎炎 2018 更新。</p>
+  <div class="grid2">
+    <div class="card"><h3>免疫治療（Immune therapy）</h3>
+      <ul>
+        <li><b>類固醇</b>：Methylprednisolone pulse <span class="num-hi">30 mg/kg（max 1 g）/day × 3 天</span>（或 0.5 g/day）；口服 prednisolone 0.5–1 mg/kg/day。</li>
+        <li><b>非類固醇</b>：Cyclophosphamide 2 mg/kg；Chlorambucil 0.1–0.2 mg/kg/day；Cyclosporine 3–5 mg/kg（腎病症候群劑量，AKI 可下調；移植 8–10 mg/kg）；Mycophenolate、Levamisole 2.5 mg/kg TIW；Azathioprine 1.5 mg/kg/day。</li>
+        <li>難治型：IVIG 1–3 療程；<b>Rituximab</b>（anti-CD20）375 mg/m² BSA 每週 × 4（MGN）。</li>
+        <li>C5a 抑制劑 <b>Eculizumab</b>（Soliris 10 mg/mL 30 mL）自費 181,380 元。</li>
+      </ul>
+      <div class="note"><span class="who">院長小提醒</span>攻擊 <b>podocyte</b> → podocytopathies → <b>蛋白尿</b>；攻擊 <b>mesangial／endothelium</b> → <b>血尿</b>。</div>
+      <div class="note"><span class="who">家兆主任／朱副院長經驗</span>MCD 類固醇約治療 <b>2–3 個月</b>；FSGS 可能要 <b>4–6 個月</b>。MCD 對類固醇反應良好；若蛋白尿未減：<b>老人用到第 8 週、年輕人第 12 週</b>真的沒改善，才考慮加 immunosuppressive agents（cyclosporine）。</div>
+    </div>
+    <div class="card"><h3>非免疫治療（Non-immune therapy）</h3>
+      <ul>
+        <li>水腫：<b>高劑量 loop diuretics（&gt;240 mg）</b>＋非 loop 利尿劑；低白蛋白補充 human albumin 提高 oncotic pressure；維持 <b>negative I/O</b>。</li>
+        <li><b>抗凝血＋抗血小板</b>預防血栓栓塞；降血脂藥治療高血脂。</li>
+        <li>補充鉀、鈣、維生素 D。</li>
+        <li>低蛋白飲食 <b>0.6 g/kg</b> ＋ 每日蛋白尿流失量。</li>
+        <li>低免疫球蛋白（<b>IgG &lt; 400</b>）→ 預防性抗生素。</li>
+        <li><b>ACEI / ARB</b> 減少蛋白尿。</li>
+      </ul>
+      <h4>Primary vs Secondary MGN 鑑別</h4>
+      <ul>
+        <li>Primary marker：<b>PLA2R</b>（+）；另一 marker <b>THSD7A</b>。</li>
+        <li>Primary：<b>IgG4</b>（+）；Secondary：<b>IgG1、IgG3、C1q</b>（+）。</li>
+        <li>Secondary 較易見 mesangial proliferation（外來抗體攻擊 podocyte 內側）；EM 可見 endothelial <b>tubuloreticular inclusions</b>。</li>
+        <li>anti-PLA2R（+）仍有 <b>37%</b> 經切片確診癌症（2018 CJASN）；血中 PLA2R Ab 是比 24 hr 蛋白尿<b>更好的療效追蹤指標</b>。</li>
+      </ul>
+      <div class="info"><span class="who">院長觀點</span>高明的腎臟科醫師要能用<b>血中 marker 診斷疾病</b>，減少 renal biopsy 以減少併發症。</div>
+    </div>
+  </div>
+  <figure class="flowfig" data-flow="mgn" data-ftitle="原發性膜性腎絲球病變（MGN）：抗體指引診斷與治療演算法">
+    <figcaption>綜合手冊 MGN therapy update 2017（CJASN 12:983-997）與 Kidney International 2017;91:566-574 診療演算法重繪：依蛋白尿嚴重度與 anti-PLA2R 動態分層治療。</figcaption>
+  </figure>
+  <div class="card"><h3>MGN 風險分層與免疫抑制時機</h3>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>分層</th><th>蛋白尿</th><th>處置</th></tr>
+      <tr><td><span class="tag green">輕度</span></td><td>&lt; 4 g/day、eGFR 正常、anti-PLA2R 低或轉陰</td><td>支持治療（ACEI/ARB、限鹽、利尿劑），觀察 6 個月自發緩解</td></tr>
+      <tr><td><span class="tag amber">中度</span></td><td>4–8 g/day、eGFR 穩定</td><td>支持治療 6 個月；抗體持續高或蛋白尿未減 → 免疫抑制（rituximab 為首選）</td></tr>
+      <tr><td><span class="tag red">重度</span></td><td>≥ 8 g/day 或腎功能惡化、嚴重腎病症候群</td><td><b>立即免疫抑制</b>：rituximab／cyclophosphamide＋類固醇（modified Ponticelli）／CNI</td></tr>
+    </table></div>
+    <div class="danger"><span class="who">不建議免疫抑制</span>SCr &gt; 3.5 mg/dL、eGFR &lt; 30 mL/min 或超音波腎臟 &lt; 8 cm（已慢性化，治療無益）——除非有活動性病灶證據。</div>
+  </div>
+  <div class="card"><h3>狼瘡性腎炎（Lupus nephritis）2018 更新</h3>
+    <ul>
+      <li><b>C3/C4 低＋蛋白尿</b> → 高度懷疑 LN。何時不用切片：①治療無效者才切 ②本身 class III/IV 復發（切不切都要治療）。切片後<b>不用治療</b>：①已結痂（治療也無效）②部分臨床緩解 ③完全緩解（再切片證實無惡化）。</li>
+      <li>2018 分類修正：Class II mesangial hypercellularity 須 <b>&gt;4 顆細胞</b>（不含 hilar region）；Class III/IV 以 <b>endocapillary hypercellularity</b> 取代 endocapillary proliferation；重新定義 crescent（extracapillary hypercellularity）：cellular &gt;75% cells＋fibrin、fibrous &gt;75% fibrous、fibrocellular 25–75%；fibrinoid necrosis 以 fibrin 取代 karyorrhexis；<b>global/segmental（IV-S/IV-G）分類已廢棄</b>。</li>
+      <li><b>所有病人（除非禁忌）都應使用抗瘧疾藥</b>（hydroxychloroquine）——未使用與治療失敗率增加相關。</li>
+      <li>新療法：控制發炎——eculizumab（anti-C5）、CCX168（C5a receptor blocker）、laquinimod、proteasome inhibitors；減少復發——abatacept＋CYC、belimumab/tabalumab（anti-BLyS）；其他——anifrolumab（anti-IFN-α receptor）、CNI（6 個月緩解率優於 CYC，但副作用退出率高）。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ 10 水分禁斷檢查 ═══════════ -->
+<section class="topic" id="t10" data-title="水分禁斷檢查" data-cat="lyte">
+  <div class="thead"><span class="num">10</span><h2>水分禁斷檢查（Water Deprivation Test）</h2><span class="chip lyte">電解質酸鹼</span></div>
+  <p class="tsub">尿崩症（DI）vs 原發性多渴（primary polydipsia）；中樞型 vs 腎因性尿崩症之鑑別。</p>
+  <div class="grid2">
+    <div class="card"><h3>適應症・禁忌・前置條件</h3>
+      <ul>
+        <li><b>適應症</b>：DI vs primary polydipsia；central DI vs nephrogenic DI。</li>
+        <li><span class="tag red">禁忌</span>已脫水、低血容或高血鈉病人。</li>
+        <li><b>前置</b>：甲狀腺功能與腎上腺儲備須正常或已補充；避免嚴重脫水。</li>
+        <li>標準測 <b>8 小時</b>：早上 6 點吃完早餐，7 點開始禁食禁水（不可飲料、水、咖啡、抽菸）。</li>
+        <li>每筆 order 註明收集時間、<b>送急件</b>（serum Na/osmo 約 1 hr 出報告；urine spgr 病房馬上做）。</li>
+        <li>入院：glucose、Ca/K、BUN/Cr、urine routine；晨抽 cortisol/ACTH、free T4/TSH、prolactin/GH/LH/FSH/testosterone/IGF-1。</li>
+      </ul>
+      <h4>監測頻率</h4>
+      <ul>
+        <li>Urine spgr <b>QH</b>＋urine osmo（尿十項）。</li>
+        <li>Serum Na、serum osmo <b>Q2H</b>（由已建立之 IV line 抽血）。</li>
+        <li>記錄表：BW、BP、BT、serum Na/osmo/BUN、plasma ADH、尿量/spgr/osmo/Na（07:00–20:00 每小時）。</li>
+      </ul>
+    </div>
+    <div class="card"><h3>終止與 DDAVP 給藥時機</h3>
+      <ul>
+        <li><span class="tag green">終止</span>Urine spgr &gt; <b>1.020</b>（≈ Uosmo &gt; 600）→ ADH 分泌與反應正常，不像 DI，call 住院醫師終止（懷疑 partial DI 者進入 DDAVP test）。</li>
+        <li>Serum osmo &gt; 300 且 Uosmo &lt; 600（spgr &lt; 1.020）→ <b>DI</b>。</li>
+        <li><span class="tag red">Call 醫師施打 DDAVP</span>符合任一：①血鈉漸升但 Uosmo 連續 <b>3 小時 3 次變化 &lt; 30 mosmo/kg</b>（plateau）②8 小時後 Uosmo 仍 &lt; 600 ③體重下降 <b>&gt;3% 或 4 kg</b> ④serum osmo <b>&gt;295–300</b> 或 plasma Na <b>≥145</b>。</li>
+        <li><b>DDAVP 劑量</b>：10 mcg（1 puff）nasal 或 4 mcg（1 amp）SC/IV——本院鼻噴劑與針劑皆剛好一罐劑量。</li>
+        <li>DDAVP 後監測 0、30、60、120、180 分鐘之 serum Na/osmo 與 urine spgr/osmo。</li>
+        <li>結束後可喝水：每小時不超過 <b>每日維持量 × 1.5 ÷ 24</b> mL/hr。</li>
+      </ul>
+      <div class="danger"><span class="who">關鍵原則</span>一定要讓<b>內生性 ADH 分泌到達極限</b>（serum osmo 295–300、Na &gt; 145）後再給 desmopressin，否則測試不具診斷價值！</div>
+    </div>
+  </div>
+  <figure class="flowfig" data-flow="wdt" data-ftitle="水分禁斷檢查 → DDAVP test 判讀流程">
+    <figcaption>依手冊文字規則重繪（原流程圖頁）。限水至 Uosmo plateau 或 serum osmo 295–300 後給予 DDAVP，以 Uosmo 上升幅度鑑別。</figcaption>
+  </figure>
+  <div class="card"><h3>判讀總表</h3>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th></th><th>Normal</th><th>Polydipsia</th><th>Complete CDI</th><th>Partial CDI</th><th>Nephrogenic DI</th></tr>
+      <tr><td><b>Serum osmo</b></td><td>275–295</td><td>&lt;295</td><td>&gt;300</td><td>&gt;300</td><td>&gt;300</td></tr>
+      <tr><td><b>限水後 Uosmo（spgr）</b></td><td>&gt;800（1.025）</td><td>&gt;500（慢性 400–600）</td><td class="hl">&lt;300（1.010），常 &lt;200</td><td>300–800</td><td class="hl">&lt;300</td></tr>
+      <tr><td><b>DDAVP 後 Uosmo 變化</b></td><td>幾乎不升</td><td>幾乎不升</td><td class="hl">&gt;50% ↑（可達 2 倍）</td><td>15–50% ↑</td><td>無反應（&lt;45%）</td></tr>
+    </table></div>
+    <p>限水後 Uosmo 仍 &lt;300（spgr 1.010）給 exogenous ADH：上升 &gt;50% = <b>central DI</b>；不變 = <b>nephrogenic DI</b>。Partial DI 限水後 Uosmo 可達 600 左右：partial CDI 給 DDAVP 再升 15–50%，partial NDI 不會。禁水測試不明顯時才測血中/尿中 ADH（本院無法測）。</p>
+  </div>
+</section>
+
+<!-- ═══════════ 11 血漿置換術 ═══════════ -->
+<section class="topic" id="t11" data-title="血漿置換術" data-cat="dial">
+  <div class="thead"><span class="num">11</span><h2>血漿置換術（Plasma Exchange, PE）</h2><span class="chip dial">血液淨化</span></div>
+  <p class="tsub">清除血中大分子致病物質（異常抗體、免疫複合體、發炎介質）。一次療程置換 1–2.5 倍全身血漿容積；DFPP 可回收自身小分子血漿蛋白、減少 FFP 輸注。</p>
+  <div class="grid2">
+    <div class="card"><h3>置換量計算與醫囑</h3>
+      <div class="formula">Vp（FFP units）= (0.065 × BW) × (1 − Hct) × 1.5 × 1000 ÷ 120　※剛開始可用 1–1.5 倍置換量</div>
+      <ul>
+        <li>Fellow 會診單註記：<b>適應症、模式（PE/DFPP）、次數、頻率（QD/QOD）、劑量</b>（FFP units／plasma volume；DFPP 2nd cascade filter <b>2A 或 4A</b>）。</li>
+        <li><b>Heparin</b>：1000 U st／500 U maintain；coagulopathy 可停用或減量（500 U st／250 U maintain）。</li>
+        <li>DFPP 需補 <b>albumin 2 bot</b>（病人自費）。</li>
+        <li>術前預防過敏：<b>rinderone 4 mg 1 amp st＋diphenhydramine 30 mg 1 amp st</b>。</li>
+        <li><b>Vitacal 10 amp in D5W 300 mL</b> with pump 150 mL/hr（病房送至洗腎室輸注）；術前後追蹤 <b>free Ca／albumin</b>。</li>
+        <li>大量置換易造成體液電解質不平衡、輸血反應與過敏機率增加。</li>
+      </ul>
+      <div class="info"><span class="who">DFPP 濾器選擇</span><b>2A</b>：孔洞較小，可擋下幾乎所有分子、不易漏白蛋白。<b>4A</b>：孔洞較大，可擋大分子但白蛋白容易漏。</div>
+    </div>
+    <div class="card"><h3>作業流程（11 步）</h3>
+      <ol class="steps">
+        <li>Fellow 完成會診並註記治療參數（見左）。</li>
+        <li>病房本科醫師<b>前一日開備血單（FFP）</b>。</li>
+        <li>當日透析室 leader 與病房護理師確認領血單與藥物，通知排程時間。</li>
+        <li>治療前與主治醫師確認 order（Hgb、Hct、platelet、albumin、free Ca、IgX、PT/aPTT、total bilirubin、anti-A/anti-B titer、前次透析狀況與跨膜壓）。</li>
+        <li>確認血管通路（<b>femoral triple lumen</b>）已建立。</li>
+        <li>Leader 確認領血單至血庫；治療前 1 小時通知勤務員領血；護理師核對血品後<b>開始溫血</b>。</li>
+        <li>病人緊急狀況或 expired → <b>務必聯絡洗腎室取消領血</b>，減少非預期退血。</li>
+        <li>通知病房送病人至透析室。</li>
+        <li>確認醫囑開立、藥物帶至透析室。</li>
+        <li>Fellow 治療過程中掌握病患狀況與置換概況。</li>
+        <li>術後追蹤 albumin、free Ca、total bilirubin，完成治療。</li>
+      </ol>
+    </div>
+  </div>
+  <div class="note"><span class="who">會診提醒</span>肝臟移植後 AMR（健保）及不明原因高膽紅素血症之 PE（自費一次 2.5 萬）→ 會診<b>陳金順主任</b>。其他適應症參考 ASFA guideline（J Clin Apheresis 28:145-284, 2013）；血型不相容活體器官移植與移植後急性抗體排斥已增列適應症。</div>
+</section>
+
+<!-- ═══════════ 12 TMA ═══════════ -->
+<section class="topic" id="t12" data-title="血栓性微血管病（TMA）" data-cat="gn">
+  <div class="thead"><span class="num">12</span><h2>血栓性微血管病（TMA）</h2><span class="chip gn">腎絲球疾病</span><span class="chip urgent">急症鑑別</span></div>
+  <p class="tsub">UpToDate / CJASN 2018;13:300-317。表現：微血管病變溶血性貧血（MAHA）＋血小板低下＋器官損傷（腎、腦）。核心鑑別：TTP vs STEC-HUS vs 補體媒介 aHUS。</p>
+  <figure class="flowfig" data-flow="tma" data-ftitle="TMA 診斷與處置演算法（依原手冊圖重繪）">
+    <figcaption>MAHA＋thrombocytopenia → 排除其他病因 → ADAMTS13 活性分流 TTP；糞便 STEC/志賀毒素分流 HUS；其餘考慮補體媒介 aHUS。</figcaption>
+  </figure>
+  <div class="grid3">
+    <div class="card"><h3>TTP</h3>
+      <ul>
+        <li><b>ADAMTS13 活性 &lt; 10%</b>（抽血須在 PE/輸血漿前）。</li>
+        <li>典型五徵：MAHA、血小板低、發燒、神經學症狀、腎損傷（腎通常較輕）。</li>
+        <li><span class="tag red">緊急</span>立即<b>血漿置換（PE）</b>＋類固醇；rituximab 用於難治/復發；caplacizumab（anti-vWF）可加速血小板恢復。</li>
+        <li>PLASMIC score 高機率者在 ADAMTS13 報告前先啟動 PE。</li>
+      </ul>
+    </div>
+    <div class="card"><h3>STEC-HUS（典型 HUS）</h3>
+      <ul>
+        <li>前驅<b>出血性腹瀉</b>；糞便培養／志賀毒素（STEC）PCR 陽性。</li>
+        <li>兒童最常見；腎損傷為主。</li>
+        <li><b>支持性治療</b>（輸液、輸血、透析）；<span class="tag red">避免抗生素與止瀉劑</span>（可能增加毒素釋放）。</li>
+      </ul>
+    </div>
+    <div class="card"><h3>補體媒介 aHUS</h3>
+      <ul>
+        <li>排除 TTP 與 STEC 後之 TMA；補體調節基因變異（CFH、CFI、MCP、C3、CFB、THBD）或 anti-FH 抗體。</li>
+        <li>腎損傷嚴重且持續；血漿置換效果有限。</li>
+        <li>治療：<b>Eculizumab</b>（anti-C5）為首選；用藥前接種腦膜炎雙球菌疫苗。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card"><h3>續發性 TMA（不可漏診）</h3>
+    <div class="pills"><span class="hot">惡性高血壓</span><span class="hot">藥物（quinine、CNI、gemcitabine、VEGF 抑制劑）</span><span>懷孕（HELLP、子癇前症）</span><span>自體免疫（SLE、APS、scleroderma renal crisis）</span><span>感染（HIV、肺炎鏈球菌）</span><span>移植後（AMR、CNI、病毒）</span><span>惡性腫瘤</span><span>DIC（凝血時間延長有別於原發 TMA）</span><span>維生素 B12 缺乏（pseudo-TMA）</span></div>
+    <p>續發性 TMA 以<b>治療根本原因</b>為主：停致病藥、控制血壓、治療感染/自體免疫疾病；對 PE 或 eculizumab 反應通常不佳。</p>
+  </div>
+</section>
+
+<!-- ═══════════ 13 透析與藥物 ═══════════ -->
+<section class="topic" id="t13" data-title="透析與藥物" data-cat="dial">
+  <div class="thead"><span class="num">13</span><h2>透析與藥物</h2><span class="chip dial">透析用藥</span><span class="chip tox">用藥安全</span></div>
+  <p class="tsub">哪些降壓藥不會被 HD 洗掉；對 HD 病人危險、易造成意識變化的藥物清單（108/03/17 修訂）。</p>
+  <div class="card"><h3>不會被 HD 洗掉的降壓藥</h3>
+    <div class="pills"><span class="hot">所有 ARB</span><span class="hot">Carvedilol（β-blocker 中）</span><span class="hot">Amlodipine（CCB 中）</span><span class="hot">Hydralazine</span></div>
+  </div>
+  <div class="card"><h3>對 HD 病人不好的藥物（易造成意識變化）</h3>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>藥物</th><th>常用情境</th><th>透析病人風險與處置</th></tr>
+      <tr><td class="hl">Baclofen</td><td>神經/骨科/復健科肌肉鬆弛劑</td><td><b>意識障礙甚至昏迷，不應服用</b></td></tr>
+      <tr><td class="hl">Diamox（acetazolamide）</td><td>眼科降眼壓利尿劑</td><td>不會利尿，反而<b>幻覺、不自主發抖</b>等神經障礙，不應使用</td></tr>
+      <tr><td>Novamin / Primperan（止吐藥）</td><td>洗腎病人常用</td><td>出現<b>坐立不安</b>（EPS）應告知醫師改藥</td></tr>
+      <tr><td class="hl">Cefepime（第四代 cephalosporin）</td><td>廣效抗生素</td><td>易引起 <b>non-convulsive seizure</b>；<b>Tazocin（piperacillin-tazobactam）</b>本院亦有 case 意識變化——洗腎病人用此類抗生素一旦意識變化/癲癇<b>一定要考慮換藥</b></td></tr>
+      <tr><td>Cimetidine；β-lactam 類</td><td>—</td><td>神經毒性風險</td></tr>
+      <tr><td>Fleet（Na phosphate）</td><td>浣腸/瀉劑</td><td>高血磷風險</td></tr>
+      <tr><td class="hl">Valtrex / Acyclovir（抗病毒）</td><td>帶狀皰疹</td><td><b>意識障礙，應避免使用</b></td></tr>
+      <tr><td class="hl">Amantadine（PK-MERZ）</td><td>A 型流感、巴金森氏症</td><td>未調劑量會意識障礙 → 洗腎病人調整為 <b>200 mg QW</b></td></tr>
+      <tr><td class="hl">楊桃（star fruit）</td><td>水果/果汁</td><td><b>神經毒性</b>＋calcium oxalate 沉積腎小管</td></tr>
+      <tr><td>Gabapentin</td><td>神經痛</td><td>蓄積致意識變化，須大幅減量</td></tr>
+      <tr><td>Metoclopramide</td><td>腸胃藥</td><td>EPS 風險</td></tr>
+      <tr><td>Isoniazid</td><td>抗肺結核</td><td>神經毒性</td></tr>
+      <tr><td>Cinacalcet</td><td>續發性 HPT</td><td>低血鈣等風險留意</td></tr>
+      <tr><td>Opioid analgesics</td><td>止痛</td><td>代謝物蓄積、呼吸抑制</td></tr>
+    </table></div>
+    <p style="font-size:12px;color:var(--mut)">Ref: Schrier 9th edition (11-15)</p>
+  </div>
+</section>
+
+<!-- ═══════════ 14 血液透析時機 ═══════════ -->
+<section class="topic" id="t14" data-title="血液透析時機" data-cat="dial">
+  <div class="thead"><span class="num">14</span><h2>血液透析時機（林石化院長評分）</h2><span class="chip dial">透析決策</span></div>
+  <p class="tsub">腎功能＋臨床症狀＋活動能力三項計分，年齡與心血管條件加分；總分 &gt; 60 → 開始血液透析。</p>
+  <div class="card"><h3>評分表</h3>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>腎功能：Cr（mg/dL）／Ccr（mL/min）</th><th>分數</th><th>臨床症狀嚴重度</th><th>分數</th><th>活動能力嚴重度</th><th>分數</th></tr>
+      <tr><td>Cr ≥ 8（Ccr &lt; 10）</td><td class="hl">30</td><td>Severe（3 項症狀）</td><td class="hl">30</td><td>Severe（臥床）</td><td class="hl">30</td></tr>
+      <tr><td>Cr 5–8（Ccr 10–&lt;20）</td><td>20</td><td>Moderate（2 項症狀）</td><td>20</td><td>Moderate（室內活動）</td><td>20</td></tr>
+      <tr><td>Cr 3–&lt;5（Ccr 20–&lt;30）</td><td>10</td><td>Mild（1 項症狀）</td><td>10</td><td>Mild（可外出）</td><td>10</td></tr>
+    </table></div>
+    <h4>臨床症狀（7 類）</h4>
+    <div class="pills"><span>① 水分滯留（pitting edema、低血清蛋白、肺水腫）</span><span>② 電解質失衡（低血鈉、高血鉀、代謝性酸中毒）</span><span>③ 腸胃（噁心、嘔吐、食慾差、腹瀉）</span><span>④ 心血管（高血壓、心衰竭、心包膜炎）</span><span>⑤ 神經（CNS 障礙、精神異常）</span><span>⑥ 血液（嚴重貧血、出血傾向）</span><span>⑦ 視力障礙（尿毒或 DM 視網膜病變）</span></div>
+    <p><b>加分</b>：年齡 &lt;10 或 &gt;65 歲、嚴重心血管疾病或 general condition poor → <span class="num-hi">+10 分</span>。<b>總分 &gt; 60 → Hemodialysis</b>。</p>
+    <div class="note"><span class="who">院長補充</span>Uremia 病人肝功能異常容易 pseudo-negative——一旦 <b>AST/ALT &gt; 20</b> 就要高度懷疑肝功能異常。</div>
+  </div>
+  <div class="calc" id="calc-hd">
+    <div class="ctitle"><span class="cicon">Σ</span>血液透析時機評分計算機</div>
+    <div class="cdesc">輸入 Cr 或選擇級距、症狀數與活動能力，即時計算總分與建議。</div>
+    <div class="crow">
+      <div class="cfield"><label>Serum Cr（mg/dL）</label><input type="number" id="hd-cr" step="0.1" min="0" value="6.2"></div>
+      <div class="cfield"><label>尿毒症症狀項數（7 類中）</label><select id="hd-sx"><option value="0">0 項（0 分）</option><option value="10">1 項 · Mild（10 分）</option><option value="20" selected>2 項 · Moderate（20 分）</option><option value="30">≥3 項 · Severe（30 分）</option></select></div>
+      <div class="cfield"><label>活動能力</label><select id="hd-act"><option value="0">正常（0 分）</option><option value="10">Mild · 可外出（10 分）</option><option value="20" selected>Moderate · 限室內（20 分）</option><option value="30">Severe · 臥床（30 分）</option></select></div>
+      <div class="cfield"><label>年齡（歲）</label><input type="number" id="hd-age" min="0" value="70"></div>
+    </div>
+    <div class="cchecks">
+      <label><input type="checkbox" id="hd-cv">嚴重心血管疾病</label>
+      <label><input type="checkbox" id="hd-poor">General condition poor</label>
+    </div>
+    <div class="cout">
+      <div><span class="lbl">腎功能</span><span class="big" id="hd-s1">20</span></div>
+      <div><span class="lbl">症狀＋活動＋加分</span><span class="big" id="hd-s2">50</span></div>
+      <div><span class="lbl">總分</span><span class="big" id="hd-total">70</span></div>
+      <span class="verdict na" id="hd-verdict">—</span>
+    </div>
+    <div class="cnote">加分規則：年齡 &lt;10 或 &gt;65、嚴重 CV 疾病、condition poor 任一成立 +10（只加一次）。總分 &gt;60 建議開始血液透析。</div>
+  </div>
+</section>
+
+<!-- ═══════════ 15 RPGN ═══════════ -->
+<section class="topic" id="t15" data-title="快速進行性腎絲球腎炎鑑別診斷" data-cat="gn">
+  <div class="thead"><span class="num">15</span><h2>快速進行性腎絲球腎炎（RPGN）鑑別診斷</h2><span class="chip gn">腎絲球疾病</span></div>
+  <p class="tsub">數週至數月內腎功能快速惡化＋腎炎性尿沉渣（血尿、紅血球圓柱）→ 依免疫病理三大類分流；低補體腎病與冷凝球蛋白血症。</p>
+  <figure class="flowfig" data-flow="rpgn" data-ftitle="RPGN 鑑別診斷路徑（IF 型態 × 血清學）">
+    <figcaption>依手冊圖重繪：Linear IF → anti-GBM；Granular IF → immune complex（補體高低分流）；Pauci-immune → ANCA 相關血管炎。</figcaption>
+  </figure>
+  <div class="grid2">
+    <div class="card"><h3>低補體腎病（Low complement disorders）</h3>
+      <p><b>C3</b> 代表 classic＋alternative pathway；<b>C4</b> 代表 classic pathway。（Brenner 將 PIGN 列為 low C3/C4。）</p>
+      <div class="tblwrap"><table class="tbl" style="min-width:0">
+        <tr><th>補體型態</th><th>疾病</th></tr>
+        <tr><td><b>C3↓ C4↓</b>（classic 活化）</td><td>狼瘡性腎炎、冷凝球蛋白血症、classical MPGN（免疫複合體型）、心內膜炎相關 GN</td></tr>
+        <tr><td><b>C3↓ C4 正常</b>（alternative 活化）</td><td>感染後腎絲球腎炎（PIGN）、C3 glomerulopathy（DDD/C3GN）、aHUS、shunt nephritis</td></tr>
+      </table></div>
+      <ul>
+        <li>PIGN：ASOT/anti-DNase B、感染後 1–3 週；補體 8–12 週恢復，未恢復要想到 C3G/MPGN。</li>
+        <li>持續低 C3＋腎病 → 驗 complement factor H/I、C3 nephritic factor、考慮腎臟切片。</li>
+      </ul>
+    </div>
+    <div class="card"><h3>冷凝球蛋白血症（Cryoglobulinemia）</h3>
+      <ul>
+        <li>診斷 = 血清 <b>cryoglobulin（+）＋腎臟組織侵犯</b>；大多與 <b>C 型肝炎</b>相關（以往稱 essential mixed CG）。</li>
+        <li>全身表現：虛弱、Raynaud's、關節痛、肝脾腫大＋肝功能異常（2/3–3/4）、周邊神經病變、紫斑血管炎皮膚病灶；血清補體下降（<b>尤其 C4</b>）。</li>
+        <li>急性腎炎表現（血尿、高血壓、蛋白尿、進行性腎功能不全）；<b>20% 腎病症候群</b>。</li>
+        <li>病理：LM/EM <b>MPGN</b> 型態、PAS（+）；EM subendothelial deposits 呈 <b>fingerprint</b> 外觀；intracapillary thrombi。</li>
+        <li><b>血漿置換 ± steroid + cytotoxics 適應症</b>：①手指壞死 ②嚴重腎衰竭 ③危及生命之器官侵犯。</li>
+      </ul>
+      <div class="tblwrap"><table class="tbl" style="min-width:0">
+        <tr><th></th><th>Type I</th><th>Type II</th><th>Type III</th></tr>
+        <tr><td>比例</td><td>5–25%</td><td>40–60%</td><td>40–50%</td></tr>
+        <tr><td>免疫球蛋白</td><td>單株 IgM/IgG</td><td><b>單株 IgMκ RF</b>（對抗多株 IgG，&gt;90%）＋多株 IgG</td><td>多株 IgG＋IgM</td></tr>
+        <tr><td>臨床</td><td>常無症狀；高黏稠/血栓：Raynaud、指端缺血、livedo、紫斑；補體少異常</td><td><b>Meltzer's triad</b>：紫斑＋關節痛＋虛弱（25–30%）；↓CH50、RF(+)、↓C4&gt;C3</td><td>疲倦、肌痛、palpable purpura；↓CH50、RF(+)、↓C4&gt;C3</td></tr>
+        <tr><td>相關疾病</td><td>Waldenström、骨髓瘤（淋巴增生疾病）</td><td><b>HCV</b>（感染後 10–15 年；腎病較 III 常見）、HIV、自體免疫</td><td>自體免疫、HCV（感染後 5–10 年）</td></tr>
+        <tr><td>治療</td><td>治療潛在惡性病；高黏稠→PE</td><td>抗病毒＋rituximab</td><td>抗病毒</td></tr>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 16 HAGMA ═══════════ -->
+<section class="topic" id="t16" data-title="高陰離子間隙代謝性酸中毒" data-cat="lyte">
+  <div class="thead"><span class="num">16</span><h2>高陰離子間隙代謝性酸中毒（HAGMA）</h2><span class="chip lyte">電解質酸鹼</span></div>
+  <p class="tsub">院長教學：酸中毒 = H⁺ gain（內因：乳酸、酮酸、尿毒硫酸/磷酸；外因：醇類、aspirin——double gap）或 HCO3⁻ loss（腹瀉 UAG 陰性；RTA UAG 陽性）。含 D-lactic acidosis（曾敏華學長月會）。</p>
+  <div class="card"><h3>判讀流程與 delta/delta</h3>
+    <ol class="steps">
+      <li>pH &lt; 7.35、HCO3 &lt; 24 → 代謝性酸中毒。</li>
+      <li><b>AG = Na − Cl − HCO3</b>：&gt;12 → HAGMA；≤12 → NAGMA。<b>低白蛋白須校正</b>：corrected AG = AG + 2.5 ×（4.5 − albumin g/dL）。</li>
+      <li>算 <b>delta/delta = ΔAG / ΔHCO3 =（AG − 12）/（24 − HCO3）</b> 判定混合異常（見下）。</li>
+      <li>HAGMA 病因依序排查：<b>osmolar gap</b>（醇類）→ ketone（DKA/AKA/飢餓）→ <b>L-lactate</b>（type A 缺氧 / type B）→ 腎衰竭（尿毒）→ 5-oxoproline（慢性 acetaminophen）→ hippurate（甲苯）→ <b>D-lactate</b>（短腸症，常規乳酸檢驗測不到）。</li>
+    </ol>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>delta/delta</th><th>判讀</th></tr>
+      <tr><td>&lt; 0.4</td><td><b>Pure NAGMA</b></td></tr>
+      <tr><td>0.4 – 0.8</td><td><b>Mixed NAGMA + HAGMA</b></td></tr>
+      <tr><td>0.8 – 2.0</td><td><b>Pure HAGMA</b>（典型 AG 酸中毒）</td></tr>
+      <tr><td>&gt; 2.0</td><td><b>HAGMA + 代謝性鹼中毒</b>（或原有代償性呼吸性酸中毒）</td></tr>
+    </table></div>
+    <div class="info"><span class="who">低 AG 的原因（勿漏）</span>①檢驗誤差 ②<b>低白蛋白</b>（肝硬化、腎病、感染、燒傷、癌症、甲狀腺低下）③單株/多株 gammopathy（<b>骨髓瘤</b>）、溴中毒干擾 Cl 測定（鎮靜劑、重症肌無力用藥、草藥明通治痛單）④鋰中毒 ⑤正電離子增加（Ca²⁺、Mg²⁺）。</div>
+    <div class="note"><span class="who">D-lactic acidosis</span>短腸症/腸道細菌過度生長；神經症狀（意識混亂、口齒不清、步態不穩）＋HAGMA 但一般乳酸正常；檢驗須特別指定 <b>D-lactate</b>。治療：禁食碳水、矯正腸道菌相（抗生素）、鹼化。</div>
+  </div>
+  <figure class="flowfig" data-flow="hagma" data-ftitle="HAGMA 病因排查階梯：osmolar gap → ketone → lactate → 尿毒 → 少見病因">
+    <figcaption>依院長教學順序重繪：每一關陽性即找到病因（往右），陰性往下一關；delta/delta 另行判定混合異常。</figcaption>
+  </figure>
+  <div class="calc" id="calc-acid">
+    <div class="ctitle"><span class="cicon">Δ</span>酸鹼判讀計算機：AG／校正 AG／delta-delta＋UAG／UOG</div>
+    <div class="cdesc">輸入血清與尿液數據，即時判讀 AG 型態、混合異常與尿銨排除能力（NAGMA 鑑別）。</div>
+    <div class="crow">
+      <div class="cfield"><label>血清 Na（mmol/L）</label><input type="number" id="ac-na" value="138"></div>
+      <div class="cfield"><label>血清 Cl（mmol/L）</label><input type="number" id="ac-cl" value="100"></div>
+      <div class="cfield"><label>血清 HCO3（mmol/L）</label><input type="number" id="ac-hco3" value="12"></div>
+      <div class="cfield"><label>Albumin（g/dL）</label><input type="number" id="ac-alb" step="0.1" value="4.0"></div>
+    </div>
+    <div class="crow">
+      <div class="cfield"><label>尿 Na（mmol/L）</label><input type="number" id="ac-una" value="25"></div>
+      <div class="cfield"><label>尿 K（mmol/L）</label><input type="number" id="ac-uk" value="20"></div>
+      <div class="cfield"><label>尿 Cl（mmol/L）</label><input type="number" id="ac-ucl" value="80"></div>
+      <div class="cfield"><label>尿 Osm（mosmol/kg，選填）</label><input type="number" id="ac-uosm" placeholder="例：600"></div>
+      <div class="cfield"><label>尿 UUN（mg/dL，選填）</label><input type="number" id="ac-uun" placeholder="例：500"></div>
+      <div class="cfield"><label>尿 Glucose（mg/dL，選填）</label><input type="number" id="ac-uglu" placeholder="0"></div>
+    </div>
+    <div class="cout">
+      <div><span class="lbl">AG</span><span class="big" id="ac-ag">26</span></div>
+      <div><span class="lbl">校正 AG</span><span class="big" id="ac-cag">27.3</span></div>
+      <div><span class="lbl">Δ/Δ</span><span class="big" id="ac-dd">1.25</span></div>
+      <div><span class="lbl">UAG</span><span class="big" id="ac-uag">−35</span></div>
+      <div><span class="lbl">UOG / UNH4⁺</span><span class="big" id="ac-uog">—</span></div>
+      <span class="verdict na" id="ac-verdict">—</span>
+    </div>
+    <div class="cnote">UOG = Uosm − [2×(UNa+UK) + UUN/2.8 + Uglu/18]；UNH4⁺ ≈ UOG/2。酸中毒時 NH4⁺ 應 &gt;200 mmol/day；UAG 陰性（−20~−50）表 NH4⁺ 排除增加（腹瀉）；UAG 陽性但 UOG &gt;400 仍代表 NH4⁺ 高（如甲苯中毒——UAG 只測得到與 Cl 一起排的 NH4⁺）。</div>
+  </div>
+</section>
+
+<!-- ═══════════ 17 NAGMA ═══════════ -->
+<section class="topic" id="t17" data-title="非陰離子間隙代謝性酸中毒" data-cat="lyte">
+  <div class="thead"><span class="num">17</span><h2>非陰離子間隙代謝性酸中毒（NAGMA）</h2><span class="chip lyte">電解質酸鹼</span></div>
+  <p class="tsub">魏光宇／廖宸逸編修（Brenner 10th）。高氯性代謝性酸中毒：直接失 NaHCO3（GI/腎）、NH4⁺ 排除不足、酸生成過多（Cl gain）。</p>
+  <figure class="flowfig" data-flow="nagma" data-ftitle="NAGMA 鑑別診斷：UAG → UOG → 病因分流">
+    <figcaption>依手冊流程重繪：以 UAG 估計尿 NH4⁺；UAG 陽性時以 UOG 校正 unmeasured anions 之干擾。</figcaption>
+  </figure>
+  <div class="grid2">
+    <div class="card"><h3>公式與正常值</h3>
+      <div class="formula">Normal AG = 0.2 × [albumin g/L] + 1.5 × [phosphate mmol/L]</div>
+      <ul>
+        <li>Albumin 每降 <b>1 g/L</b> → AG 降 <b>2.5 mEq/L</b>（正常 albumin 4.5 g/dL）。</li>
+        <li>例：albumin 1.5 g/dL、未校正 AG 10 → 校正後 AG =（4.5−1.5）×2.5+10 = <b>17.5（其實是 HAGMA！）</b></li>
+        <li>代謝性酸中毒時 <b>NH4⁺ 排除應 &gt;200 mmol/day</b>。排除不足機轉：①髓質間質 NH3 可用性下降 ②遠端腎元淨 H⁺ 分泌下降。</li>
+        <li>正常 UAG（健康人）20–90；酸中毒時陽性 20–90 = NH4⁺ 排除低/正常；陰性 −20~−50 = NH4⁺ 排除增加（腹瀉）。</li>
+        <li>正常 UNH4⁺ = <b>5–50 mEq/L</b>；正常 UOG = <b>10–100 mosmol/kg</b>。</li>
+      </ul>
+      <div class="formula">UOG = Uosm − [ 2×(UNa + UK) + UUN(mg/dL)/2.8 + Uglucose(mg/dL)/18 ]　；　UNH4⁺ = UOG ÷ 2</div>
+      <p><b>UOG 限制</b>：①尿素分解菌 UTI ②其他滲透活性非銨溶質（甘露醇、酮酸等）。Uosm 最大貢獻者為銨鹽（NH4Cl＋與 beta-hydroxybutyrate、hippurate 等 unmeasured anion 一起排的 NH4⁺）。</p>
+    </div>
+    <div class="card"><h3>病因分類</h3>
+      <ul>
+        <li><b>直接失 NaHCO3</b>：腹瀉（分泌型）、胰臟廔管、輸尿管分流（ureter diversion）；pRTA（重金屬、遺傳、骨髓瘤）。→ <b>UAG 陰性、UOG &gt;400、NH4⁺ &gt;200 mEq/L</b>（腹瀉）。</li>
+        <li><b>間接失鹼（NH4⁺/H⁺ 分泌缺陷）</b>：慢性腎衰竭、dRTA（<b>Sjögren、SLE</b>）。→ <b>UAG 陽性、UOG &lt;150、NH4⁺ &lt;75 mEq/L</b>。</li>
+        <li><b>酸生成過多（Cl gain／有機陰離子流失）</b>：hippuric acid（甲苯代謝——hippurate 陰離子排除 &gt; NH4⁺ 排除）、大量 ketonuria、慢性 acetaminophen（pyroglutamate/5-oxoproline）、NH4Cl/HCl 負荷、NaCl、TPN（陽離子胺基酸 lysine/arginine hydrochloride）。</li>
+        <li><b>甲苯吸食</b>：UNH4⁺ <b>高</b>但 UCl 低 → UAG 陽性<b>假象</b>；UpH &gt;5.3、低血鉀（機轉詳見專題 19）。</li>
+        <li>高血鉀性 NAGMA → <b>hypoaldosteronism 或 pseudohypoaldosteronism（type 4 RTA）</b>；低血鉀性 → distal RTA。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 18 小兒酸中毒 ═══════════ -->
+<section class="topic" id="t18" data-title="小兒代謝性酸中毒鑑別診斷" data-cat="lyte">
+  <div class="thead"><span class="num">18</span><h2>小兒代謝性酸中毒鑑別診斷</h2><span class="chip lyte">電解質酸鹼</span><span class="chip tox">先天代謝</span></div>
+  <p class="tsub">參考 UCSF Children's Hospital ICNHS Manual。兒童 AG 切點與成人不同；高 AG 且 osmolar gap 增加要想到先天代謝錯誤（IEM）與毒物。</p>
+  <figure class="flowfig" data-flow="peds" data-ftitle="小兒代謝性酸中毒鑑別診斷流程">
+    <figcaption>依手冊流程重繪：AG &gt;14（兒童）／&gt;16（嬰兒）為高 AG；osmolar gap ≥10 提示醇類/IEM；乳酸、酮體、腎功能分流。</figcaption>
+  </figure>
+  <div class="card"><h3>Inborn Errors of Metabolism（IEM）</h3>
+    <p>單基因缺陷造成代謝路徑阻斷：基質堆積或產物缺乏；<b>體隱性或 X 染色體隱性</b>遺傳。新生兒/嬰兒餵食後發病、家族近親婚配/智能障礙/SIDS 病史要警覺。</p>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>類別</th><th>代表疾病</th><th>特徵</th></tr>
+      <tr><td><b>Organic acidemias</b></td><td>Methylmalonic acidemia、Propionic acidemia、Multiple carboxylase deficiency</td><td>顯著代謝性酸中毒＋ketosis、乳酸輕中度升高、高血氨、嘔吐、腦病變、中性球/血小板低下</td></tr>
+      <tr><td><b>脂肪酸氧化缺陷</b></td><td>短/中/長鏈 acyl-CoA dehydrogenase 缺陷（<b>MCAD 最常見</b>）</td><td><b>低酮性低血糖</b>＋高血氨＋心肌病變；Reye's syndrome</td></tr>
+      <tr><td><b>胺基酸病變</b></td><td>PKU、遺傳性酪胺酸血症、非酮性高甘胺酸血症、<b>MSUD</b>、homocystinuria</td><td>酪胺酸血症：新生兒出血傾向（肝病）→ 嬰兒期 renal Fanconi；MSUD：出生第 1 週末餵食困難、嗜睡、昏迷、抽搐＋<b>特殊氣味（楓糖）</b></td></tr>
+      <tr><td><b>原發性乳酸酸中毒</b></td><td>Pyruvate dehydrogenase/carboxylase 缺陷、cytochrome oxidase 缺陷</td><td>嚴重乳酸酸中毒</td></tr>
+      <tr><td><b>尿素循環缺陷</b></td><td>Citrullinemia、OTC deficiency、Argininosuccinic aciduria</td><td>無法解毒氮：<b>高血氨＋呼吸性鹼中毒</b>（非酸中毒！）</td></tr>
+      <tr><td><b>碳水化合物代謝異常</b></td><td>Galactosemia、遺傳性果糖不耐、fructose-1,6-diphosphatase 缺陷、肝糖儲積症</td><td>低血糖、肝脾腫大、乳酸酸中毒或酮症</td></tr>
+      <tr><td><b>溶小體儲積症</b></td><td>黏多醣症、Tay-Sachs、Niemann-Pick、Gaucher</td><td>嬰兒後期出現、器官腫大、面容粗糙、神經退化；<b>無特異檢驗異常</b></td></tr>
+      <tr><td><b>過氧化體病變</b></td><td>Zellweger syndrome、新生兒 ALD</td><td>大前囟、器官腫大、Down-like 面容、癲癇、chondrodysplasia punctata</td></tr>
+    </table></div>
+    <h4>懷疑 IEM 的線索</h4>
+    <ul>
+      <li><b>病史</b>：近親婚配、智能障礙或 SIDS 家族史；開始餵食/換配方奶後發病；生長遲滯、嗜睡、反覆嘔吐、餵食困難、皮疹、癲癇、打嗝、呼吸暫停、呼吸急促。</li>
+      <li><b>理學</b>：呼吸急促/暫停、嗜睡、張力過高/過低、肝脾腫大、外生殖器不明、黃疸、粗陋面容、皮疹/色素斑、眼部異常（白內障、水晶體異位、色素性視網膜病）、顱內出血、<b>特殊氣味</b>。</li>
+      <li><b>檢驗</b>：高 AG 代謝性酸中毒、原發性呼吸性鹼中毒、高血氨、低血糖、酮症/酮尿、<b>低 BUN</b>、高膽紅素、乳酸酸中毒、高 lactate/pyruvate 比、尿中非葡萄糖還原物質、肝功能與 PT/PTT 異常、中性球/血小板低下。</li>
+    </ul>
+  </div>
+</section>
+<!-- ═══════════ 19 強力膠吸食 ═══════════ -->
+<section class="topic" id="t19" data-title="強力膠吸食" data-cat="tox">
+  <div class="thead"><span class="num">19</span><h2>強力膠吸食（Toluene / Glue Sniffing）</h2><span class="chip tox">毒理中毒</span><span class="chip lyte">電解質酸鹼</span></div>
+  <p class="tsub">Toluene（C6H5CH3）代謝為 benzoate → hippurate；表現酷似 dRTA，但尿銨排泄其實很高。</p>
+  <div class="grid2">
+    <div class="card"><h3>與 dRTA 的異同</h3>
+      <ul>
+        <li><b>共同點</b>：non-AG 代謝性酸中毒＋低血鉀＋高尿 pH。</li>
+        <li><b>最大差別</b>：UNH4⁺ 在甲苯中毒是<b>高的</b>；RTA 是低的。</li>
+        <li><b>排 ammonia 的能力 = HCO3⁻ generation 能力</b>。</li>
+      </ul>
+      <h4>機轉連鎖</h4>
+      <ol class="steps">
+        <li>初期為 <b>high-AG 型</b>（benzoate、hippurate 留在 ECF）；腎功能正常時迅速由絲球過濾＋腎小管分泌排出。</li>
+        <li>Hippurate 與 <b>Na⁺、K⁺</b> 一起排出 → <b>UAG 陽性</b>（UAG 只偵測與 Cl⁻ 一起排的 NH4⁺）→ 被誤判為 NH4⁺ 排除低，其實很高！</li>
+        <li>早期流失 sodium hippurate → 體液收縮 → <b>續發性高醛固酮</b> → 遠端小管鈉輸送增加 → <b>腎性漏鉀</b>。</li>
+        <li>低血鉀進一步促進腎臟 ammoniagenesis（NH3 + H⁺ → NH4⁺），尿 pH &gt; 5.5。</li>
+      </ol>
+    </div>
+    <div class="card"><h3>診斷要點</h3>
+      <ul>
+        <li>年輕病人、特殊氣味、皮膚/口鼻膠漬；代謝性酸中毒＋嚴重低血鉀（可致麻痺、橫紋肌溶解）。</li>
+        <li>UAG（+）但 <b>UOG 高</b>（hippurate 為 unmeasured anion）→ 用 UOG 校正判讀。</li>
+        <li>UNH4⁺ 高＋UCl 相對低：尿中陽離子過剩（參見專題 24「UNa↓ UCl↑」鑑別）。</li>
+        <li>治療：停止暴露、大量補鉀（常需 &gt;200 mmol）、輸液矯正體液收縮；酸中毒隨 hippurate 排除與腎臟再生 HCO3⁻ 而改善。</li>
+      </ul>
+      <div class="info"><span class="who">一句話</span>Toluene intoxication 的酸中毒主因是<b>「有機陰離子（hippurate）流失速度 &gt; NH4⁺ 排除速度」</b>，而非腎小管酸化缺陷。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 20 毒理學 ═══════════ -->
+<section class="topic" id="t20" data-title="毒理學" data-cat="tox">
+  <div class="thead"><span class="num">20</span><h2>毒理學（Toxicology）：解毒劑與透析適應症</h2><span class="chip tox">毒理中毒</span><span class="chip dial">血液淨化</span></div>
+  <p class="tsub">常見中毒之專一解毒劑、劑量與體外清除（HD/hemoperfusion）適應症總表。</p>
+  <div class="card"><h3>解毒劑與透析適應症總表</h3>
+    <div class="tblwrap"><table class="tbl" style="min-width:820px">
+      <tr><th>中毒</th><th>解毒劑／治療</th><th>中毒表現與要點</th><th>透析（HD）適應症</th></tr>
+      <tr><td><b>Acetaminophen</b><br><span style="font-size:11.5px;color:var(--mut)">兒童最大 80 mg/kg/day；成人 4 g/day；毒性 250 mg/kg 或 24 hr &gt;12 g；4 hr 內達血中高峰；治療濃度 10–20 mcg/mL</span></td><td><b>N-acetylcysteine（NAC）</b>，急性攝入 <b>8 小時內</b>開始。口服：loading 140 mg/kg st（4 hr 內），維持 70 mg/kg Q4H；IV：150 mg/kg over 1 hr → 50 mg/kg over 4 hr → 100 mg/kg over 16 hr。給到血中濃度測不到；肝毒性時停藥條件：AST &lt;1000＋bilirubin/INR 正常，或肝移植後</td><td>急性肝炎（<b>AST &gt;3000</b>）、PT/INR 延長。危險因子：慢性酗酒、CYP2E1 誘導藥物、營養不良、基因多型性、年長</td><td>—（以 NAC 為主）</td></tr>
+      <tr><td><b>有機磷 Organophosphate</b></td><td><b>Atropine challenge</b>：成人 1 mg IV（兒童 0.01–0.02 mg/kg）；活性碳 50 g（兒童 1 g/kg）。Atropine 2–5 mg IV/IM/IO bolus（兒童 0.05 mg/kg），<b>每 3–5 分鐘加倍</b>直到分泌物與喘鳴停止。<b>Pralidoxime</b> 30 mg/kg（兒童 25–50）IV over 30 min，可 30 min 後重複或維持 ≥8 mg/kg/hr（兒童 10–20）</td><td><b>SLUDGE</b>（流涎、流淚、排尿、排便、腸胃蠕動、嘔吐）；<b>BBB</b>（心搏過緩、支氣管分泌物、支氣管痙攣）；<b>DUMBELS</b>（+瞳孔縮小）</td><td>—</td></tr>
+      <tr><td><b>甲醇／乙二醇</b><br><span style="font-size:11.5px;color:var(--mut)">致死劑量 1 g/kg；血中約 20 mg/dL 即具特異器官毒性</span></td><td><b>Fomepizole 15 mg/kg IV → 10 mg/kg Q12H</b>（或 ethanol）；pH &lt;7.3 給 NaHCO3 1–2 mEq/kg IV bolus</td><td>甲醇代謝物 formate：視網膜/基底核損傷（視力模糊、中心暗點、失明）；乙二醇：<b>oxalate 結晶</b>阻塞腎小管 → 寡尿/無尿 AKI、腰痛、血尿</td><td class="hl">①pH &lt;7.3 或 AG &gt;24 ②甲醇 &gt;20 mEq/L（6.2 mmol/L）／乙二醇 &gt;20 mEq/L（3.2 mmol/L）；Brenner：&gt;50 → HD、&gt;20 → fomepizole ③終端器官損傷（昏迷、癲癇、視力、腎衰竭）④osmolar gap &gt;10 ⑤乙二醇 oxalate 結晶尿</td></tr>
+      <tr><td><b>水楊酸 Salicylate</b></td><td><b>鹼化血清與尿液（urine pH &gt;7.5）</b></td><td><b>呼吸性鹼中毒＋高 AG 酸中毒</b>；非心因性肺水腫</td><td class="hl">①CNS 症狀 ②肺水腫 ③pH &lt;7.2 ④AKI ⑤治療中仍惡化 ⑥血中濃度 &gt;100 mg/dL</td></tr>
+      <tr><td><b>Valproic acid（Depakine）高血氨</b><br><span style="font-size:11.5px;color:var(--mut)">血氨正常 28–70 μg/dL；本院 depakine 單位 µg/mL（1 µg/mL = 1 mg/L = 6.93 µmol/L）</span></td><td>活性碳 1 g/kg（max 50 g）；<b>L-carnitine</b> 100 mg/kg IV（max 6 g）st over 30 min → 15 mg/kg Q4H over 10–30 min。適應症：昏迷、嚴重肝毒性、VPA &gt;450 mcg/mL、VPA 相關高血氨腦病變</td><td>血氨 &gt;100 µg/dL 無症狀；或 &gt;80 µg/dL＋症狀</td><td>建議：VPA &gt;1300 mg/L、腦水腫、休克；合理：&gt;900 mg/L、昏迷/呼吸抑制需插管、pH &lt;7.10、急性高血氨腦病變</td></tr>
+      <tr><td><b>鈣離子通道阻斷劑 CCB</b></td><td><b>High-dose insulin（HDI）</b>：1 unit/kg bolus（BS &lt;400 mg/dL 先給 D5W 0.5 g/kg bolus）→ 0.5–1 unit/kg/hr 輸注，可上調至 <b>10 units/kg/hr</b>；維持血糖 110–150 mg/dL。療程 9 hr–2 天；第 1 小時 <b>BS Q20min</b> 後 QH、<b>K QH</b>；維持 HR &gt;50、SBP &gt;100</td><td>強心作用（positive inotropy）為治療機轉；另補 calcium、dextrose、glucagon</td><td>—</td></tr>
+      <tr><td><b>鋰 Lithium</b><br><span style="font-size:11.5px;color:var(--mut)">治療濃度 0.8–1.2 mEq/L；血中濃度常與臨床毒性<b>不平行</b></span></td><td>HD 清除率 70–170 mL/min（腎清除僅 10–40）；生命徵象不穩或 rebound → <b>CVVHD</b></td><td>併發症：<b>腎因性尿崩（NDI）</b>、甲狀腺功能低下/亢進</td><td class="hl">①&gt;5 mEq/L ②&gt;4 mEq/L＋腎功能不全（Cr &gt;2.0）③<b>CNS 併發症（不論濃度）</b>④&gt;2.5 mEq/L＋中毒徵象（癲癇、意識改變）或無法積極輸液（CHF）。HD 後 <b>Q6H 追濃度（rebound）</b>，目標 HD 後 6–8 hr &lt;1 mEq/L；無症狀＋&lt;1.5 mEq/L 可出院</td></tr>
+      <tr><td><b>巴拉刈 Paraquat</b><br><span style="font-size:11.5px;color:var(--mut)">20–24% 溶液 30 mL 即致死；尿液定性快篩（排除用）</span></td><td>目前<b>無證實有效</b>之治療。GI 去污：活性碳 1 g/kg；<span class="tag red">洗胃與催吐禁忌</span>（腐蝕傷）。Hemoperfusion（<b>4 小時內</b>做 4 hr）或 HD（低蛋白結合）＋後續 HDF/重複 hemoperfusion 可能有益。CYC＋類固醇 RCT 無效；NAC、salicylate、deferoxamine、vit C/E 證據不足</td><td>速效非選擇性除草劑；肺纖維化、多重器官衰竭</td><td><b>避免氧氣治療</b>（加重肺毒性）；監測 SpO2；支持性照護</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- ═══════════ 21 CAPD 腹膜炎 ═══════════ -->
+<section class="topic" id="t21" data-title="腹膜透析腹膜炎" data-cat="dial">
+  <div class="thead"><span class="num">21</span><h2>腹膜透析腹膜炎（CAPD Peritonitis）</h2><span class="chip dial">透析併發症</span><span class="chip urgent">感染急症</span></div>
+  <p class="tsub">ISPD Guidelines／Recommendations。診斷三要素（症狀、透出液混濁 WBC &gt;100/µL 且 PMN &gt;50%、培養陽性）符合兩項即可診斷；經驗性抗生素須同時覆蓋格蘭氏陽性＋陰性菌。</p>
+  <figure class="flowfig" data-flow="capd" data-ftitle="CAPD 腹膜炎處置流程（ISPD 建議 + 三總 regimen）">
+    <figcaption>依手冊 ISPD 流程圖重繪：留取檢體 → 0–6 小時內 IP 經驗性抗生素 → 依培養調整 → 5 天未改善（refractory）→ 拔管。</figcaption>
+  </figure>
+  <div class="grid2">
+    <div class="card"><h3>經驗性抗生素（ISPD）</h3>
+      <ul>
+        <li>檢體（透出液 cell count＋Gram stain＋培養，血瓶接種）留取後<b>盡快、最遲 6 小時內</b>開始 IP 經驗性治療。</li>
+        <li><b>G(+) 覆蓋</b>：vancomycin 或第一代 cephalosporin；<b>G(−) 覆蓋</b>：第三代 cephalosporin（ceftazidime）或 aminoglycoside。</li>
+        <li>Aminoglycoside 採 intermittent dosing 時 <b>dwell time 須 ≥6 小時</b>（吸收足夠）；避免長期重複療程（耳毒性/殘餘腎功能）。</li>
+        <li>培養出陽性後依藥物敏感性調整；Enterococcus → ampicillin IP；MRSA → vancomycin；Pseudomonas → 兩種不同機轉抗生素（如 ceftazidime＋aminoglycoside/oral ciprofloxacin）。</li>
+        <li>療程一般 <b>2 週</b>（Pseudomonas、S. aureus 3 週）。</li>
+      </ul>
+      <h4>三總 CAPD regimen</h4>
+      <ol class="steps">
+        <li><b>Vancomycin 1 g/L IP stat</b> → 之後每包 <b>25 mg/L</b>。</li>
+        <li><b>Ceftazidime 500 mg/L IP stat</b> → 之後每包 <b>125 mg/L</b>。</li>
+        <li>反覆腹膜炎：Vancomycin 1 g IV TIW＋Ceftazidime 1 g IV QD；或上述 IP regimen＋<b>Sintrix 2 g IV QD</b>。</li>
+      </ol>
+      <div class="note"><span class="who">院內提醒</span>感染科 vancomycin（1 amp = 1.0 g）、ceftazidime（1 amp = 2.0 g）常整支開立造成劑量浪費，注意核對。腹膜炎時<b>第一包 IP 加 heparin 1000 U（0.2 mL）</b>防纖維阻塞——先確定無 bleeding tendency，視狀況加在其他包。</div>
+    </div>
+    <div class="card"><h3>難治與拔管時機</h3>
+      <ul>
+        <li><b>Refractory peritonitis</b>：適當抗生素 <b>5 天</b>透出液仍混濁/未改善 → <b>拔除導管</b>（保留導管徒增死亡率與腹膜損傷）。</li>
+        <li><b>黴菌性腹膜炎</b>：立即拔管＋抗黴菌治療。</li>
+        <li>Relapsing（停藥 4 週內同菌種復發）、repeat peritonitis、同時出口/隧道感染 → 考慮拔管或同時換管。</li>
+        <li>拔管後改 HD，腹膜休息 ≥2–3 週再評估重新植管。</li>
+      </ul>
+      <h4>小兒 PD regimen</h4>
+      <ul>
+        <li>PD 置換液量 <b>10 mL/kg</b>（例：3500 g → 35 mL，2.5% 透析液）。</li>
+        <li>Input 5 min → <b>dwell 45 min</b> → output 10 min，1 小時 1 cycle、一天 24 cycles。</li>
+        <li>若 input − output &gt; 3.25（脫水不足）→ 改用 <b>4.25%</b> 透析液。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 22 腎功能 ═══════════ -->
+<section class="topic" id="t22" data-title="腎功能" data-cat="admin">
+  <div class="thead"><span class="num">22</span><h2>腎功能評估與 eGFR 公式</h2><span class="chip admin">基礎評估</span></div>
+  <p class="tsub">GFR 正常值與老化、Creatinine/Ccr 限制、CG／MDRD／Cystatin C／CKD-EPI 公式比較。</p>
+  <div class="grid2">
+    <div class="card"><h3>GFR 與測量工具限制</h3>
+      <ul>
+        <li>年輕男性 GFR ≈ <b>130</b>、女性 ≈ <b>120 mL/min/1.73m²</b>；<b>40 歲後每增 1 歲降 1 mL/min/1.73m²</b>。核醫 <sup>99m</sup>Tc-DTPA dynamic imaging 易<b>高估</b>真實腎功能。</li>
+        <li><b>Creatinine</b> 受年齡、性別、種族、肌肉量、食物、藥物（Baktar、cimetidine 抑制分泌→假性上升）與檢驗方法影響。<b>CKD 病人 Cr 下降代表預後差</b>（營養不良）。</li>
+        <li><b>Ccr</b>：高估健康人與 CKD；可用於懷孕、營養不良、四肢癱瘓、素食者、腎功能快速變化者。</li>
+        <li><b>Cystatin C</b>：完全由近曲小管吸收代謝；參考值 <b>0.5–1 mg/L</b>，eGFR 70–90 即開始上升（比 Cr 更早）；惡性腫瘤、HIV、甲狀腺亢進、類固醇會使其上升；ICU AKI、心臟術後、顯影劑後 AKI 之早期 marker。</li>
+      </ul>
+      <div class="note"><span class="who">院長小提醒</span>CKD 診斷一定要有 ①<b>結構異常</b>或 ②<b>蛋白尿</b>，去算 eGFR 才有意義——否則會冒出一堆 CKD stage 1 病人。</div>
+    </div>
+    <div class="card"><h3>公式與適用性</h3>
+      <div class="formula">CG：Ccr = (140 − age) × BW(kg) × (0.85 女性) ÷ (72 × Cr)</div>
+      <ul><li>CG 高估 GFR（腎小管分泌 Cr）；肥胖、水腫、素食、營養不良、截肢者失真。</li></ul>
+      <div class="formula">MDRD：eGFR = 186 × Cr<sup>−1.154</sup> × age<sup>−0.203</sup> × 1.212（黑人）× 0.742（女性）</div>
+      <ul>
+        <li>不適用 &gt;75 歲、小孩、孕婦、腎功能快速變化者、亞洲人；eGFR &gt;60 時<b>低估</b>、&lt;20 或腎病症候群時<b>高估</b>；老年與肥胖者比 CG 準。</li>
+      </ul>
+      <div class="formula">CKD-EPI（2009）：女 144 × (Cr/0.7)<sup>−0.329 或 −1.209</sup> × 0.993<sup>age</sup>；男 141 × (Cr/0.9)<sup>−0.411 或 −1.209</sup> × 0.993<sup>age</sup></div>
+      <ul><li>指數：Cr ≤ 切點用 −0.329（女）/−0.411（男）；&gt; 切點用 −1.209。<b>eGFR &gt;60 時特別可用</b>（修正 MDRD 侷限）。</li></ul>
+    </div>
+  </div>
+  <div class="calc" id="calc-egfr">
+    <div class="ctitle"><span class="cicon">ƒ</span>eGFR 計算機（CKD-EPI 2009／MDRD／Cockcroft-Gault）</div>
+    <div class="cdesc">三公式並列比較，即時給出數值與 CKD 分期（G1–G5）。</div>
+    <div class="crow">
+      <div class="cfield"><label>Serum Cr（mg/dL）</label><input type="number" id="eg-cr" step="0.01" min="0.1" value="1.8"></div>
+      <div class="cfield"><label>年齡（歲）</label><input type="number" id="eg-age" min="1" value="68"></div>
+      <div class="cfield"><label>體重（kg，CG 用）</label><input type="number" id="eg-wt" min="1" value="62"></div>
+      <div class="cfield"><label>性別</label><select id="eg-sex"><option value="m">男</option><option value="f" selected>女</option></select></div>
+    </div>
+    <div class="cout">
+      <div><span class="lbl">CKD-EPI 2009</span><span class="big" id="eg-epi">—</span></div>
+      <div><span class="lbl">MDRD</span><span class="big" id="eg-mdrd">—</span></div>
+      <div><span class="lbl">CG（mL/min）</span><span class="big" id="eg-cg">—</span></div>
+      <span class="verdict na" id="eg-verdict">—</span>
+    </div>
+    <div class="cnote">單位 mL/min/1.73m²（CG 為 mL/min）。CKD 分期：G1 ≥90、G2 60–89、G3a 45–59、G3b 30–44、G4 15–29、G5 &lt;15。分期須合併結構異常或蛋白尿證據才成立。</div>
+  </div>
+</section>
+
+<!-- ═══════════ 23 急性腎衰竭 ═══════════ -->
+<section class="topic" id="t23" data-title="急性腎衰竭" data-cat="urgent">
+  <div class="thead"><span class="num">23</span><h2>急性腎衰竭（AKI）與慢性腎衰竭急性惡化</h2><span class="chip urgent">急症鑑別</span></div>
+  <p class="tsub">RIFLE／AKIN／KDIGO 分期、prerenal vs ATN 尿液指標、現代 kidney injury biomarker（renal angina 概念）、AKI-on-CKD 五種軌跡。</p>
+  <div class="card"><h3>RIFLE／AKIN／KDIGO 分期對照</h3>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>系統</th><th>Stage 1</th><th>Stage 2</th><th>Stage 3</th></tr>
+      <tr><td><b>RIFLE</b></td><td><b>R</b>isk：Cr ×1.5 或 GFR ↓&gt;25%；UO &lt;0.5 mL/kg/hr ×6 hr</td><td><b>I</b>njury：Cr ×2 或 GFR ↓&gt;50%；UO ×12 hr</td><td><b>F</b>ailure：Cr ×3 或 GFR ↓&gt;75%、Cr ≥4 且急性上升 ≥0.5；UO &lt;0.3 ×24 hr 或無尿 12 hr。（L：&gt;4 週；E：&gt;3 月）</td></tr>
+      <tr><td><b>AKIN</b></td><td>Cr ↑≥0.3 mg/dL（48 hr 內）或 ×1.5；UO &lt;0.5 ×6 hr</td><td>Cr ×2；UO ×12 hr</td><td>Cr ×3 或 ↑≥0.3 且 Cr ≥4；UO &lt;0.3 ×24 hr 或無尿 12 hr；開始 RRT</td></tr>
+      <tr><td><b>KDIGO</b></td><td>Cr ↑≥0.3（48 hr）或 ×1.5–1.9（7 天）；UO &lt;0.5 ×6–12 hr</td><td>Cr ×2–2.9；UO &lt;0.5 ×≥12 hr</td><td>Cr ×3 或 ≥4.0；開始 RRT；&lt;18 歲 eGFR &lt;35；UO &lt;0.3 ×≥24 hr 或無尿 ≥12 hr</td></tr>
+    </table></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>Prerenal vs ATN（尿液指標）</h3>
+      <div class="tblwrap"><table class="tbl" style="min-width:0">
+        <tr><th>指標</th><th>Prerenal</th><th>ATN</th></tr>
+        <tr><td>UNa（mmol/L）</td><td>&lt;10–20</td><td>&gt;20–40</td></tr>
+        <tr><td>FENa</td><td><b>&lt;1%</b></td><td><b>&gt;2%</b></td></tr>
+        <tr><td>FEUrea（可用利尿劑者）</td><td>&lt;35%</td><td>50–65%</td></tr>
+        <tr><td>Uosm（mosmol/kg）</td><td>&gt;500</td><td>&lt;350（等張尿）</td></tr>
+        <tr><td>U/P Cr</td><td>&gt;40</td><td>&lt;20</td></tr>
+        <tr><td>尿沉渣</td><td>正常/hyaline casts</td><td><b>muddy brown granular casts</b>、腎小管上皮細胞</td></tr>
+      </table></div>
+      <p>例外：顯影劑、rhabdomyolysis/hemolysis、早期 GN、UTI、HRS、低鈉飲食造成之 AKI，<b>FENa 可 &lt;1%</b>。BUN/Cr &gt;20 支持 prerenal。</p>
+    </div>
+    <div class="card"><h3>Biomarker：結構 × 功能二維判讀</h3>
+      <figure class="flowfig" data-chart="biomarker" data-ftitle="現代 AKI biomarker 2×2：功能（Cr）× 損傷（NGAL/Cystatin C）" style="margin:8px 0">
+        <figcaption>ADQI 第 12 次共識會議概念重繪。三總數據：<b>Cystatin C &gt;0.8 mg/L＋urine NGAL/Cr = 200 → PPV 88%、NPV 90%</b>。</figcaption>
+      </figure>
+      <ul>
+        <li><b>Non-AKI</b>：功能（−）損傷（−）。</li>
+        <li><b>Prerenal（functional AKI）</b>：功能（+）損傷（−）→ 輸液反應佳。</li>
+        <li><b>Renal angina（subclinical AKI）</b>：功能（−）損傷（+）→ Cr 還沒升但已有腎小管損傷，<b>預後較差，須積極保護</b>。</li>
+        <li><b>ATN（structural AKI）</b>：功能（+）損傷（+）。</li>
+      </ul>
+    </div>
+  </div>
+  <figure class="flowfig" data-chart="akitraj" data-ftitle="AKI-on-CKD（慢性腎衰竭急性惡化）五種 eGFR 軌跡">
+    <figcaption>依手冊示意圖重繪：Normal → steady stable → steady unstable → unsteady stable → unsteady unstable（預後由好到壞）。</figcaption>
+  </figure>
+  <div class="card"><h3>判讀重點（院長）</h3>
+    <ul>
+      <li><b>Unstable</b> 代表預後一定不好；<b>unsteady</b> 代表腎功能惡化次數（反覆 AKI）。</li>
+      <li>預後好→壞：<b>Normal → steady stable → steady unstable → unsteady stable → unsteady unstable</b>。</li>
+      <li><span class="tag amber">易誤判</span><b>Steady unstable</b>：看似 eGFR 恢復（Cr 在 0–1 之間），實則 <b>hyperfiltration</b>。例：同樣 30→80 歲，Cr 1.0→1.0 為 normal；<b>Cr 1.0→0.6</b> 為 steady unstable——考慮 hyperthyroidism 或 malnutrition（肌肉量流失）。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ 24 離子排除分率 ═══════════ -->
+<section class="topic" id="t24" data-title="離子排除分率" data-cat="lyte">
+  <div class="thead"><span class="num">24</span><h2>離子排除分率（FEX）與 TTKG</h2><span class="chip lyte">電解質酸鹼</span></div>
+  <p class="tsub">2017/10/18 廖宸逸醫師編、2018/03/26 林石化院長親授。尿電解質無固定參考值，須隨病人狀況與用藥解讀。</p>
+  <div class="card"><h3>基本觀念與口訣</h3>
+    <div class="formula">FEX = (UX ÷ UCr) ÷ (PX ÷ PCr) = UX × PCr ÷ (PX × UCr)　※記法：分子 = 尿 X × 血 Cr</div>
+    <ul>
+      <li><b>FEMg 要再 ÷0.7</b>（30% 與白蛋白結合，僅 70% 可過濾）；<b>FECa 要再 ÷0.5</b>。</li>
+      <li>腎功能變差時參考值要 <b>× Cr 倍數</b>：例 FEP 正常 10%，Cr 1.0→5.0 → 參考值變 50%。</li>
+      <li>一般比例：UNa ≈ UCl；UCa:UMg = <b>2:1</b>；UNa:UK ≈ <b>2–3:1</b>（松昇主任）；UCr:UCa = <b>10:1</b>、UCr:UUA = <b>10:1</b>（石化院長）。UNa、UCl 皆 &gt;100 → 小心已接受 N/S hydration 或使用利尿劑（育瑞主任；臨床上兩者難辨——石化院長）。</li>
+      <li>尿陽離子：Na、K、ammonia；尿陰離子：Cl、HCO3、P、anion。</li>
+      <li>預測尿量：正常 Uosm 600–900 → <b>estimated UO = 900 ÷ 實測 Uosm</b>（L/day）。</li>
+      <li>EABV 下降 → 腎留鈉 → <b>UNa &lt;15–20</b>；低 UNa 亦見於雙側腎動脈狹窄/急性絲球損傷；低 EABV 但高 UNa → 腎性漏鈉（利尿劑、腎小管疾病）。</li>
+      <li>Na 飲食：長期低鈉 20 mmol/day（≈1.2 g）→ 尿鈉約等量；高鈉 200 mmol/day（12 g）→ 尿排約 200 mmol。</li>
+    </ul>
+    <div class="grid2">
+      <div class="info"><span class="who">UNa↑ UCl↓（尿中有陰離子）</span>①嘔吐/皮膚流失、利尿劑停用後（HCO3 loss）②Sodium phosphate（Fleet）：尿 P↑ 排擠 Cl ③尿中陰離子過多（水果 K⁺-anion）④Diamox（HCO3 loss）。</div>
+      <div class="info"><span class="who">UNa↓ UCl↑（尿中有陽離子）</span>①ammonia↑（如吸食強力膠）②volume depletion 時表 GI loss（腹瀉）③volume normal 時表蛋白 hypercatabolism 產生過多 ammonia 隨 Cl 排出（如甲狀腺亢進）。</div>
+    </div>
+  </div>
+  <div class="card"><h3>各 FEX 參考值與臨床應用</h3>
+    <div class="tblwrap"><table class="tbl" style="min-width:760px">
+      <tr><th>指標</th><th>正常／限制</th><th>AKI 應用</th><th>低血 X</th><th>高血 X</th></tr>
+      <tr><td><b>FENa</b></td><td>正常腎功能約 0.1%；西方飲食 150 mmol/day Na/Cl 約 0.5%（FECl ≈0.75%）。<b>利尿劑、代謝性鹼中毒（bicarbonaturia）、腎上腺不全、CKD 時不可用</b>（FENa &gt;1%）</td><td>&lt;1%（UNa &lt;10）→ prerenal；&gt;2%（UNa &gt;20）→ ATN；FEUN &lt;35% → prerenal。顯影劑/rhabdo/hemolysis、UTI、GN、HRS、低鈉飲食 → FENa &lt;1% 之 ATN 例外</td><td>低血容：&gt;1% → 腎性流失/mineralocorticoid 缺乏；&lt;1% → 腎外流失。高血容：&gt;1% → 腎衰竭；&lt;1% → CHF、肝硬化、腎病症候群</td><td>&gt;2% → 鹽中毒；&lt;0.1–0.2% → 水流失</td></tr>
+      <tr><td><b>FEUrea</b></td><td>—</td><td><b>用利尿劑也可用</b>：&lt;35% → prerenal；50–65% → ATN</td><td>—</td><td>—</td></tr>
+      <tr><td><b>FEK</b></td><td>正常 8%</td><td>—</td><td>應 &lt;2%；<b>&gt;2% → 腎性流失</b></td><td>應 &gt;10%；高血鉀但 TTKG &lt;5 或 FEK &lt;25% → 腎性高血鉀</td></tr>
+      <tr><td><b>FECa</b></td><td>÷0.5 校正；UCa 用 24 hr 尿鈣</td><td>—</td><td>—</td><td>&gt;1% → primary HPT；&lt;1% → <b>FHH</b></td></tr>
+      <tr><td><b>FEMg</b></td><td>÷0.7 校正</td><td>—</td><td>正常腎功能 &gt;4%、24 hr &gt;30 mg → 腎性漏鎂</td><td>—</td></tr>
+      <tr><td><b>FEP</b></td><td>正常 10%</td><td>—</td><td>&gt;5%、24 hr &gt;100 mg → 腎性漏磷</td><td>—</td></tr>
+      <tr><td><b>FEUA</b></td><td>不受 loop/thiazide 影響</td><td>&lt;12% → prerenal；&gt;20% → ATN</td><td>—</td><td>—</td></tr>
+      <tr><td><b>TTKG</b></td><td>正常飲食 8–9；前提：<b>UNa &gt;25 mEq/L、Uosm ≥ Posm</b></td><td>= (UK/PK) ÷ (Uosm/Posm)，間接代表醛固酮在 CCD 活性</td><td>&lt;3 → 腎外原因；&gt;3 → 腎性流失</td><td>&gt;10 正常反應；&lt;10 → hypoaldo 或腎小管缺陷 → <b>fludrocortisone test</b>：0.05 mg 後 TTKG &gt;10 → hypoaldo；不變 → tubular defect</td></tr>
+    </table></div>
+    <ul>
+      <li><b>TTKG 適應症</b>：藥物引起高血鉀（ACEI、spironolactone、K 補充）；cyclosporine 高血鉀（移植）；肝硬化腹水 spironolactone 劑量指引（100 mg/d 起每 5 天 +100 mg 直到利尿或 TTKG &lt;3 = 完全阻斷）；DKA/HHS 排鉀評估。</li>
+      <li><b>Fludrocortisone test</b>：生理劑量 0.05 mg，4 hr 內 TTKG &gt;6 → mineralocorticoid 缺乏；無反應者給 0.2 mg，24 hr 後才 &gt;6 → 抗性狀態。Brenner：0.1 mg 4 hr 後 TTKG &gt;6 = deficiency 而非 resistance。</li>
+    </ul>
+  </div>
+  <div class="calc" id="calc-fe">
+    <div class="ctitle"><span class="cicon">%</span>離子排除分率與 TTKG 計算機</div>
+    <div class="cdesc">輸入血中與尿中數值，一次算出 FENa／FEK／FEMg／FECa／FEP／FEUA／FEUrea 與 TTKG（自動套用 ÷0.7、÷0.5 校正）。</div>
+    <div class="crow">
+      <div class="cfield"><label>血 Cr（mg/dL）</label><input type="number" id="fe-pcr" step="0.1" value="1.0"></div>
+      <div class="cfield"><label>尿 Cr（mg/dL）</label><input type="number" id="fe-ucr" value="100"></div>
+      <div class="cfield"><label>血 Na</label><input type="number" id="fe-pna" value="140"></div>
+      <div class="cfield"><label>尿 Na</label><input type="number" id="fe-una" value="15"></div>
+      <div class="cfield"><label>血 K</label><input type="number" id="fe-pk" step="0.1" value="3.0"></div>
+      <div class="cfield"><label>尿 K</label><input type="number" id="fe-uk" value="10"></div>
+    </div>
+    <div class="crow">
+      <div class="cfield"><label>血 Mg（mg/dL）</label><input type="number" id="fe-pmg" step="0.1" value="1.4"></div>
+      <div class="cfield"><label>尿 Mg（mg/dL）</label><input type="number" id="fe-umg" step="0.1" value="2"></div>
+      <div class="cfield"><label>血 Ca（mg/dL）</label><input type="number" id="fe-pca" step="0.1" value="8.5"></div>
+      <div class="cfield"><label>尿 Ca（mg/dL）</label><input type="number" id="fe-uca" step="0.1" value="5"></div>
+      <div class="cfield"><label>血 P（mg/dL）</label><input type="number" id="fe-pp" step="0.1" value="3.5"></div>
+      <div class="cfield"><label>尿 P（mg/dL）</label><input type="number" id="fe-up" step="0.1" value="30"></div>
+      <div class="cfield"><label>BUN（mg/dL）</label><input type="number" id="fe-bun" value="20"></div>
+      <div class="cfield"><label>尿 UUN（mg/dL）</label><input type="number" id="fe-uun" value="600"></div>
+      <div class="cfield"><label>血 Osm</label><input type="number" id="fe-posm" value="290"></div>
+      <div class="cfield"><label>尿 Osm</label><input type="number" id="fe-uosm" value="500"></div>
+    </div>
+    <div class="cout">
+      <div><span class="lbl">FENa</span><span class="big" id="fe-rna">—</span></div>
+      <div><span class="lbl">FEUrea</span><span class="big" id="fe-rurea">—</span></div>
+      <div><span class="lbl">FEK</span><span class="big" id="fe-rk">—</span></div>
+      <div><span class="lbl">FEMg</span><span class="big" id="fe-rmg">—</span></div>
+      <div><span class="lbl">FECa</span><span class="big" id="fe-rca">—</span></div>
+      <div><span class="lbl">FEP</span><span class="big" id="fe-rp">—</span></div>
+      <div><span class="lbl">TTKG</span><span class="big" id="fe-ttkg">—</span></div>
+      <span class="verdict na" id="fe-verdict">—</span>
+    </div>
+    <div class="cnote">判讀提示依 FENa（&lt;1% prerenal / &gt;2% ATN）與 FEUrea（&lt;35% prerenal）；TTKG 前提 UNa &gt;25 且 Uosm ≥ Posm，未滿足時標示僅供參考。留空欄位則不計算該項。</div>
+  </div>
+</section>
+
+<!-- ═══════════ 25 異化與同化 ═══════════ -->
+<section class="topic" id="t25" data-title="計算異化作用與同化作用" data-cat="dial">
+  <div class="thead"><span class="num">25</span><h2>計算異化作用與同化作用（Catabolism &amp; Anabolism）</h2><span class="chip dial">營養代謝</span></div>
+  <p class="tsub">2017/11/02 林石化院長指導／魏光宇編著。以 UUN 回推蛋白質裂解量，判斷病人處於異化或同化狀態。</p>
+  <div class="grid2">
+    <div class="card"><h3>換算原理</h3>
+      <ul>
+        <li>1 kg 肌肉裂解 → <b>180（約 200）g protein＋800 g water</b>（肌肉 20% 是蛋白）。</li>
+        <li>蛋白質含氮 16%：100 g → 16 g N = 16000/14 ≈ 1140 mmol N；urea 含 2 個 N → ÷2 = <b>570 mmol urea</b>。故 <b>1 g protein = 5.7 mmol urea</b>。</li>
+        <li>1 kg body mass 裂解 = 180 × 5.7 ≈ <b>1026 mmol urea</b>；60% 轉為 glucose；產生 1500 mg phosphorus。</li>
+        <li>本院 UUN 單位 mg/dL，換算 mmol/L <b>÷2.8</b>（urea MW 60；urea nitrogen MW 28）。</li>
+        <li><b>BUN 下降</b>：嚴重營養不良/低蛋白飲食、大量輸液（Vd↑）；<b>上升</b>：GI 出血、類固醇、hypercatabolic states。</li>
+        <li><b>Cr 下降</b>：大量輸液、sepsis/重症（肌肉合成↓）；80 歲老人 Cr 1.0 比 0.5 預後好——Cr 在此反映<b>營養狀態</b>。</li>
+      </ul>
+      <div class="info"><span class="who">課本例題</span>UUN 800 mg/dL ÷2.8 = 285 mmol/L；24 hr 尿 2 L → 570 mmol = 15.9 g N → ×(100/16) = <b>97.5 g protein 裂解</b>；只吃 70 g → <b>catabolism！</b></div>
+    </div>
+    <div class="card"><h3>蛋白質攝取評估（DPI／nPCR）</h3>
+      <div class="formula">UUN（g/day）= UUN(mg/dL) × 尿量(mL) ÷ 100,000</div>
+      <div class="formula">DPI（g/day）= 6.25 × [ UUN(g/day) + 0.031 × BW(kg) ]</div>
+      <div class="formula">nPCR（g/kg/day）= 6.25 × [ UUN(g/day)/IBW + 0.031 ]</div>
+      <ul>
+        <li>穩態（無異化/同化）時 UUN 反映<b>飲食蛋白攝取</b>；異化時 UUN 高估攝取、同化時低估。</li>
+        <li>HD 病人目標 <b>nPCR ≥1.0–1.2 g/kg/day</b>；低 nPCR（&lt;0.8）與死亡率相關。</li>
+        <li>24 hr 尿液收集不完整會低估——以 Cr 排泄量驗證（男 20–25、女 15–20 mg/kg/day）。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="calc" id="calc-npcr">
+    <div class="ctitle"><span class="cicon">N</span>蛋白質代謝計算機：UUN → 蛋白裂解量／DPI／nPCR</div>
+    <div class="cdesc">輸入 24 小時尿 UUN 與尿量、體重與實際攝取，判斷異化／同化並估算 DPI 與 nPCR。</div>
+    <div class="crow">
+      <div class="cfield"><label>尿 UUN（mg/dL）</label><input type="number" id="np-uun" value="800"></div>
+      <div class="cfield"><label>24 hr 尿量（mL）</label><input type="number" id="np-vol" value="2000"></div>
+      <div class="cfield"><label>體重／IBW（kg）</label><input type="number" id="np-wt" value="60"></div>
+      <div class="cfield"><label>實際蛋白攝取（g/day，選填）</label><input type="number" id="np-intake" value="70"></div>
+    </div>
+    <div class="cout">
+      <div><span class="lbl">UUN（g/day）</span><span class="big" id="np-g">16</span></div>
+      <div><span class="lbl">蛋白裂解量（g/day）</span><span class="big" id="np-break">100</span></div>
+      <div><span class="lbl">DPI（g/day）</span><span class="big" id="np-dpi">—</span></div>
+      <div><span class="lbl">nPCR（g/kg/day）</span><span class="big" id="np-npcr">—</span></div>
+      <span class="verdict na" id="np-verdict">—</span>
+    </div>
+    <div class="cnote">蛋白裂解量 = UUN(g/day) ÷ 0.16；與實際攝取比較：裂解 &gt; 攝取 → catabolism；裂解 &lt; 攝取 → anabolism。DPI 另加非尿素氮損失（0.031 g/kg/day）。</div>
+  </div>
+</section>
+
+<!-- ═══════════ 26 慢性正常血壓性低血鉀 ═══════════ -->
+<section class="topic" id="t26" data-title="慢性正常血壓性低血鉀" data-cat="lyte">
+  <div class="thead"><span class="num">26</span><h2>慢性正常血壓性低血鉀（Chronic Normotensive Hypokalemia）</h2><span class="chip lyte">電解質酸鹼</span></div>
+  <p class="tsub">2017/11/06 林石化院長指導（Am J Med 2017;130:846-855）。轉診病人中高達 40% 最終診斷為腸胃道原因或偷偷使用利尿劑。</p>
+  <div class="card"><h3>臨床重點</h3>
+    <ul>
+      <li>高達 <span class="num-hi">40%</span> 慢性正常血壓性低血鉀轉診病人最終為 <b>GI 原因或 surreptitious diuretic use</b>。</li>
+      <li>此族群特徵：<b>女性為主、體重減輕、低 BMI、補鉀需求較少</b>。</li>
+      <li><b>&gt;50%</b> GI 漏鉀病人尿鉀也高（體液收縮→續發性高醛固酮）；<b>尿 Na 與 Cl 排泄脫鉤（uncoupled）</b>高度提示此族群。</li>
+    </ul>
+    <div class="formula">任何酸鹼狀態下，尿十項即可鑑別上／下腸胃道流失：UNa/UCl &gt; 1.6 → 上 GI（嘔吐、bulimia）；UNa/UCl &lt; 0.7 → 下 GI（腹瀉、瀉劑）</div>
+    <p>嘔吐失 HCl → 代謝性鹼中毒＋bicarbonaturia（尿 Na 伴 HCO3 排出，UNa 相對高）；腹瀉失 K/HCO3 → 代謝性酸中毒＋NH4Cl 排泄（UCl 相對高）。與腎小管疾病（UNa/UCl ≈ 1）區分。</p>
+  </div>
+</section>
+
+<!-- ═══════════ 27 高血壓分類 ═══════════ -->
+<section class="topic" id="t27" data-title="高血壓分類" data-cat="gn">
+  <div class="thead"><span class="num">27</span><h2>高血壓分類（Low-renin vs High-renin）</h2><span class="chip gn">續發性高血壓</span></div>
+  <p class="tsub">2017/11/22 林石化院長指導。PRA 分佈：↑15%、正常 60%、↓25%；低腎素型鑑別含遺傳性腎小管疾病。</p>
+  <div class="grid2">
+    <div class="card"><h3>Low-renin vs High-renin</h3>
+      <div class="tblwrap"><table class="tbl" style="min-width:0">
+        <tr><th></th><th>Low-renin HTN</th><th>High-renin HTN</th></tr>
+        <tr><td><b>PRA</b></td><td>↓（占 25%）</td><td>↑（占 15%）</td></tr>
+        <tr><td><b>機轉</b></td><td>JG cell 灌流壓較高</td><td>腎臟灌流不足/renin 分泌瘤</td></tr>
+        <tr><td><b>鑑別診斷</b></td><td>①Primary aldosteronism ②AME（遺傳或甘草）③CAH ④GRA ⑤<b>Liddle syndrome</b> ⑥mineralocorticoid excess ⑦<b>雙側</b>腎動脈狹窄</td><td>①Renin 分泌瘤 ②腎血管性高血壓 ③<b>單側</b>腎動脈狹窄</td></tr>
+        <tr><td><b>族群</b></td><td>黑人、老年人常見；<b>鹽敏感</b></td><td>—</td></tr>
+        <tr><td><b>治療</b></td><td>Thiazide 或 CCB；ACEI/ARB 也有效（tissue RAS）；MRA（spironolactone/eplerenone）</td><td><b>ACEI/ARB</b></td></tr>
+        <tr><td><b>CV 風險</b></td><td>較低</td><td class="hl">較高</td></tr>
+      </table></div>
+      <p style="font-size:12.5px;color:var(--mut)">低腎素高血壓對特定降壓藥的反應<b>並非可預測地更好</b>；非藥物治療反應較差。</p>
+    </div>
+    <div class="card"><h3>遺傳性高/低血壓用藥對照</h3>
+      <div class="tblwrap"><table class="tbl" style="min-width:0">
+        <tr><th>疾病</th><th>機轉</th><th>Thiazide</th><th>Spironolactone</th><th>Amiloride</th><th>類固醇</th></tr>
+        <tr><td><b>Liddle</b></td><td>ENaC gain-of-function</td><td>無效</td><td>無效</td><td class="hl"><b>有效</b></td><td>—</td></tr>
+        <tr><td><b>AME</b></td><td>11β-HSD2 AD 突變</td><td>無效</td><td>有效</td><td>有效</td><td>—</td></tr>
+        <tr><td><b>原發性醛固酮症</b>（BAH/不宜手術）</td><td>醛固酮自主分泌</td><td>有效 12.5–50 mg/d</td><td>有效 100–200 mg/d</td><td>—</td><td>—</td></tr>
+        <tr><td><b>GRA</b></td><td>11β-hydroxylase／aldosterone synthase 嵌合基因（AD）</td><td>無效</td><td>有效</td><td>有效</td><td class="hl"><b>低劑量有效</b></td></tr>
+        <tr><td><b>Gordon syndrome</b></td><td>KLHL3/CUL3/WNK1/WNK4（AD）、KLHL3（AR）</td><td class="hl"><b>有效</b></td><td>—</td><td>—</td><td>—</td></tr>
+      </table></div>
+      <div class="info"><span class="who">記憶法</span>Liddle = ENaC 本身壞 → 只有 <b>ENaC 阻斷劑 amiloride</b> 有效；GRA = ACTH 驅動的醛固酮 → <b>類固醇壓 ACTH</b>；Gordon = NCC 過度活化 → <b>thiazide</b>。</div>
+    </div>
+  </div>
+  <figure class="flowfig" data-flow="renin" data-ftitle="高血壓＋低血鉀：PRA／PAC 判讀流程（含三總 APR 切點）">
+    <figcaption>依手冊圖重繪：驗 plasma renin activity（PRA）與 aldosterone（PAC），以 APR = PAC/PRA 分流；三總採 <b>APR &gt;300</b>（PAC ng/dL ÷ PRA ng/mL/hr）為篩檢陽性參考。</figcaption>
+  </figure>
+</section>
+
+<!-- ═══════════ 28 多發性骨髓瘤 ═══════════ -->
+<section class="topic" id="t28" data-title="多發性骨髓瘤診斷" data-cat="gn">
+  <div class="thead"><span class="num">28</span><h2>多發性骨髓瘤（Multiple Myeloma）診斷</h2><span class="chip gn">血液腎臟疾病</span></div>
+  <p class="tsub">2017/11/24 林石化院長指導。無法解釋的腎衰竭＋A/G reverse → 想到 MM；light chain cast nephropathy 為腎衰竭主因。</p>
+  <figure class="flowfig" data-flow="mm" data-ftitle="MM 診斷路徑：A/G reverse → IgX → SPEP/IM → FLC ratio → 骨髓切片">
+    <figcaption>依手冊診斷要點重繪：先看 A/G reverse，IgX 判斷 monoclonal（單株高且其他被抑制）vs polyclonal，再確認 M protein 與 FLC ratio。</figcaption>
+  </figure>
+  <div class="grid2">
+    <div class="card"><h3>診斷條件與 CRAB</h3>
+      <ul>
+        <li>骨髓漿細胞 <b>≥10%</b>（或切片證實骨/軟組織 plasmacytoma）＋CRAB 任一。</li>
+        <li><b>C</b>alcium 高血鈣（10–15%）；<b>R</b>enal failure（43%；Cr &gt;2 mg/dL 占 20%；light-chain myeloma 更高）；<b>A</b>nemia（73%）；<b>B</b>one pain/lesion（58%）。</li>
+        <li>腎衰竭主因：<b>light chain cast nephropathy（myeloma kidney）</b>——FLC 常 <b>&gt;1500 mg/L</b>；&lt;500 mg/L 須切片鑑別。其次高血鈣。</li>
+        <li>其他腎病：AL amyloidosis、light chain deposition disease（LCDD）、藥物腎損傷。</li>
+        <li>尿液線索：<b>dipstick（−）但 sulfosalicylic acid（+）</b>；Bence Jones protein（+）；只有合併 AL amyloidosis/LCDD 時 dipstick 才（+）。</li>
+        <li><b>MM 可能合併 amyloidosis，但 amyloidosis 不會產生 MM</b>；skull X光 <b>punched-out lesions</b>；IgM &gt;5 g/dL 測黏稠度。</li>
+      </ul>
+      <h4>Monoclonal vs Polyclonal（IgX）</h4>
+      <ul>
+        <li><b>Monoclonal（91%）</b>：單一株高、<b>其他被抑制</b>（如 IgG 高但 IgM/IgA 低）→ MM。單株高但其他沒被抑制 → 非 monoclonal。</li>
+        <li><b>Polyclonal</b>：多株皆高 → 發炎、自體免疫、感染。</li>
+        <li>IgA myeloma 量少時 A/G ratio 可能不低；未侵犯 Ig 正常者預後較好（IgA 3%、nonsecretory 8%、IgG 12%、light chain 13%）。</li>
+        <li>IgX 正常值：IgG 751–1560、IgM 46–304、IgA 82–453 mg/dL；IgE ≤165 U/mL（MM 病人 IgE 中位數反而低，11 IU/mL）。</li>
+      </ul>
+    </div>
+    <div class="card"><h3>Free Light Chain 與 Non-secretory MM</h3>
+      <ul>
+        <li><b>κ/λ FLC ratio 正常 0.26–1.65</b>；κ 正常 3.3–19.4、λ 5.7–26.3 mg/L。</li>
+        <li><b>involved/uninvolved ratio ≥100 且 involved FLC ≥100 mg/L</b> = myeloma-defining event（SLiM 準則之一）。</li>
+        <li>腎功能不好時 κ、λ <b>皆會高</b> → 只能用 ratio 鑑別。</li>
+        <li>惡性漿細胞型態：heavy＋light chain、light chain alone；多數 <b>κ &gt; λ</b>，例外：<b>IgD myeloma 與合併 amyloidosis 者 λ &gt; κ</b>。</li>
+        <li>血尿 IM 皆（−）：FLC ratio 異常 → <b>nonmeasurable FLC-only myeloma</b>；FLC ratio 正常 → <b>true nonsecretory myeloma</b>。<b>骨髓切片為診斷黃金標準</b>。</li>
+      </ul>
+      <h4>Amyloidosis vs MM（院長授課）</h4>
+      <div class="tblwrap"><table class="tbl" style="min-width:0">
+        <tr><th></th><th>AL Amyloidosis</th><th>Multiple myeloma</th></tr>
+        <tr><td>本質</td><td>漿細胞 dysplasia（非 MM）；light chain 可變區 N 端形成 fibrils</td><td>合成過多免疫球蛋白（胺基酸序列改變）</td></tr>
+        <tr><td>Light chain</td><td><b>λ 為主</b></td><td><b>κ 為主</b>（沉積腎臟）</td></tr>
+        <tr><td>沉積</td><td>心臟 40%、腎臟 50%、周邊神經、肺、皮膚</td><td>腎臟（cast nephropathy）</td></tr>
+        <tr><td>預後</td><td class="hl">非常差：診斷→洗腎約 14 個月；洗腎→死亡約 8 個月（Brenner）</td><td>差，但 bortezomib（Velcade）可治 → 比 amyloidosis 好</td></tr>
+        <tr><td>治療</td><td>AL：類固醇為主（melphalan、lenalidomide、thalidomide、bortezomib、CYC）；high-dose melphalan＋BMT 前景佳。AA：治療 underlying（感染→抗生素、IBD/RA→免疫抑制、FMF/Behcet→colchicine）</td><td>類固醇＋bortezomib</td></tr>
+        <tr><td>關聯</td><td colspan="2">原發性 amyloidosis 之 <b>20%</b> 發生 MM（血中單株 M protein 時要懷疑）；AA type 與慢性發炎（SAA）相關</td></tr>
+      </table></div>
+    </div>
+  </div>
+</section>
+<!-- ═══════════ 29 各式圖表與流程圖 ═══════════ -->
+<section class="topic" id="t29" data-title="各式圖表與流程圖" data-cat="lyte">
+  <div class="thead"><span class="num">29</span><h2>各式圖表與流程圖（電解質總覽）</h2><span class="chip lyte">電解質酸鹼</span></div>
+  <p class="tsub">本章為手冊篇幅最大的圖表集：GFR–Cr 非線性關係、腎元分段、高血鉀／高血鈣／低血鈉／高血鈉流程、PRA/PAC、遺傳基因與類固醇換算表。低血鉀圖組請見專題 08。</p>
+  <figure class="flowfig" data-chart="gfrcr" data-ftitle="GFR 與血清 Cr 的非線性關係（mg/dL → mL/min）">
+    <figcaption>Cr 1→2 即失去約一半腎功能；Cr 已高時再上升 1，損失的 GFR 其實有限——「Cr 翻倍才有意義」。</figcaption>
+  </figure>
+  <div class="grid2">
+    <div class="card"><h3>腎元五分段：幫浦 × 利尿劑 × 疾病</h3>
+      <div class="tblwrap"><table class="tbl" style="min-width:0">
+        <tr><th>分段</th><th>主要運輸蛋白</th><th>作用利尿劑</th><th>對應疾病／藥物模擬</th></tr>
+        <tr><td><b>PCT</b> 近曲小管</td><td>NHE3、SGLT2、NaPi-IIa、回收 HCO3⁻</td><td>Acetazolamide、SGLT2i</td><td>Fanconi、type 2 RTA</td></tr>
+        <tr><td><b>TAL</b> 亨利氏管粗上升支</td><td><b>NKCC2</b>、ROMK、CLCNKB；paracellular Ca/Mg</td><td>Loop（furosemide）</td><td><b>Bartter</b>（高尿鈣）；furosemide 使 spgr 趨近 1.010</td></tr>
+        <tr><td><b>DCT</b> 遠曲小管</td><td><b>NCC</b></td><td>Thiazide</td><td><b>Gitelman</b>（低尿鈣低血鎂）；Gordon（NCC 活化）</td></tr>
+        <tr><td><b>CCD</b> 皮質集尿管</td><td><b>ENaC、ROMK、Maxi-K</b>（醛固酮調控）</td><td>Amiloride（ENaC）、spironolactone（MR）</td><td><b>Liddle</b>（ENaC GOF）、type 4 RTA、PHA</td></tr>
+        <tr><td><b>MCD</b> 髓質集尿管</td><td>AQP2（ADH）、UT-A1</td><td>Vaptans（V2）</td><td>NDI（鋰）、SIADH、尿崩症</td></tr>
+      </table></div>
+    </div>
+    <div class="card"><h3>低血鉀快速判讀圖卡（本章原圖要點）</h3>
+      <ul>
+        <li><b>UK/UCr</b>：&lt;0.15 → 腎外（low K 排出）；&gt;0.15 → 腎性漏鉀。</li>
+        <li><b>UCa/UCr</b>：&gt;0.1 → <b>Bartter</b>（同 furosemide 效應）；&lt;0.1 → <b>Gitelman</b>（同 thiazide 效應）。</li>
+        <li>Non-shifting 低血鉀：<b>UNa/UCl &gt;1.7 → 上 GI（bulimia）；&lt;0.6 → 下 GI（腹瀉）</b>（本章切點；專題 26 為 1.6/0.7）。</li>
+        <li>使用 furosemide：<b>spgr 趨近 1.010</b>（VS 楊松昇）——判讀濃縮功能前先問利尿劑。</li>
+        <li>完整 shifting/wasting 疾病樹與五步驟見<a href="#t08">專題 08</a>。</li>
+      </ul>
+      <h4>遺傳性腎小管／通道疾病基因總表</h4>
+      <div class="tblwrap"><table class="tbl" style="min-width:0">
+        <tr><th>疾病</th><th>基因／蛋白</th><th>遺傳</th></tr>
+        <tr><td>Familial hypoKPP</td><td><b>CACNA1S</b>（60%）、SCN4A（20%）</td><td>AD</td></tr>
+        <tr><td>Andersen-Tawil</td><td><b>KCNJ2</b>（Kir2.1，70%）</td><td>AD</td></tr>
+        <tr><td>TPP</td><td><b>KCNJ18</b>（Kir2.6，70–80%）</td><td>散發為主</td></tr>
+        <tr><td>Bartter</td><td>NKCC2/ROMK/CLCNKB（classic）</td><td>AR</td></tr>
+        <tr><td>Gitelman</td><td><b>SLC12A3</b>（NCC）</td><td>AR</td></tr>
+        <tr><td>Liddle</td><td>ENaC β/γ GOF</td><td>AD</td></tr>
+        <tr><td>APA（醛固酮瘤）</td><td><b>KCNJ5</b> 體突變（40–70%）</td><td>體細胞</td></tr>
+        <tr><td>GRA</td><td>CYP11B1/CYP11B2 嵌合</td><td>AD</td></tr>
+        <tr><td>Gordon</td><td>KLHL3/CUL3/WNK1/WNK4</td><td>AD/AR</td></tr>
+        <tr><td>FHH</td><td><b>CaSR</b> LOF</td><td>AD</td></tr>
+        <tr><td>FJHN／MCKD2</td><td><b>UMOD</b>（THP）</td><td>AD</td></tr>
+      </table></div>
+    </div>
+  </div>
+  <figure class="flowfig" data-flow="hyperk" data-ftitle="高血鉀鑑別診斷流程（TTKG → fludrocortisone test）">
+    <figcaption>依手冊高血鉀系列圖重繪：先排除假性/shift，再以 TTKG（前提 UNa &gt;25、Uosm ≥ Posm）評估醛固酮軸。</figcaption>
+  </figure>
+  <div class="card"><h3>Renin／Aldosterone／Cortisol／ACTH 判讀總表（原圖表格）</h3>
+    <div class="tblwrap"><table class="tbl" style="min-width:720px">
+      <tr><th>疾病</th><th>Renin</th><th>Aldosterone</th><th>Cortisol</th><th>ACTH</th><th>Androgen</th></tr>
+      <tr><td>Pituitary ACTH／ectopic ACTH</td><td>↓</td><td>↓</td><td class="hl">↑</td><td class="hl">↑</td><td>—</td></tr>
+      <tr><td>Adrenal Cushing syndrome</td><td>↓</td><td>↓</td><td class="hl">↑</td><td>↓</td><td>—</td></tr>
+      <tr><td>Exogenous hydrocortisonism</td><td>↓</td><td>↓</td><td>↓</td><td>↓</td><td>—</td></tr>
+      <tr><td>Glycyrrhetinic acid（甘草）／AME／DOC 瘤／Liddle／醛固酮類似物</td><td>↓</td><td>↓</td><td>正常</td><td>—</td><td>—</td></tr>
+      <tr><td>11β-hydroxylase 缺陷</td><td>↓</td><td>↓</td><td>↓</td><td>—</td><td class="hl">↑</td></tr>
+      <tr><td>17α-hydroxylase 缺陷</td><td>↓</td><td>↓</td><td>↓</td><td>—</td><td>↓</td></tr>
+      <tr><td><b>Primary hyperaldosteronism／GRA</b></td><td>↓</td><td class="hl">↑</td><td>正常</td><td>—</td><td>正常</td></tr>
+      <tr><td><b>Bartter／Gitelman</b></td><td class="hl">↑</td><td class="hl">↑</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td>Gordon syndrome（高血鉀）</td><td>↓</td><td>↓</td><td>—</td><td>—</td><td>—</td></tr>
+    </table></div>
+  </div>
+  <figure class="flowfig" data-flow="hyperca" data-ftitle="高血鈣鑑別診斷流程（iPTH → 尿鈣 → FHH vs Primary HPT）">
+    <figcaption>依手冊鈣磷圖組重繪。重點：高血鈣下 iPTH「沒有被壓抑」就算相對高；FHH 為 CaSR LOF，<b>不用切副甲狀腺</b>。</figcaption>
+  </figure>
+  <div class="grid2">
+    <div class="card"><h3>高血鈣／低血鈣要點</h3>
+      <ul>
+        <li><b>UCa/UCr &gt;0.1</b>（hypercalciuria）→ 想到 GI 吸收或 bone 來源；<b>&lt;0.1</b>（hypocalciuria）→ thiazide（血鎂也低）或 <b>FHH</b>（血鎂相對高）。</li>
+        <li><b>FHH</b>：自體顯性、CaSR loss of function（少數 de novo）；治療 calcimimetics（Regpara）或不治療（無症狀）。</li>
+        <li>Primary HPT 與 FHH 皆<b>高鈣低磷、iPTH 高</b>；差別：primary HPT <b>hypercalciuria＋Mg wasting</b>；FHH <b>hypocalciuria＋Mg 上升</b>。</li>
+        <li><b>維生素 D</b>：&lt;20 ng/mL（50 nmol/L）= deficiency；正常 <b>30–50 ng/mL</b>（75–125 nmol/L）。</li>
+        <li>低血鈣思路：iPTH 低（術後、hungry bone、低鎂）→ 補鈣＋活性 D；iPTH 高（續發性：CKD、Vit D 缺乏、假性副甲狀腺低下）→ 依病因治療。</li>
+      </ul>
+    </div>
+    <div class="card"><h3>多尿（Polyuria）與滲透負荷</h3>
+      <div class="formula">每日必排滲透質 ≈ 600–900 mosmol → 尿量 V = 滲透質總量 ÷ Uosm</div>
+      <ul>
+        <li>Uosm ≈ 300（等張尿）且日尿 &gt;3 L → 溶質利尿（血糖、尿素、鹽）或 DI／多渴。</li>
+        <li>Uosm &lt;250 → 水利尿：primary polydipsia vs DI → <a href="#t10">水分禁斷檢查</a>。</li>
+        <li>預測尿量口訣（同專題 24）：<b>estimated UO = 900 ÷ Uosm</b>。</li>
+      </ul>
+    </div>
+  </div>
+  <figure class="flowfig" data-flow="hyponat" data-ftitle="低血鈉診斷與治療流程（急性／慢性 × 症狀嚴重度）">
+    <figcaption>依手冊低血鈉圖組重繪。Na &lt;128 多為慢性（急性低於此值通常無法存活——林院長）；治療原則：<b>isotonic to urine</b>。</figcaption>
+  </figure>
+  <div class="grid2">
+    <div class="card"><h3>低血鈉治療準則（原表）</h3>
+      <div class="tblwrap"><table class="tbl" style="min-width:0">
+        <tr><th>情境</th><th>治療</th></tr>
+        <tr><td><b>急性（&lt;48 hr）有症狀</b>（即使輕微）</td><td><b>3% NaCl 100 mL bolus × 3（30 分鐘內，總 300 mL）</b>；目標數小時內 Na ↑4–6 mEq/L 即可緩解症狀。重度症狀：癲癇、木僵、昏迷、呼吸停止</td></tr>
+        <tr><td>急性無症狀</td><td>Na &lt;130：3% NaCl 50 mL bolus × 1；130–134 監測即可；若已水利尿自行矯正（spgr &lt;1.010）不治療</td></tr>
+        <tr><td><b>慢性重度（Na &lt;120）</b></td><td>3% NaCl <b>15–30 mL/hr</b>；±DDAVP 防 overcorrection ±furosemide；有顱內病灶者改 100 mL bolus × 3</td></tr>
+        <tr><td>慢性輕中度／無症狀</td><td>移除致病藥、<b>限水 &lt;800 mL/day</b>（不含食物水）、增加鹽攝取、停低張點滴；矯正速度 1–2 mmol/L/day</td></tr>
+        <tr><td><b>停止積極治療時機</b></td><td>①症狀解除 ②Na &gt;120 ③達 12 mmol/L/day 或 18 mmol/48 hr ④ODS 高風險者 <b>8 mmol/day</b></td></tr>
+      </table></div>
+      <ul>
+        <li>急性成因：psychogenic、馬拉松/耐力運動、<b>MDMA</b>、手術（TURP、腹腔鏡沖洗液）。</li>
+        <li><b>SIADH</b>：Uosm &gt;100、UNa &gt;40、FEUA &gt;12%、FEUrea &gt;55%；Uosm &gt;Posm 即代表 ADH 存在。<b>入院第一次 spot urine 不能診斷 SIADH</b>——治療後 Na 升不起來才懷疑；SIADH 通常<b>不合併低血鉀</b>（1070611 院長）。</li>
+        <li><b>Urine-to-serum cation ratio（UNa+UK）/SNa</b>：&lt;0.5 → 限水有效；&gt;1 → 限水無效（SIADH）→ 加 loop diuretic。</li>
+        <li>N/S（154 mmol/L）只對 <b>UNa &lt;20–30</b> 之低血容低血鈉有效；對 euvolemic（SIADH）與水腫狀態無效甚至有害（desalination）。</li>
+        <li>漏鹽 vs 水滯留：看 <b>ECF</b>——漏鹽 ECF 低；water retention ECF 多（院長）。</li>
+      </ul>
+    </div>
+    <div class="card"><h3>ODS 與 overcorrection 防範</h3>
+      <ul>
+        <li><b>ODS 危險因子</b>：Na &lt;105、低血鉀、酗酒、營養不良、晚期肝病。</li>
+        <li><b>快速過度矯正</b>（24 hr ↑&gt;8 mEq/L）危險因子：年輕、女性、思覺失調、初始 Na 低、初始 UNa &lt;30（CJASN 2018）；院長加：<b>體重輕、dilute urine、negative I/O</b>；CKD 因 filtration 差也許較不易。</li>
+        <li><span class="tag red">警訊</span>治療中 <b>urine spgr &lt;1.010</b> = ADH 消失、水利尿開始 = rapid correction 前兆 → <b>Q4H 測 spgr</b>，必要時 <b>DDAVP clamp</b>（1–2 mcg IV/SC Q8H × 1–2 天，目標 6 mEq/L/day，同時限水；自導性水中毒不建議）。</li>
+        <li>新療法：<b>furosemide 20–40 mg/day＋鹽 200 mEq/day</b>；<b>urea 15–60 g/day</b>；<b>tolvaptan（Samsca 15 mg）</b>用於 Na &lt;125 之 SIADH/euvolemic（歐美）與 hypervolemic（美）；<span class="tag red">Cr &gt;3 無效</span>。SIADH 比 CHF 用 vaptan 更易 rapid correction（CHF GFR 低、藥物到 target 少）。</li>
+        <li>合併低血鉀時：<b>KCl 治療可同時矯正低血鈉與低血鉀</b>。</li>
+      </ul>
+      <h4>腎上腺功能不足的低血鈉（1070611 院長）</h4>
+      <ul>
+        <li><b>Pure cortisol deficiency</b> → 用 <b>prednisolone</b>（不可用 hydrocortisone/cortisone——具 mineralocorticoid potency 易致低血鉀！）</li>
+        <li><b>Mineralocorticoid deficiency</b> → florinef 0.1 mg；兩者合併 = adrenal insufficiency → hydrocortisone。</li>
+        <li>類固醇換算：<b>prednisolone 5 mg = hydrocortisone 20 mg = cortisone 25 mg</b>。</li>
+        <li>判斷腎上腺問題先問 <b>GI 症狀</b>（噁心嘔吐食慾差）；吐後 volume 不足 → UK/UCr 低但 TTKG 高（flow 不夠）；hydration 後 UK/UCr 轉高。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card"><h3>輸液鈉含量與鹽換算（原表）</h3>
+    <div class="grid2">
+      <div class="tblwrap"><table class="tbl" style="min-width:0">
+        <tr><th>溶液</th><th>Na（mmol/L）</th><th>500 mL 含 Na</th><th>總滲透壓</th></tr>
+        <tr><td>0.9% NaCl</td><td>154</td><td>77 mmol</td><td>308</td></tr>
+        <tr><td>0.45% NaCl（half saline）</td><td>77</td><td>38.5 mmol</td><td>154</td></tr>
+        <tr><td><b>3% NaCl</b></td><td class="hl">513</td><td>256 mmol</td><td>513（100 mL = 51.3 mmol）</td></tr>
+        <tr><td>NaHCO3（Rolikan）1 amp</td><td>70 mmol/amp（≈1400 mmol/L 原液）</td><td>—</td><td>500 mL H/S＋2 amp ≈ 294；500 mL D5W＋4 amp ≈ 280</td></tr>
+        <tr><td>NaCl tablet 1#</td><td colspan="3">600 mg = <b>10 mmol Na＋10 mmol Cl</b>；急救可補 15 顆（院長）</td></tr>
+      </table></div>
+      <div>
+        <ul>
+          <li>尿排 Na 約 <b>150 mmol/day</b>；normal sodium diet 120 mmol = 3 g；low 80 mmol = 2 g；very low 40 mmol = 1 g。</li>
+          <li><b>1 g NaCl = 17 mmol Na</b>（1000/58.5）；<b>1 g Na = 43 mmol</b>（1000/23）——記法 <b>17+43=60</b>。</li>
+          <li>1 g 鹽 = 390 mg 鈉；1 茶匙鹽 = 6 g = 2400 mg Na = <b>104 mmol</b>。</li>
+          <li><b>急性低血鈉補法</b>：TBW × 5 = 欲補 Na（mmol）；不想超過 6 mmol/L 就 TBW × 6（院長概念）。例：60 kg 老人 TBW = 30 L → 30×5 = 150 mmol ≈ 3% NaCl 100 mL × 2–3 次即可恢復意識。</li>
+          <li><b>Brenner 公式</b>：3% NaCl 輸注速率（mL/hr）= 體重（kg）× 欲矯正速率（mEq/L/hr）。</li>
+          <li>Sodium deficit = TBW ×（目標 Na − 實際 Na）。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="calc" id="calc-na">
+    <div class="ctitle"><span class="cicon">Na</span>血鈉矯正計算機（低血鈉 3% NaCl／高血鈉補水）</div>
+    <div class="cdesc">依手冊公式：TBW 係數 × 體重；低血鈉算 deficit、bolus 與 Brenner 輸注速率；高血鈉算 free water deficit（ΔNa/目標 Na × TBW）。</div>
+    <div class="crow">
+      <div class="cfield"><label>模式</label><select id="na-mode"><option value="hypo" selected>低血鈉（補 3% NaCl）</option><option value="hyper">高血鈉（補水）</option></select></div>
+      <div class="cfield"><label>目前血 Na（mmol/L）</label><input type="number" id="na-cur" value="112"></div>
+      <div class="cfield"><label>目標血 Na（mmol/L）</label><input type="number" id="na-tgt" value="118"></div>
+      <div class="cfield"><label>體重（kg）</label><input type="number" id="na-wt" value="60"></div>
+      <div class="cfield"><label>TBW 係數</label><select id="na-tbw"><option value="0.6">男性 0.6</option><option value="0.5" selected>女性/老年男 0.5</option><option value="0.45">老年女 0.45</option></select></div>
+      <div class="cfield"><label>欲矯正速率（mmol/L/hr）</label><input type="number" id="na-rate" step="0.1" value="0.5"></div>
+    </div>
+    <div class="cout">
+      <div><span class="lbl">TBW（L）</span><span class="big" id="na-tbwout">30</span></div>
+      <div><span class="lbl" id="na-deflbl">Na deficit（mmol）</span><span class="big" id="na-def">180</span></div>
+      <div><span class="lbl" id="na-inflbl">3% NaCl（mL/hr）</span><span class="big" id="na-inf">30</span></div>
+      <div><span class="lbl" id="na-bollbl">急救 bolus 建議</span><span class="big" id="na-bol">—</span></div>
+      <span class="verdict na" id="na-verdict">—</span>
+    </div>
+    <div class="cnote">安全上限：一般 ≤12 mmol/L/24 hr（48 hr ≤18）；ODS 高風險（Na &lt;105、低鉀、酗酒、營養不良、肝病）≤8 mmol/L/24 hr。高血鈉矯正速率 ≤0.5 mmol/L/hr（≤10–12/日）。本工具依手冊公式簡化，實際以 Q2–4H 血鈉與尿 spgr 監測調整。</div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>高血鈉：補水公式（原圖例）</h3>
+      <div class="formula">補水量 X（L）= (實際 Na − 目標 Na) ÷ 目標 Na × TBW</div>
+      <p>例（手冊原題）：50 kg 老人、Na 168 → 143：168 × 25 = 143 ×（25 + X）→ X = (168−143) × 25 ÷ 143 = <b>4.37 L</b>。</p>
+      <ul>
+        <li>另加持續性流失（尿量、insensible loss）；矯正速度 ≤0.5 mmol/L/hr，避免腦水腫。</li>
+        <li>優先腸胃道補水；IV 用 D5W 或半張食鹽水（依血容狀態）。</li>
+      </ul>
+    </div>
+    <div class="card"><h3>PRA／PAC 與院內切點</h3>
+      <ul>
+        <li>三總：<b>APR = aldosterone（pg/mL）÷ renin（ng/mL/hr）&gt; 300</b> → 追查 primary hyperaldosteronism（流程見<a href="#t27">專題 27</a>）。</li>
+        <li>低 renin 高 aldo → PA/GRA；高 renin 高 aldo → 續發性（RAS、reninoma、Bartter/Gitelman、利尿劑）；低 renin 低 aldo → 驗 cortisol（AME、甘草、Liddle、CAH、DOC 瘤）。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 30 Hyperammonia ═══════════ -->
+<section class="topic" id="t30" data-title="Hyperammonia 鑑別診斷" data-cat="tox">
+  <div class="thead"><span class="num">30</span><h2>Hyperammonia 鑑別診斷</h2><span class="chip tox">毒理中毒</span><span class="chip lyte">代謝</span></div>
+  <p class="tsub">2018/01/24 林石化院長。NH3 為毒性氣體、NH4⁺ 為無毒離子態。正常值：成人 15–45、兒童 40–80、新生兒 90–150 µg/dL（手冊原文單位誤植 g/dL）。</p>
+  <div class="grid2">
+    <div class="card"><h3>來源與代謝五器官</h3>
+      <ul>
+        <li>來源：①腸道菌水解尿素 ②腸道含氮化合物 ③purine-nucleotide cycle ④骨骼肌胺基酸轉胺 ⑤肝腎代謝過程。</li>
+        <li>代謝器官：<b>腸、肝、腎、肌肉、腦</b>（腦以 glutamine 合成解毒）。高血氨時<b>腎臟減少 ammonia 生成、增加尿銨排泄</b>。</li>
+        <li>腎臟 ammoniagenesis：近曲小管 glutamine → <b>2 NH4⁺＋2 HCO3⁻</b>；正常尿銨 <b>30–40 mmol/day</b>，代謝性酸中毒可升至 <b>&gt;200 mmol/day</b>；基底狀態 50% 排入尿、50% 回腎靜脈（酸中毒時尿排比例增加、靜脈回流不變）。</li>
+      </ul>
+      <h4>院長七大致因</h4>
+      <ol class="steps">
+        <li>腸道菌產生（經 portal vein 入肝——<b>portal vein stenosis/shunt 也會</b>）。</li>
+        <li>肝臟：cirrhosis → portal HTN。</li>
+        <li>腎臟：<b>低血鉀促進合成</b>。</li>
+        <li>運動（muscle defect）。</li>
+        <li>Urea cycle 酶缺乏（遺傳；<b>OTC deficiency 最常見</b>）。</li>
+        <li>後天 urea cycle 問題（valproate 等）。</li>
+        <li><b>Urease-splitting organism</b>（產尿素酶革蘭氏陰性菌，如變形桿菌 UTI）。</li>
+      </ol>
+    </div>
+    <div class="card"><h3>治療七步驟（Postgrad Med J 2001）</h3>
+      <ol class="steps">
+        <li><b>停用致病藥</b>（sodium valproate／Depakine）。</li>
+        <li>短期限制飲食蛋白，或以植物蛋白取代動物蛋白。</li>
+        <li><b>Lactulose</b>（不可吸收雙醣，滲透性導瀉）減少腸道氮負荷。</li>
+        <li>高碳水攝取或 <b>IV 10–20% dextrose＋insulin</b>（抑制蛋白分解）。</li>
+        <li>Urease-splitting bacteria → 抗生素（neomycin 或 metronidazole）。</li>
+        <li>OTC deficiency → <b>sodium benzoate</b>（與 glycine 結合成 hippuric acid 排氮）。</li>
+        <li>頑固病例 → <b>血液透析</b>。</li>
+      </ol>
+      <div class="info"><span class="who">與毒理學連結</span>Valproate 中毒之 L-carnitine 與 HD 適應症詳見<a href="#t20">專題 20</a>。</div>
+    </div>
+  </div>
+  <figure class="flowfig" data-flow="ureacycle" data-ftitle="尿素循環（Urea Cycle）與酶缺陷位置">
+    <figcaption>依手冊尿素循環圖重繪：NH3 + HCO3 → carbamoyl phosphate（CPS1，NAGS 活化）→ citrulline（OTC）→ argininosuccinate（ASS）→ arginine（ASL）→ urea + ornithine（arginase）。任一酶缺陷 → 高血氨＋（典型）呼吸性鹼中毒。</figcaption>
+  </figure>
+</section>
+
+<!-- ═══════════ 31 腎臟移植 ═══════════ -->
+<section class="topic" id="t31" data-title="腎臟移植" data-cat="dial">
+  <div class="thead"><span class="num">31</span><h2>腎臟移植（Kidney Transplantation）</h2><span class="chip dial">移植免疫</span></div>
+  <p class="tsub">最大問題是排斥：AMR（早期/晚期）、急性細胞性排斥（ACR）、preformed antibody（anti-ABO/HLA）引起之超急性排斥。含 crossmatch 工具、ABOi/HLA 致敏減敏、誘導與維持免疫抑制。</p>
+  <div class="card"><h3>排斥型態總表</h3>
+    <div class="tblwrap"><table class="tbl" style="min-width:760px">
+      <tr><th></th><th>Hyperacute</th><th>Accelerated acute</th><th>Acute AMR</th><th>Acute cellular（ACR）</th></tr>
+      <tr><td><b>時間</b></td><td>移植後立即</td><td>24 hr–數天</td><td>早期：preformed DSA 高效價；晚期：<b>de novo DSA</b></td><td>5–7 天（early）；1–4 週</td></tr>
+      <tr><td><b>機轉</b></td><td>高效價 preformed anti-HLA/ABO/non-HLA 抗體</td><td colspan="2">記憶 B 細胞/漿細胞 anamnestic response</td><td>T 細胞浸潤＋tubulitis；<b>endothelialitis 為 pathognomonic</b></td></tr>
+      <tr><td><b>結果</b></td><td>不可逆血管排斥、血管內血栓、graft necrosis</td><td>—</td><td>早期對治療有反應；晚期反應差、預後劣</td><td>—</td></tr>
+      <tr><td><b>治療</b></td><td><b>移植腎切除</b></td><td>—</td><td>PE × 5＋IVIG 1–2 g/kg（合併 PE 時每次後 100–200 mg/kg）；難治：rituximab/bortezomib/splenectomy＋T 細胞標靶治療</td><td><b>IV methylprednisolone 250–500 mg/day × 3–5 天</b>（Banff IA/IB）；類固醇反應不佳或血管型（IIA/IIB）→ 加 T 細胞清除抗體（rATG）＋TAC 轉換</td></tr>
+      <tr><td><b>預防</b></td><td>常規 crossmatch＋ABO 相容確認</td><td>Crossmatch（−）仍擋不住低效價 DSA → 術前 rituximab（長壽漿細胞抗 CD20 無效）</td><td>系列 DSA 監測＋protocol biopsy 抓 subclinical rejection</td><td>誘導＋維持免疫抑制</td></tr>
+    </table></div>
+    <p><b>Acute AMR 三要素</b>：①graft injury ②切片 peritubular capillaries <b>C4d 陽性</b> ③血中 <b>DSA</b>。C4d（+）AMR 較急性嚴重、存活率低；C4d（−）AMR 走 complement-independent 路徑、subclinical/慢性。C4d（−）可能為技術誤差或非補體活化 DSA；<b>non-HLA 抗體也可造成 C4d（+）但 anti-HLA DSA（−）之 AMR</b>（anti-A/B、H-Y、MICA、anti-endothelial、anti-GSTT1、<b>anti-AT2 receptor</b>）。</p>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>HLA 配對與致敏（Sensitization）</h3>
+      <ul>
+        <li>HLA identical（活體親屬）存活優於 haplo-match；A/B/DR 配對越多越好（≥4 抗原相符或 ≤2 mismatch outcome 明顯較佳）；第一年 <b>DR mismatch 影響最大</b>。HLA-C 影響小（僅 presensitized 者）；DP 對<b>再移植</b>重要。</li>
+        <li>致敏來源：<b>先前移植、懷孕、輸血</b>；懷孕暴露配偶 HLA → 配偶/子女可能成為不合適捐贈者。</li>
+        <li><b>PRA</b>：對捐贈者族群 HLA panel 的反應百分比；<b>PRA ≥80%</b> 高致敏者長期存活明顯低於 ≤20%。<b>cPRA</b> 以 Luminex 單抗原珠＋族群抗原頻率計算「不可接受抗原」→ <b>virtual crossmatch</b>。</li>
+        <li>對不合捐贈者的替代方案：<b>desensitization、kidney paired donation（KPD）</b>或併用。</li>
+      </ul>
+      <h4>Crossmatch 工具比較</h4>
+      <div class="tblwrap"><table class="tbl" style="min-width:0">
+        <tr><th>工具</th><th>要點</th></tr>
+        <tr><td><b>CDC</b>（1969s）</td><td>受贈者血清＋捐贈者淋巴球＋兔補體；偵測補體活化抗體（也測得到 IgM 與 <b>non-HLA/自體抗體</b>→假陽性高）。<b>T 細胞 CDC（+）= 絕對禁忌</b>（80–90% 超急性排斥）。加 <b>AHG</b> 提升敏感度（AHG(+) 者存活約低 5%）。CDC(+) 加 <b>DTT</b> 重測：DTT(−)（IgM）→ 不排除移植；DTT(+)（IgG）→ 未減敏前禁忌。</td></tr>
+        <tr><td><b>FCXM</b>（1980s）</td><td>敏感度約 CDC <b>3 倍</b>；T/B 分開測（class I vs II）；可測低效價/非補體結合抗體。CDC(−) 但 T-cell FCXM(+) → 短期預後差、<b>相對禁忌</b>；對再移植影響更大。</td></tr>
+        <tr><td><b>ELISA</b></td><td>較快，術後快速驗 DSA；<b>不可作為術前 crossmatch</b>。</td></tr>
+        <tr><td><b>Luminex SAB</b></td><td>單抗原珠；只測 anti-HLA（non-HLA 測不到）；強度以 <b>MFI</b> 報告（常用切點 class I <b>3000</b>、class II <b>5000</b>）；可測所有 IgG 亞型（不受補體結合能力限制）；rituximab 後仍可測（CDC 會因 anti-CD20 假陽性）；DSA(−) 之 crossmatch(+) 可視為 non-HLA 抗體而放行。</td></tr>
+      </table></div>
+      <p style="font-size:12.5px">常規：所有受贈者 CDC＋B-cell AHG；二次移植/PRA(+) 加 T/B flow；高風險（child→mother、husband→wife）flow；屍腎受贈者 Luminex 篩 HLA Ab、活腎評估 DSA。<b>採 3 份血清</b>：最高 PRA 紀錄、最近儲存、最後一次 crossmatch。最終（新鮮血清）crossmatch 須陰性才能移植。</p>
+    </div>
+    <div class="card"><h3>ABO 不相容（ABOi）與 HLA 減敏</h3>
+      <ul>
+        <li><b>O 型受贈者 AMR 風險最高</b>（含 anti-A/B）；抗原免疫原性 <b>A1 &gt; B &gt; A2</b>（A2 最佳）。目標 isoagglutinin titer <b>≤1:8–1:32</b>（台大 regime &lt;1:8；未達 ≤1:16 不移植）。</li>
+        <li>療程：<b>PE 術前 5 次＋術後 day 1、3、5 共 3 次</b>（選 AB 型 FFP）；輔助：抗原專一 immunoadsorption、低劑量 IVIG/CMV IG、<b>rituximab 375 mg/m²（或術前單次 100 mg）取代脾切除</b>、daclizumab/rATG 誘導。術中與術後監測 titer。</li>
+        <li>長期存活與 ABO 相容相當（TAC＋MMF＋prednisone 維持）；但<b>感染併發症較多</b>（肺炎、UTI/腎盂炎、傷口感染、BK nephropathy）。</li>
+        <li><span class="tag amber">易誤判</span>ABOi 移植之 <b>C4d（+）代表 accommodation</b>（CD55/CD59 補體調節蛋白上調），<b>不是 AMR</b>。</li>
+      </ul>
+      <h4>HLA 減敏 protocol</h4>
+      <div class="tblwrap"><table class="tbl" style="min-width:0">
+        <tr><th></th><th>高劑量 IVIG（rituximab-based）</th><th>低劑量 IVIG（PE-based）</th></tr>
+        <tr><td>劑量</td><td><b>2 g/kg Qmon × 3</b>（max 140 g）</td><td><b>100 mg/kg</b>（或 CMV Ab IG）＋QOD PE × 4（albumin 置換；PT/aPTT 延長改 FFP 2–3 U）</td></tr>
+        <tr><td>移植時機</td><td>Crossmatch 轉陰或顯著下降 → 24–72 hr 內移植</td><td>細胞毒抗體效價 <b>&lt;1:4</b> 持續 → 移植；術後 PE × 5＋IVIG（day 1、3）</td></tr>
+        <tr><td>術後</td><td>1 個月後追加 IVIG 2 g/kg；rituximab 1 g day 7、22（雙劑）或 day 15（單劑）</td><td>IVIG 2 g/kg 每月 × 4（若 PRA 顯著下降）</td></tr>
+        <tr><td>適用</td><td>低基線效價 <b>≤1:4</b></td><td>中效價 <b>1:8–1:16</b>；高效價 ≥1:32 難以轉陰</td></tr>
+        <tr><td>缺點</td><td>ABOi 與高效價 DSA 經驗少；IVIG 副作用（頭痛、發燒、肌痛、呼吸喘）</td><td>昂貴；BK viremia 發生率較高</td></tr>
+      </table></div>
+      <p style="font-size:12.5px">IVIG 適應症：HLA 減敏、切片證實 AMR、類固醇/ATG 抗性排斥。機轉：anti-idiotypic 中和、抑制抗體生成與補體損傷、免疫調節。新進展：<b>IdeS</b>（Streptococcus pyogenes IgG-degrading enzyme，NEJM 2017）。減敏後仍持續細胞毒 IgG crossmatch（+）→ 不可移植。</p>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>免疫抑制：誘導與維持</h3>
+      <ul>
+        <li>最常見組合：<b>TAC（Prograf）＋MMF（Myfortic）±類固醇 ±IL-2ra 誘導</b>。CNI 腎毒性 → 可考慮 CNI-free（sirolimus＋MMF＋類固醇）或 3 個月早期撤除 CsA。</li>
+        <li><b>誘導</b>：①非清除型 <b>basiliximab（Simulect）20 mg IV day 0、4</b>（daclizumab 已停產）②B/T 清除型 <b>alemtuzumab（Campath-1H）30 mg IV day 0、1、2</b>——高排斥風險首選，但長期感染/惡性瘤風險增 ③T 清除型 <b>rATG（Thymoglobulin）</b>優於馬 ATG（ATGAM）。</li>
+        <li><b>維持</b>：prednisone <b>20–30 mg QD</b> 第一個月 → 每 2 週減 2.5–5 mg → 5–10 mg/day；<b>TAC 起始 0.1–0.2 mg/kg/day</b>（CsA 4–6）；<b>MMF（Cellcept）2 g/day</b>、Myfortic 1 g BID（EC-MPA 720 mg BID）。</li>
+        <li>mTORi：sirolimus 2–6 mg QD（loading 6–12 mg；CsA/TAC 晨劑後 4 hr）；everolimus 0.75–1.5 mg BID 免 loading、可與 CNI 併用。AZA 1–2 mg/kg/day 為二線。</li>
+        <li>預防急性排斥：AZA &lt; MPA；MPA ≈ mTORi（但 mTORi eGFR 較低）；停藥率 mTORi &gt; AZA（AZA 副作用最少）。</li>
+        <li><b>轉換口訣</b>：皮膚癌/惡性瘤 → 換 <b>mTORi</b>；GI 副作用（MPA）→ AZA 或 mTORi；蛋白尿（mTORi）→ MPA 或 AZA。</li>
+      </ul>
+    </div>
+    <div class="card"><h3>De novo DSA 與補體結合能力</h3>
+      <ul>
+        <li>原未致敏者 <b>13–30%</b> 產生 de novo DSA；多在<b>第一年</b>、以 <b>class II（尤其 DQ）</b>為主。</li>
+        <li>危險因子：①高 HLA mismatch（尤其 DQ）②免疫抑制不足/不遵囑 ③graft 發炎（病毒感染、細胞性排斥、缺血損傷）。</li>
+        <li><b>C1q-binding DSA</b>：AMR、嚴重組織損傷、graft loss 風險顯著高，比 C4d 沉積更專一；<b>C3d-binding DSA 預測 graft loss 更佳</b>（C3d 在補體cascade 更下游＝完全活化）。</li>
+        <li><b>C1q-binding IgG3</b>（補體依賴）→ 急性 AMR、早期 graft loss；<b>C1q 非結合 IgG4</b>（非補體路徑）→ subclinical/慢性 AMR、transplant glomerulopathy。</li>
+        <li>急性 AMR 後出現/惡化蛋白尿 → 暗示慢性排斥/transplant glomerulopathy；subclinical AMR（protocol biopsy 陽性但功能正常）也是慢性化前兆。</li>
+        <li><b>慢性 AMR 病理</b>：glomerular double contours、peritubular capillary BM 多層化、IF/TA、動脈 fibrous intimal thickening＋持續體液活性（DSA/non-HLA Ab/C4d）；多由 class II DSA 造成，<b>通常不可逆</b>。</li>
+      </ul>
+      <h4>AMR 治療武器（CJASN 2018）</h4>
+      <div class="pills"><span class="hot">PE／protein A immunoadsorption（移除 DSA）</span><span class="hot">IVIG（PE 後給）</span><span>Rituximab 375–500 mg/m² × 1–4（清除 B 細胞；亦用於 PTLD/淋巴瘤）</span><span>Bortezomib（蛋白酶體抑制→漿細胞凋亡）</span><span>ATG（B 細胞凋亡＋去除 helper T）</span><span>類固醇</span><span>Splenectomy（救援；±eculizumab）</span><span>Eculizumab（anti-C5；慢性 AMR 6 個月療程可預防）</span><span>C1 esterase inhibitor（Berinert，阻斷 C3a/C5a）</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 32 尿酸 ═══════════ -->
+<section class="topic" id="t32" data-title="Disorder of uric acid" data-cat="lyte">
+  <div class="thead"><span class="num">32</span><h2>尿酸代謝異常（Disorder of Uric Acid）</h2><span class="chip lyte">代謝腎病</span></div>
+  <p class="tsub">108/03/28 林石化院長授課。血中應稱 monosodium urate；2/3 內生性、1/3 飲食。每日尿排 600–700 mg（正常範圍 250–750）；FEUA 正常 8–10%；GI 排泄約 30%（腎衰竭時可占 1/3）。</p>
+  <figure class="flowfig" data-flow="uricacid" data-ftitle="尿酸生成與代謝路徑（Xanthine oxidase 抑制點）">
+    <figcaption>依手冊代謝圖重繪：purine → hypoxanthine → xanthine → uric acid（兩步皆 XO）；allopurinol/febuxostat 阻斷 XO，rasburicase 將尿酸轉為可溶 allantoin。腎 handling：過濾 → PCT 回收（URAT1/OAT）→ 分泌（MRP4/NPT1/ABCG2）→ 分泌後再吸收。</figcaption>
+  </figure>
+  <div class="grid2">
+    <div class="card"><h3>高尿酸血症分類（男 &gt;7.0、女 &gt;6.5 mg/dL）</h3>
+      <div class="tblwrap"><table class="tbl" style="min-width:0">
+        <tr><th></th><th>Overproduction（10%）</th><th>Underexcretion（90%）</th></tr>
+        <tr><td><b>遺傳</b></td><td>HGPRT 缺乏（Lesch-Nyhan）、PRPP synthetase 活性過高、<b>FJHN（UMOD）</b>、骨髓增生疾病/PV（細胞週轉↑）、化療後（acute urate nephropathy）</td><td>腎功能不全；藥物：<b>pyrazinamide、ethambutol、菸鹼酸、thiazide/loop、CNI（CsA &gt; TAC）、低劑量 aspirin</b>；鉛腎病；肥胖/代謝症候群（insulin 促回收）；未治療高血壓；非洲裔；子癇前症；劇烈運動（ATP 消耗）</td></tr>
+        <tr><td><b>飲食</b></td><td>高普林（內臟、貝類、紅肉）、<b>高果糖</b>（肝細胞快速磷酸化耗 ATP）、乙醇（乳酸↑）、<b>低鹽飲食</b>（近曲回收↑）</td><td>低劑量 aspirin；酮症/高乳酸（hydroxybutyrate 競爭尿酸分泌）</td></tr>
+      </table></div>
+      <ul>
+        <li>其他機轉：體液耗竭、缺氧（ATP↓、XO 活化）。</li>
+        <li>腎運輸蛋白：<b>URAT1、OAT1–10</b>（回收）；MRP4、NPT1、ABCG2（分泌）；losartan、pyrazinamide 等抑制回收。</li>
+      </ul>
+    </div>
+    <div class="card"><h3>三種腎臟表現與治療</h3>
+      <ol class="steps">
+        <li><b>尿酸結石</b>（urate nephrolithiasis）。</li>
+        <li><b>Hyperuricemia nephropathy</b>（長期痛風）：輕度腎功能不全＋高血壓、FEUA &lt;10%；切片為慢性高血壓腎病變。懷疑切點：<b>UA &gt;9 且 Cr &lt;1.5；UA &gt;10 且 Cr 1.5–2；UA &gt;12 且 Cr &gt;2</b>。治療：<b>allopurinol 50 mg/day 起始</b>（高劑量可能沉積結晶反而惡化；SJS 風險 <b>HLA-B*58</b>）；febuxostat 80 mg QD（非嘌呤類 XO 抑制劑，CKD 免調量）。</li>
+        <li><b>Acute urate nephropathy</b>（腫瘤溶解）：腎小管內結晶阻塞；<b>UA &gt;14 mg/dL</b>；診斷：<b>尿 UA/尿 Cr ≥1（mg/mg）</b>。治療：強制鹼性利尿、大劑量 XO 抑制劑（allopurinol 300–600 mg/day）、<b>rasburicase</b>。</li>
+        <li><b>Chronic gouty nephropathy</b>：50% CKD、10–25% ESRD；<span class="tag red">院長：鹼化反而惡化此病</span>。</li>
+      </ol>
+      <h4>FJHN（家族性青少年高尿酸腎病變）</h4>
+      <ul>
+        <li>年輕人＋家族史（AD）±痛風；<b>平均 32 歲 ESRD</b>；UA &gt;9、<b>FEUA &lt;5%</b>；medullary cysts（MCKD type II 等位疾病）；病理：慢性間質性腎炎＋TBM 顯著增厚。</li>
+        <li><b>UMOD</b>（THP）突變 → 蛋白滯留 ER、apical 表現減少 → NKCC2/ROMK 續發缺陷 → <b>腎漏鹽 → 近曲 Na/urate 回收增加</b>。診斷：白血球 DNA 分析。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card"><h3>低尿酸血症（&lt;2.0 mg/dL）</h3>
+    <div class="grid3">
+      <div><h4>生成減少</h4><p>肝病；家族性低尿酸（<b>URAT1 突變</b>——劇烈運動後 AKI；SLC2A9 突變）。</p></div>
+      <div><h4>回收障礙</h4><p>Fanconi、糖尿（proximal 功能異常）；促尿酸排泄藥：probenecid（GFR &lt;60 無效）、高劑量水楊酸、sulfinpyrazone、benziodarone、<b>benzbromarone、losartan、amlodipine、atorvastatin、sevelamer</b>；XO 抑制劑（allopurinol/febuxostat/oxypurinol）；rasburicase。</p></div>
+      <div><h4>其他</h4><p>SIADH、TPN、顯影劑、ascorbic acid、calcitonin、過期四環素、glyceryl guaiacolate。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 33 CKD 營養 ═══════════ -->
+<section class="topic" id="t33" data-title="Nutrition in CKD" data-cat="dial">
+  <div class="thead"><span class="num">33</span><h2>CKD 營養（Nutrition in CKD / Malnutrition Marker）</h2><span class="chip dial">營養代謝</span></div>
+  <p class="tsub">蛋白質攝取目標、營養評估工具（SGA／人體測量／生化／身體組成）、obesity paradox 與肌少症肥胖指標（2018/05/15 洪思群醫師最新研究）。</p>
+  <div class="grid2">
+    <div class="card"><h3>攝取目標與 Keto amino acid</h3>
+      <ul>
+        <li>2002 K/DOQI：CKD 1–3 <b>0.75 g/kg/day</b>；CKD 4–5 <b>0.6 g/kg/day</b>；熱量 <b>35 kcal/kg</b>。</li>
+        <li>透析：<b>HD 1.2 g/kg</b>（高生物價蛋白）；<b>PD 1.2–1.5 g/kg</b>（腹膜流失）。</li>
+        <li><b>BUN/Cr 比值</b>：&lt;10 ≈ 攝取 0.6–0.8 g/kg；&gt;15 ≈ 1.2 g/kg。</li>
+        <li>DPI（g/day）= 6.25 × [UUN（g/day）＋0.031 × BW]；nPCR 詳見<a href="#t25">專題 25 計算機</a>。手冊例：154 cm 女（IBW 52 kg）、24 hr 尿 1650 mL、UUN 205.8 mg/dL → UUN = 205.8×1650/10⁵ = 3.4 g/day → nPCR = 6.25×(3.4/52+0.031) = <b>0.6 g/kg/day（攝取不足）</b>。</li>
+        <li><b>Ketosteril</b>（keto amino acid）：每顆含鈣 50 mg、氮 36 mg；建議 <b>1 顆/5 kg BW</b>。健保：CKD 低蛋白飲食連續 3 個月、每月 Cr ≥6 mg% 核准用 6 個月、每日最多 6 顆；<span class="tag red">不得用於 HD 與換腎病人</span>、不得作一般營養補充。</li>
+        <li><b>乾體重</b>：病人能容忍的最低體重，以 trial-and-error 決定。</li>
+      </ul>
+    </div>
+    <div class="card"><h3>營養評估工具（表一）</h3>
+      <div class="tblwrap"><table class="tbl" style="min-width:0">
+        <tr><th>工具</th><th>要點</th></tr>
+        <tr><td><b>SGA</b>（每月）</td><td>體重變化、食慾、皮下脂肪、肌肉量四項各 1–7 分；原為腸胃手術設計；分數越高死亡率與住院天數越少</td></tr>
+        <tr><td>飲食檢視/日誌（每月）</td><td>單次 PNA 無法反映長期；攝取 &lt;1 g/kg/day 時 PNA 高估</td></tr>
+        <tr><td>人體測量（每月）</td><td><b>aBWef = BWef + (SBW − BWef) × 0.25</b>（SBW 取 NHANES II）；%NHANES II 標準體重；<b>透析 BMI 建議 &gt;23</b>；MAMC、skinfold</td></tr>
+        <tr><td><b>生化</b>（albumin 每月）</td><td>negative acute-phase proteins：<b>albumin &lt;2.5 g/dL、prealbumin &lt;30 mg/dL → 死亡率↑</b>；透析目標 <b>albumin &gt;4.0</b>；感染/發炎/水分/PD 流失/酸血症皆會壓低。Creatinine index = 透析液 Cr＋尿 Cr＋體內 pool 變化＋降解量；膽固醇 &lt;150–180 為警訊</td></tr>
+        <tr><td><b>nPNA/nPCR</b>（每月）</td><td>nPNA = PNA/aBWef；建議 <b>&gt;1.2 g/kg/day</b>（&gt;0.9 維持正氮平衡）；異化高估、同化低估；肥胖/營養不良/水腫者誤導。HD：PNA = 6.49×UNA＋0.294×V；PD：PNA = 10.76×(0.69×UNA+1.46)</td></tr>
+        <tr><td>身體組成</td><td><b>BIA</b> 對少量體液變化不敏感（PD 引流 2 L），fat-free mass 較不準但長期趨勢有用；<b>DXA</b> 最準（受水分影響小）但無法分細胞內外水、不建議常規</td></tr>
+      </table></div>
+    </div>
+  </div>
+  <div class="card"><h3>Obesity Paradox：胖的洗腎病人預後好（洪思群醫師）</h3>
+    <div class="grid2">
+      <div>
+        <ul>
+          <li>Albumin 低不一定代表 poor nutrition——可能 <b>LTI（lean tissue index，肌肉）不低</b>。</li>
+          <li>Non-HD CKD：<b>BMI 高者死亡率較低</b>（lean mass 高 → LBM 高）；CKD 的 BMI 只反映 lean mass 而非 fat mass。</li>
+          <li>最佳身體組成排序：<b>high LTI/high FTI &gt; high LTI/low FTI &gt; low LTI/low FTI</b>。</li>
+          <li>Body fat %（DEXA/BIA）：女 &gt;25%、男 &gt;35% 為 obesity；<b>體脂越低死越快</b>。</li>
+        </ul>
+      </div>
+      <div>
+        <ul>
+          <li><b>Normal weight obesity（NOW）</b>死亡率比體重過重肥胖更高（leptin↑、HOMA-IR↑、IL-6↑）→ 體脂對 HD 病人有保護作用。</li>
+          <li><b>%BFBMIR = body fat % ÷ BMI</b>（sarcopenic obesity 指標）：越高死亡率越高；<b>女 &gt;1.4、男 &gt;1.1</b> = poor outcome。</li>
+          <li>肥胖相關 CKD 進展<b>不會</b>比較快 → <span class="tag red">不要建議 CKD 病人減重！</span></li>
+          <li>CKD 的 <b>BUN 也是營養指標</b>，對 mortality 有預測力；HD 病人 <b>pedal edema 不代表 volume</b>；relative <b>OH &gt;7%＋SBP &gt;140</b> 這組存活最差。</li>
+          <li>洗腎病人腸道菌叢改變（urease/uricase↑、p-cresol/indole 生成酶↑）→ 尿素易更高；body composition 與 microbiota 相關；HD sarcopenia 難定義（一般較歐洲人低 &lt;10%）。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  本網頁整理自《三軍總醫院 腎臟內科工作手冊 Ver. 2022.09》（177 頁），僅供教學與快速查閱；劑量、適應症與健保規範以院方最新公告與主治醫師醫囑為準。流程圖依原圖重繪簡化，細節請對照原手冊。
+</footer>
+<div id="modal"><div id="modalbox"><div class="mhead"><b id="modaltitle"></b><button id="modalclose">關閉 ✕</button></div><div id="modalbody"></div></div></div>
+<button id="totop" aria-label="回到頂端">↑</button>
+<script>
+'use strict';
+/* ══════════════ SVG flow engine ══════════════ */
+const NS='http://www.w3.org/2000/svg';
+const TONES={
+  teal:{f:'#e3f1ef',s:'#0f6e6b',t:'#0b3c3a',st:'#3d6663'},
+  red:{f:'#fbe9e7',s:'#c9403f',t:'#7e2928',st:'#a05250'},
+  amber:{f:'#fdf3e0',s:'#d98a1f',t:'#7a4d0e',st:'#a06414'},
+  blue:{f:'#e8f0fc',s:'#2e6fd8',t:'#1c3f7e',st:'#4a6296'},
+  violet:{f:'#f0ebfa',s:'#7c5cbf',t:'#46307a',st:'#6a5a94'},
+  green:{f:'#e5f5ec',s:'#2e9e6b',t:'#175c3c',st:'#3f7a5c'},
+  ink:{f:'#0b3c3a',s:'#0b3c3a',t:'#eafaf6',st:'#9fc4be'}
+};
+const FONT='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function charU(c){return c.charCodeAt(0)>0x2e80?1:0.58;}
+function wrapText(text,maxU){
+  const tokens=String(text).match(/[A-Za-z0-9.:%+/\-–>≤≥<↑↓]+|\s|./g)||[];
+  const lines=[];let cur='',u=0;
+  for(const tk of tokens){
+    let tu=0;for(const c of tk)tu+=charU(c);
+    if(u+tu>maxU&&cur.trim()){lines.push(cur.trim());cur='';u=0;if(tk===' ')continue;}
+    cur+=tk;u+=tu;
+  }
+  if(cur.trim())lines.push(cur.trim());
+  return lines.length?lines:[''];
+}
+function lineW(line,fs){let w=0;for(const c of line)w+=charU(c)*fs;return w;}
+function N(id,label,sub,tone,shape){return{id,label,sub:sub||'',tone:tone||'teal',shape:shape||'box'};}
+function measureNode(n){
+  const dia=n.shape==='d';
+  const lw=wrapText(n.label,dia?9:12), sw=n.sub?wrapText(n.sub,dia?11:14):[];
+  let w=0;lw.forEach(l=>w=Math.max(w,lineW(l,13)));sw.forEach(l=>w=Math.max(w,lineW(l,11)));
+  n._lw=lw;n._sw=sw;
+  n.w=Math.max(118,Math.min(238,w+30))+(dia?60:0);
+  n.h=Math.max(46,24+lw.length*18+(sw.length?sw.length*15+5:0))+(dia?30:0);
+  return n;
+}
+function drawFlow(host,spec,key){
+  const rows=spec.rows.map(r=>r.map(measureNode));
+  const GX=44,GY=62,M=26;
+  const pos={};let rowW=[];
+  rows.forEach(r=>{let w=0;r.forEach(n=>w+=n.w);w+=GX*(r.length-1);rowW.push(w);});
+  const lanes=[];
+  const rowIndex={};rows.forEach((r,i)=>r.forEach(n=>rowIndex[n.id]=i));
+  (spec.edges||[]).forEach(e=>{
+    const a=typeof e==='object'&&!Array.isArray(e)?e:{from:e[0],to:e[1],label:e[2]};
+    if(a.dir!=='h'&&rowIndex[a.to]-rowIndex[a.from]>1)lanes.push(a);
+  });
+  const laneSpace=lanes.length?lanes.length*22+10:0;
+  const W=Math.max(...rowW)+M*2+laneSpace;
+  let y=M;const rowY=[];
+  rows.forEach((r,i)=>{
+    const hmax=Math.max(...r.map(n=>n.h));
+    let x=spec.align==='left'?M:M+(Math.max(...rowW)-rowW[i])/2;
+    r.forEach(n=>{pos[n.id]={x,y,w:n.w,h:n.h,cx:x+n.w/2};x+=n.w+GX;});
+    rowY.push({y,h:hmax});y+=hmax+GY;
+  });
+  const H=y-GY+M;
+  const svg=el('svg',{xmlns:NS,viewBox:`0 0 ${W} ${H}`,width:W,height:H,'font-family':FONT,role:'img'});
+  const defs=el('defs',{},svg);
+  const mk=el('marker',{id:'arw'+key,viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},defs);
+  el('path',{d:'M0,0 L10,5 L0,10 z',fill:'#4c6b67'},mk);
+  const gE=el('g',{},svg),gN=el('g',{},svg),gL=el('g',{},svg);
+  const marker=`url(#arw${key})`;
+  let laneIdx=0;
+  function edgeLabel(x,y,txt,anchor){
+    if(!txt)return;
+    const t=el('text',{x,y,'font-size':11,'font-weight':700,fill:'#5b7a76','text-anchor':anchor||'middle',stroke:'#ffffff','stroke-width':4,'paint-order':'stroke'},gL);
+    t.textContent=txt;
+  }
+  (spec.edges||[]).forEach(e=>{
+    const a=typeof e==='object'&&!Array.isArray(e)?e:{from:e[0],to:e[1],label:e[2]};
+    const f=pos[a.from],t=pos[a.to];if(!f||!t)return;
+    const attrs={fill:'none',stroke:'#7fa39e','stroke-width':1.8,'marker-end':marker};
+    if(a.dash)attrs['stroke-dasharray']='5 4';
+    if(a.dir==='h'){
+      const ltr=f.cx<t.cx;
+      const rr=rowY[rowIndex[a.from]];
+      const yy=Math.min(rr.y+rr.h/2,f.y+f.h-8,t.y+t.h-8);
+      const x1=ltr?f.x+f.w:f.x,x2=ltr?t.x:t.x+t.w;
+      el('path',Object.assign({d:`M${x1},${yy} L${x2},${yy}`},attrs),gE);
+      edgeLabel((x1+x2)/2,rr.y-9,a.label);
+    }else if(rowIndex[a.to]-rowIndex[a.from]>1){
+      const lx=Math.max(...rowW)+M+16+laneIdx*22;laneIdx++;
+      const fr=rowY[rowIndex[a.from]],tr=rowY[rowIndex[a.to]];
+      const fy=f.y+f.h,ty=t.y,y1=fr.y+fr.h+16,y2=tr.y-16;
+      el('path',Object.assign({d:`M${f.cx},${fy} L${f.cx},${y1} L${lx},${y1} L${lx},${y2} L${t.cx},${y2} L${t.cx},${ty}`},attrs),gE);
+      edgeLabel(lx-5,fy+30,a.label,'end');
+    }else{
+      const fr=rowY[rowIndex[a.from]],tr=rowY[rowIndex[a.to]];
+      const fy=f.y+f.h,ty=t.y,mid=(fr.y+fr.h+tr.y)/2;
+      if(Math.abs(f.cx-t.cx)<2){el('path',Object.assign({d:`M${f.cx},${fy} L${t.cx},${ty}`},attrs),gE);edgeLabel(f.cx+9,(fy+ty)/2+4,a.label,'start');}
+      else{el('path',Object.assign({d:`M${f.cx},${fy} L${f.cx},${mid} L${t.cx},${mid} L${t.cx},${ty}`},attrs),gE);edgeLabel((f.cx+t.cx)/2,mid-6,a.label);}
+    }
+  });
+  rows.forEach(r=>r.forEach(n=>{
+    const p=pos[n.id],c=TONES[n.tone]||TONES.teal;
+    if(n.shape==='d'){
+      el('polygon',{points:`${p.cx},${p.y} ${p.x+p.w},${p.y+p.h/2} ${p.cx},${p.y+p.h} ${p.x},${p.y+p.h/2}`,fill:c.f,stroke:c.s,'stroke-width':1.8},gN);
+    }else{
+      el('rect',{x:p.x,y:p.y,width:p.w,height:p.h,rx:n.shape==='t'?p.h/2:11,fill:c.f,stroke:c.s,'stroke-width':n.shape==='t'?2.2:1.8},gN);
+    }
+    const totalH=n._lw.length*18+(n._sw.length?n._sw.length*15+5:0);
+    let ty=p.y+(p.h-totalH)/2+13.5;
+    n._lw.forEach(l=>{const t=el('text',{x:p.cx,y:ty,'font-size':13,'font-weight':700,fill:c.t,'text-anchor':'middle'},gN);t.textContent=l;ty+=18;});
+    if(n._sw.length){ty+=3;n._sw.forEach(l=>{const t=el('text',{x:p.cx,y:ty,'font-size':11,fill:c.st,'text-anchor':'middle'},gN);t.textContent=l;ty+=15;});}
+  }));
+  host.appendChild(svg);
+  return svg;
+}
+/* ══════════════ flow specs ══════════════ */
+const FLOWS={
+heatstroke:{rows:[
+  [N('a','中暑疑似病人到院','體溫過高＋CNS 異常（軍中／路跑後送）','red','t')],
+  [N('b','啟動中暑流程','通知急診主治＋輻傷中心；醫護小組 10 分鐘內集合','amber')],
+  [N('c','蒸散降溫','裸露噴水＋電扇；鼠蹊/腋窩/頸部冰袋；每 5 分鐘肛溫','teal'),N('d','輸液與抽血','N/S 500–1000 mL 快輸→60 mL/hr；CK/ABG/Lactate/D-dimer','blue')],
+  [N('e','肛溫 >42°C 或 BMI >28？','','amber','d')],
+  [N('f','準備 CVVH 降溫','','red'),N('g','持續降溫','肛溫 <38.5°C 即停止','teal')],
+  [N('h','轉送 MICU','第一天 Q6H ABG/Lactate；每日 CK/腎功能/D-dimer','ink','t')]
+],edges:[['a','b'],['b','c'],['b','d'],['c','e'],['e','f','是'],['e','g','否'],['f','h'],['g','h'],['d','h','監測']]},
+hpflow:{rows:[
+  [N('a','急診：K⁺ <3.5＋急性肢體無力','','red','t')],
+  [N('b','ECG＋monitor','注意呼吸狀況','amber'),N('c','全套檢驗','Na/K/Cl/free Ca/Mg/Pi、vein gas、CPK、BUN/Cr','blue'),N('d','研究檢體','藍頭管 RNA＋大紫管 DNA；spot urine 尿十項→24 hr 尿','violet')],
+  [N('e','開始 IV KCl（不含糖溶液）','shifting <10 mmol/hr；wasting <20 mmol/hr','teal')],
+  [N('f','上病房','EKG monitor；確認研究管；24 hr 尿第 12 小時再收 spot','teal')],
+  [N('g','懷疑 TPP','Ab-TSH/T3/T4/free T4＋Wayne\u2019s index＋TPP special chart','amber'),N('h','Alkalosis＋K wasting','驗 PRA／aldosterone／cortisol／ACTH','blue')],
+  [N('i','Check K Q2H','直到下肢肌力恢復→Q6H；記錄總補鉀量與恢復時間','teal')],
+  [N('j','TPP/SPP：會診 muscle biopsy','檢體通知 18943；同意書洽 13839','violet'),N('k','恢復後 glucose induction test','由主治醫師決定；恢復時再留 4 管 urine','green')]
+],edges:[['a','b'],['a','c'],['a','d'],['b','e'],['c','e'],['d','e'],['e','f'],['f','g'],['f','h'],['g','i'],['h','i'],['i','j'],['i','k']]},
+kshift:{rows:[
+  [N('a','K⁺ shifting：急性發作、尿 K⁺ 低','UK/UCr <0.1、TTKG <3、FEK <3%；體內總 K⁺ 不減少','blue','t')],
+  [N('b','遺傳性（白人較多）','自體顯性','violet'),N('c','非遺傳性（亞洲最常見）','TPP 約 3/4、SPP 約 1/4','teal'),N('d','藥物／毒物','','amber')],
+  [N('e','Familial hypoKPP','CACNA1S／SCN4A','violet'),N('f','Andersen-Tawil','KCNJ2：變形＋QT 延長 U 波＋癱瘓','violet'),N('g','TPP','甲狀腺亢進＋年輕男性；KCNJ18','teal'),N('h','SPP','無甲亢、無家族史、較晚發','teal'),N('i','擬交感藥物','咖啡因/麻黃素/安非他命/古柯鹼','amber'),N('j','K⁺ 通道阻斷','鋇（趴病）/氟化物/chloroquine/巴比妥','amber')]
+],edges:[['a','b'],['a','c'],['a','d'],['b','e'],['b','f'],['c','g'],['c','h'],['d','i'],['d','j']]},
+kwaste:{rows:[
+  [N('a','K⁺ wasting：慢性流失、尿 K⁺ 高','UK/UCr >0.1、TTKG >5、FEK >5%','blue','t')],
+  [N('b','高血壓性','mineralocorticoids 過多','red'),N('c','正常／偏低血壓','腎小管或腸胃道流失','teal')],
+  [N('d','Renin↓ Aldo↑','PA（90%）／GRA','red'),N('e','Renin↑ Aldo↑','RAS／reninoma／利尿劑','amber'),N('f','Renin↓ Aldo↓','甘草/AME/Liddle/CAH→驗 cortisol','violet'),N('g','代謝性鹼中毒','GS／Bartter／利尿劑／嘔吐','teal'),N('h','代謝性酸中毒','RTA 1/2、強力膠、尿液分流','blue'),N('i','腸胃道流失','腹瀉/瀉劑/厭食暴食；UNa/UCl <1','green')]
+],edges:[['a','b'],['a','c'],['b','d'],['b','e'],['b','f'],['c','g'],['c','h'],['c','i']]},
+ksteps:{rows:[
+  [N('a','① 確認低血鉀＋評估嚴重度','ECG、呼吸、麻痺範圍；危及生命先處理','teal')],
+  [N('b','② 分 shifting vs wasting','UK/UCr 0.1、TTKG 3、FEK 3%；急性 vs 漸進','blue')],
+  [N('c','③ 看酸鹼','無 HCO3 數據：假設 AG=10，est. HCO3 = Na − Cl − 10','violet')],
+  [N('d','④ 看血壓','高血壓→驗 renin／aldosterone／cortisol','amber')],
+  [N('e','⑤ 尿 Na/Cl/Ca/Mg 定位病灶','UNa/UCl≈1 腎小管；>1 嘔吐；<1 腹瀉；UCa/UCr 0.1 分 BS/GS','green')]
+],edges:[['a','b'],['b','c'],['c','d'],['d','e']]},
+mgn:{rows:[
+  [N('a','MGN 確診','anti-PLA2R／THSD7A（+）、IgG4 沉積','teal','t')],
+  [N('b','風險分層','蛋白尿 × eGFR × anti-PLA2R 動態','blue')],
+  [N('c','輕度 <4 g/day','eGFR 正常、抗體低或轉陰','green'),N('d','中度 4–8 g/day','eGFR 穩定','amber'),N('e','重度 ≥8 g/day','或腎功能惡化／嚴重腎病症候群','red')],
+  [N('f','支持治療 6 個月後：抗體持續高或蛋白尿未減？','','amber','d')],
+  [N('g','免疫抑制','rituximab 首選／CYC＋類固醇（Ponticelli）／CNI','red'),N('h','支持治療＋追蹤抗體','ACEI/ARB、限鹽、利尿劑','green')],
+  [N('i','不建議免疫抑制','SCr >3.5、eGFR <30、腎臟 <8 cm（已慢性化）','ink','t')]
+],edges:[['a','b'],['b','c'],['b','d'],['b','e'],['d','f'],['f','g','是'],['f','h','否'],['e','g','立即'],['c','h','觀察 6 個月'],['g','i','排除條件'],['h','i']]},
+wdt:{rows:[
+  [N('a','多尿＋低張尿','先排除滲透性利尿（血糖/尿素/鹽）','teal','t')],
+  [N('b','禁水 8 小時','7 AM 起禁食禁水；每小時體重、尿量、Uosm；血 Na/Osm','blue')],
+  [N('c','停止條件','Uosm plateau（連 3 次差 <30）／體重 −3%／Posm >295–300 或 Na ≥145','amber')],
+  [N('d','限水後 Uosm >800？','','teal','d')],
+  [N('e','正常或 primary polydipsia','polydipsia 常 >500（慢性 400–600）','green'),N('f','給 DDAVP','10 mcg 鼻噴或 4 mcg IV；測 Uosm 反應','violet')],
+  [N('g','Uosm ↑ >50%','Complete CDI','red'),N('h','Uosm ↑ 15–50%','Partial CDI','amber'),N('i','無反應（<45%）','Nephrogenic DI','blue')]
+],edges:[['a','b'],['b','c'],['c','d'],['d','e','是'],['d','f','否'],['f','g'],['f','h'],['f','i']]},
+tma:{rows:[
+  [N('a','MAHA＋血小板低下','schistocytes、LDH↑、haptoglobin↓、Coombs（−）','red','t')],
+  [N('b','排除其他病因','DIC、惡性高血壓、藥物、感染、妊娠相關（HELLP）','amber')],
+  [N('c','ADAMTS13 活性＋STEC 糞便檢查＋補體評估','','blue')],
+  [N('d','ADAMTS13 <10%：TTP','立即血漿置換＋類固醇 ± rituximab','red'),N('e','STEC（+）：典型 HUS','支持治療；避免抗生素/止瀉','green'),N('f','aHUS（補體媒介）','eculizumab（anti-C5）','violet')],
+  [N('g','次發性 TMA','藥物（CNI/gemcitabine）、自體免疫、移植、感染→治療病因','ink','t')]
+],edges:[['a','b'],['b','c'],['c','d'],['c','e'],['c','f'],['c','g','皆陰性']]},
+rpgn:{rows:[
+  [N('a','RPGN：數週–數月腎功能惡化','腎炎性尿沉渣（血尿、RBC casts）→ 腎臟切片 IF','teal','t')],
+  [N('b','Linear IF','anti-GBM 抗體','red'),N('c','Granular IF','免疫複合體沉積','violet'),N('d','Pauci-immune','IF 陰性/微弱','amber')],
+  [N('e','Anti-GBM disease','約 30% 合併 ANCA；肺出血→PE','red'),N('f','低補體','LN／冷凝球蛋白／MPGN／PIGN／C3G','violet'),N('g','正常補體','IgA nephropathy／IgG-dominant PIGN','blue'),N('h','ANCA 血管炎','GPA（PR3）／MPA（MPO）／EGPA','amber')]
+],edges:[['a','b'],['a','c'],['a','d'],['b','e'],['c','f'],['c','g'],['d','h']]},
+hagma:{align:'left',rows:[
+  [N('a','HAGMA：校正 AG >12','corrected AG = AG + 2.5 ×（4.5 − albumin）','red','t')],
+  [N('b','① Osmolar gap >10？','','amber','d'),N('b2','醇類中毒','甲醇／乙二醇／乙醇（double gap）','amber')],
+  [N('c','② Ketone（+）？','','violet','d'),N('c2','酮酸中毒','DKA／AKA／飢餓','violet')],
+  [N('d','③ L-lactate ↑？','','blue','d'),N('d2','乳酸中毒','type A 缺氧／type B（metformin 等）','blue')],
+  [N('e','④ 腎衰竭？','','teal','d'),N('e2','尿毒酸中毒','硫酸／磷酸滯留','teal')],
+  [N('f','⑤ 少見病因（上述皆陰性）','','ink')],
+  [N('g','5-oxoproline','慢性 acetaminophen','amber'),N('h','Hippurate','甲苯（強力膠）吸食','green'),N('i','D-lactate','短腸症；常規乳酸檢驗測不到','red')]
+],edges:[['a','b'],{from:'b',to:'b2',label:'是',dir:'h'},['b','c','否'],{from:'c',to:'c2',label:'是',dir:'h'},['c','d','否'],{from:'d',to:'d2',label:'是',dir:'h'},['d','e','否'],{from:'e',to:'e2',label:'是',dir:'h'},['e','f','否'],['f','g'],['f','h'],['f','i']]},
+nagma:{rows:[
+  [N('a','NAGMA：校正後 AG ≤12','高氯性代謝性酸中毒','blue','t')],
+  [N('b','UAG = UNa + UK − UCl','估計尿 NH4⁺ 排除能力','teal')],
+  [N('c','UAG 陰性（−20~−50）','NH4⁺ 排除↑→GI 失鹼：腹瀉/胰廔管/尿液分流','green'),N('d','UAG 陽性（20–90）','NH4⁺ 排除不足？→以 UOG 校正','amber')],
+  [N('e','UOG <150、NH4⁺ <75','腎性：dRTA／pRTA／CKD／type 4 RTA','red'),N('f','UOG >400、NH4⁺ >200','NH4⁺ 隨非 Cl 陰離子排出：甲苯/酮酸/D-lactate（UAG 陽性假象）','violet')]
+],edges:[['a','b'],['b','c'],['b','d'],['d','e'],['d','f']]},
+peds:{rows:[
+  [N('a','小兒代謝性酸中毒','','teal','t')],
+  [N('b','AG >14（兒童）／>16（嬰兒）？','','amber','d')],
+  [N('c','高 AG（HAGMA）','','red'),N('d','正常 AG（NAGMA）','','blue')],
+  [N('e','Osm gap ≥10','醇類／IEM','violet'),N('f','乳酸／酮體 ↑','休克/敗血症/IEM（有機酸/尿素循環）','red'),N('g','腎衰竭','尿毒','amber'),N('h','腹瀉失鹼','UAG 陰性','green'),N('i','RTA','UAG 陽性','blue')]
+],edges:[['a','b'],['b','c','是'],['b','d','否'],['c','e'],['c','f'],['c','g'],['d','h'],['d','i']]},
+capd:{rows:[
+  [N('a','透出液混濁','WBC >100/µL 且 PMN >50%','red','t')],
+  [N('b','立即留檢體','格蘭氏染色＋培養（血瓶法 50 mL 離心）','blue')],
+  [N('c','0–6 hr 內 IP 經驗性抗生素','三總：vanco 1 g/L→維持 25 mg/L＋ceftazidime 500→125 mg/L；第一袋加 heparin 1000 U','teal')],
+  [N('d','依培養與藥敏調整','','amber')],
+  [N('e','48–72 hr 臨床改善？','','teal','d')],
+  [N('f','改善：完成療程','一般 2 週；S. aureus/綠膿 3 週','green'),N('g','Refractory：5 天未改善','拔管＋改 HD（保住腹膜）','red')],
+  [N('h','腹膜休息 ≥2–3 週','再評估重新植管；黴菌性→立即拔管','ink','t')]
+],edges:[['a','b'],['b','c'],['c','d'],['d','e'],['e','f','是'],['e','g','否'],['g','h']]},
+renin:{rows:[
+  [N('a','高血壓＋低血鉀','或抗性高血壓、早發高血壓、腎上腺偶發瘤','red','t')],
+  [N('b','驗 PRA＋PAC','APR = PAC ÷ PRA；三總篩檢切點 APR >300','blue')],
+  [N('c','Renin↓ Aldo↑','APR >300','red'),N('d','Renin↑ Aldo↑','續發性醛固酮增多','amber'),N('e','Renin↓ Aldo↓','非醛固酮之 mineralocorticoid 效應','violet')],
+  [N('f','PA／GRA','確認試驗→adrenal CT／AVS；APA 手術、BAH 藥物','red'),N('g','RAS／reninoma','利尿劑／Bartter／Gitelman（血壓不高）','amber'),N('h','驗 cortisol','甘草／AME／Liddle／CAH／DOC 瘤','violet')]
+],edges:[['a','b'],['b','c'],['b','d'],['b','e'],['c','f'],['d','g'],['e','h']]},
+mm:{rows:[
+  [N('a','無法解釋的腎衰竭＋A/G reverse','老年、骨痛、貧血、高血鈣','violet','t')],
+  [N('b','IgX 定量','單株↑且其他被抑制＝monoclonal（91%）；多株皆高＝polyclonal（發炎）','blue')],
+  [N('c','SPEP＋免疫固定電泳（IM）','血、尿同驗；dipstick（−）但 SSA（+）提示 light chain','teal')],
+  [N('d','M protein（+）','','red'),N('e','血尿 IM 皆（−）','','amber')],
+  [N('f','κ/λ FLC ratio','正常 0.26–1.65；involved ≥100 mg/L 且 ratio ≥100＝SLiM 準則','red'),N('g','FLC ratio 異常','nonmeasurable FLC-only myeloma','amber'),N('h','FLC ratio 正常','true nonsecretory myeloma','violet')],
+  [N('i','骨髓切片：漿細胞 ≥10%＋CRAB','診斷黃金標準；light chain cast nephropathy FLC 常 >1500 mg/L','ink','t')]
+],edges:[['a','b'],['b','c'],['c','d'],['c','e'],['d','f'],['e','g'],['e','h'],['f','i'],['g','i'],['h','i']]},
+hyperk:{rows:[
+  [N('a','高血鉀 K⁺ >5.5','先確認 ECG 變化','red','t')],
+  [N('b','排除假性與 shift','溶血/血小板↑/白血球↑；酸中毒、胰島素缺乏、β-blocker','amber')],
+  [N('c','TTKG = (UK/PK) ÷ (Uosm/Posm)','前提：UNa >25 mEq/L、Uosm ≥ Posm','blue')],
+  [N('d','TTKG >10','腎外原因：攝取過多/shift/腎衰竭','green'),N('e','TTKG <10（或 FEK <25%）','醛固酮軸問題','red')],
+  [N('f','Fludrocortisone test','生理劑量 0.05 mg（必要時 0.2 mg）','violet')],
+  [N('g','TTKG 升 >6–10','mineralocorticoid 缺乏→florinef','green'),N('h','無反應','腎小管抗性：PHA／藥物（ACEI/spiro/CNI）／CKD','red')]
+],edges:[['a','b'],['b','c'],['c','d'],['c','e'],['e','f'],['f','g'],['f','h']]},
+hyperca:{rows:[
+  [N('a','高血鈣（albumin 校正）','','red','t')],
+  [N('b','驗 iPTH','高血鈣下「未被壓抑」即相對高','blue')],
+  [N('c','iPTH 高／正常偏高','PTH-dependent','amber'),N('d','iPTH 被壓抑（低）','PTH-independent','violet')],
+  [N('e','尿鈣：FECa、UCa/UCr','FECa 記得 ÷0.5 校正','teal'),N('f','PTHrP／Vit D／其他','惡性腫瘤、Vit D 中毒、肉芽腫、甲亢、長期臥床','violet')],
+  [N('g','FECa <1%、低尿鈣、Mg↑','FHH（CaSR LOF）→不用切副甲狀腺','green'),N('h','FECa >1%、高尿鈣＋Mg wasting','Primary HPT→評估手術','red')]
+],edges:[['a','b'],['b','c'],['b','d'],['c','e'],['d','f'],['e','g'],['e','h']]},
+hyponat:{rows:[
+  [N('a','低血鈉 Na⁺ <135','測 Posm 排除假性（高血脂/蛋白）與高張性（高血糖）','teal','t')],
+  [N('b','評估血容（ECF）＋Uosm＋UNa','Uosm <100＝水利尿；>100＝ADH 存在','blue')],
+  [N('c','低血容','UNa <20 腎外流失；>20 腎流失/利尿劑','amber'),N('d','正常血容','SIADH：UNa >40、FEUA >12%、FEUrea >55%','violet'),N('e','高血容（水腫）','CHF／肝硬化／腎病症候群','blue')],
+  [N('f','症狀嚴重度 × 急性（<48 hr）或慢性','','red','d')],
+  [N('g','急性有症狀','3% NaCl 100 mL bolus ×3（30 分鐘內）；目標↑4–6 mmol/L','red'),N('h','慢性','限水 <800 mL/day；重度 3% 15–30 mL/hr ± DDAVP','amber')],
+  [N('i','安全監測','停止：症狀解除／Na >120／↑12 mmol/日（ODS 高風險 8）；spgr <1.010＝overcorrection 前兆→DDAVP clamp','ink','t')]
+],edges:[['a','b'],['b','c'],['b','d'],['b','e'],['c','f'],['d','f'],['e','f'],['f','g'],['f','h'],['g','i'],['h','i']]},
+ureacycle:{rows:[
+  [N('a','NH₃＋HCO₃⁻','粒線體','amber'),N('b','Carbamoyl phosphate','CPS1 缺陷','teal'),N('c','Citrulline','OTC 缺陷（X-linked）','teal')],
+  [N('d','Urea＋Ornithine','Arginase 缺陷','green'),N('e','Arginine','ASL 缺陷','teal'),N('f','Argininosuccinate','ASS 缺陷','teal')]
+],edges:[{from:'a',to:'b',label:'CPS1（NAGS 活化）',dir:'h'},{from:'b',to:'c',label:'OTC',dir:'h'},['c','f','ASS'],{from:'f',to:'e',label:'ASL',dir:'h'},{from:'e',to:'d',label:'Arginase',dir:'h'}]},
+uricacid:{rows:[
+  [N('a','Purines','飲食＋細胞代謝','violet'),N('b','Hypoxanthine','','teal'),N('c','Xanthine','','teal'),N('d','Uric acid','男 >7.0／女 >6.5 mg/dL','red')],
+  [N('e','XO 抑制劑','allopurinol（先驗 HLA-B*5801）／febuxostat','amber'),N('f','Rasburicase','尿酸→allantoin（水溶、易排）','green')],
+  [N('g','腎絲球過濾','自由過濾','blue'),N('h','PCT 回收','URAT1／OAT4（約 90%）','teal'),N('i','腎小管分泌','MRP4／NPT1／ABCG2','teal'),N('j','分泌後再吸收','淨 FEUA ≈10%','ink')]
+],edges:[{from:'a',to:'b',label:'代謝',dir:'h'},{from:'b',to:'c',label:'XO',dir:'h'},{from:'c',to:'d',label:'XO',dir:'h'},{from:'c',to:'e',label:'抑制點',dash:true},{from:'d',to:'f',label:'轉換',dash:true},['d','g','腎 handling'],{from:'g',to:'h',dir:'h'},{from:'h',to:'i',dir:'h'},{from:'i',to:'j',dir:'h'}]}
+};
+/* ══════════════ charts ══════════════ */
+function chartGFR(host){
+  const W=880,H=400,L=64,R=30,T=46,B=64;
+  const data=[[1,100],[2,40],[3,30],[4,20],[5,15],[7,10],[10,5]];
+  const cols=['#2e9e6b','#0f6e6b','#2e6fd8','#7c5cbf','#d98a1f','#c9403f','#8a2f2e'];
+  const svg=el('svg',{xmlns:NS,viewBox:`0 0 ${W} ${H}`,width:W,height:H,'font-family':FONT});
+  const pw=W-L-R,ph=H-T-B,bw=pw/data.length*0.56;
+  const Y=v=>T+ph*(1-v/100);
+  for(let g=0;g<=100;g+=20){
+    el('line',{x1:L,y1:Y(g),x2:W-R,y2:Y(g),stroke:'#e4e0d4','stroke-width':1},svg);
+    const t=el('text',{x:L-9,y:Y(g)+4,'font-size':11,fill:'#6b7a77','text-anchor':'end'},svg);t.textContent=g;
+  }
+  const yl=el('text',{x:16,y:T+ph/2,'font-size':12,fill:'#0b3c3a','font-weight':700,transform:`rotate(-90 16 ${T+ph/2})`,'text-anchor':'middle'},svg);yl.textContent='GFR（mL/min）';
+  const pts=[];
+  data.forEach((d,i)=>{
+    const cx=L+pw*(i+0.5)/data.length,x=cx-bw/2,y=Y(d[1]);
+    el('rect',{x,y,width:bw,height:T+ph-y,rx:6,fill:cols[i],opacity:.9},svg);
+    const v=el('text',{x:cx,y:y-8,'font-size':13,'font-weight':800,fill:cols[i],'text-anchor':'middle'},svg);v.textContent=d[1];
+    const c=el('text',{x:cx,y:T+ph+22,'font-size':12.5,'font-weight':700,fill:'#0b3c3a','text-anchor':'middle'},svg);c.textContent='Cr '+d[0];
+    pts.push([cx,y]);
+  });
+  el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:'#0b3c3a','stroke-width':1.6,'stroke-dasharray':'4 4',opacity:.55},svg);
+  const a1=el('text',{x:L+pw*0.36,y:T+16,'font-size':12.5,'font-weight':700,fill:'#c9403f'},svg);a1.textContent='Cr 1→2：GFR 100→40，一口氣失去 60%';
+  const a2=el('text',{x:L+pw*0.36,y:T+34,'font-size':12.5,'font-weight':700,fill:'#0f6e6b'},svg);a2.textContent='Cr 7→10：只剩 10→5——「Cr 翻倍才有意義」';
+  const xl=el('text',{x:W-R,y:H-14,'font-size':12,fill:'#6b7a77','text-anchor':'end'},svg);xl.textContent='血清 Cr（mg/dL）';
+  host.appendChild(svg);
+}
+function chartBiomarker(host){
+  const W=780,H=470,x0=110,x1=730,y0=34,y1=390,mx=(x0+x1)/2,my=(y0+y1)/2;
+  const svg=el('svg',{xmlns:NS,viewBox:`0 0 ${W} ${H}`,width:W,height:H,'font-family':FONT});
+  const quads=[
+    {x:x0,y:y0,w:mx-x0,h:my-y0,f:'#f0ebfa',s:'#7c5cbf',t:'Renal angina（subclinical AKI）',l:['功能（−）損傷（+）','Cr 未升但已有腎小管損傷','預後較差→積極保護腎臟']},
+    {x:mx,y:y0,w:x1-mx,h:my-y0,f:'#fbe9e7',s:'#c9403f',t:'ATN（structural AKI）',l:['功能（+）損傷（+）','結構性損傷＋功能下降','muddy brown casts']},
+    {x:x0,y:my,w:mx-x0,h:y1-my,f:'#e5f5ec',s:'#2e9e6b',t:'Non-AKI',l:['功能（−）損傷（−）','正常腎臟']},
+    {x:mx,y:my,w:x1-mx,h:y1-my,f:'#fdf3e0',s:'#d98a1f',t:'Prerenal（functional AKI）',l:['功能（+）損傷（−）','輸液反應佳','FENa <1%、FEUrea <35%']}
+  ];
+  quads.forEach(q=>{
+    el('rect',{x:q.x+5,y:q.y+5,width:q.w-10,height:q.h-10,rx:12,fill:q.f,stroke:q.s,'stroke-width':1.6},svg);
+    const t=el('text',{x:q.x+q.w/2,y:q.y+40,'font-size':14.5,'font-weight':800,fill:q.s,'text-anchor':'middle'},svg);t.textContent=q.t;
+    q.l.forEach((s,i)=>{const e=el('text',{x:q.x+q.w/2,y:q.y+66+i*20,'font-size':12,fill:'#0b3c3a','text-anchor':'middle'},svg);e.textContent=s;});
+  });
+  el('line',{x1:x0,y1:y1+8,x2:x1+14,y2:y1+8,stroke:'#0b3c3a','stroke-width':2,'marker-end':'url(#bmarw)'},svg);
+  const defs=el('defs',{},svg),mk=el('marker',{id:'bmarw',viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:7,markerHeight:7,orient:'auto'},defs);
+  el('path',{d:'M0,0 L10,5 L0,10 z',fill:'#0b3c3a'},mk);
+  el('line',{x1:x0-8,y1:y1,x2:x0-8,y2:y0-10,stroke:'#0b3c3a','stroke-width':2,'marker-end':'url(#bmarw)'},svg);
+  const xt=el('text',{x:(x0+x1)/2,y:y1+36,'font-size':13,'font-weight':800,fill:'#0b3c3a','text-anchor':'middle'},svg);xt.textContent='功能變化：血清 Cr（− → +）';
+  const yt=el('text',{x:30,y:(y0+y1)/2,'font-size':13,'font-weight':800,fill:'#0b3c3a','text-anchor':'middle',transform:`rotate(-90 30 ${(y0+y1)/2})`},svg);yt.textContent='結構損傷：NGAL／Cystatin C（− → +）';
+  const note=el('text',{x:x0,y:H-16,'font-size':12,'font-weight':700,fill:'#c9403f'},svg);note.textContent='三總數據：Cystatin C >0.8 mg/L＋urine NGAL/Cr = 200 → PPV 88%、NPV 90%';
+  host.appendChild(svg);
+}
+function chartTraj(host){
+  const W=950,H=430,L=58,R=240,T=36,B=56;
+  const svg=el('svg',{xmlns:NS,viewBox:`0 0 ${W} ${H}`,width:W,height:H,'font-family':FONT});
+  const pw=W-L-R,ph=H-T-B;
+  const X=t=>L+pw*t/10,Y=g=>T+ph*(1-g/120);
+  for(let g=0;g<=120;g+=30){
+    el('line',{x1:L,y1:Y(g),x2:L+pw,y2:Y(g),stroke:'#e4e0d4'},svg);
+    const t=el('text',{x:L-8,y:Y(g)+4,'font-size':11,fill:'#6b7a77','text-anchor':'end'},svg);t.textContent=g;
+  }
+  const yl=el('text',{x:16,y:T+ph/2,'font-size':12,'font-weight':700,fill:'#0b3c3a','text-anchor':'middle',transform:`rotate(-90 16 ${T+ph/2})`},svg);yl.textContent='eGFR';
+  const xl=el('text',{x:L+pw,y:H-16,'font-size':12,fill:'#6b7a77','text-anchor':'end'},svg);xl.textContent='時間 →（AKI 事件後追蹤）';
+  const series=[
+    {name:'Normal（預後最佳）',c:'#2e9e6b',dash:'',pts:[[0,112],[10,102]]},
+    {name:'Steady stable',c:'#0f6e6b',dash:'',pts:[[0,100],[3,98],[4,55],[5,70],[10,68]]},
+    {name:'Steady unstable',c:'#2e6fd8',dash:'7 5',pts:[[0,100],[3,97],[4,50],[6,95],[10,84]]},
+    {name:'Unsteady stable',c:'#d98a1f',dash:'',pts:[[0,92],[2,60],[3,74],[5,48],[6,64],[8,44],[10,54]]},
+    {name:'Unsteady unstable（最差）',c:'#c9403f',dash:'',pts:[[0,90],[1,68],[2,74],[3,45],[4,50],[5,25],[7,30],[8,12],[10,8]]}
+  ];
+  series.forEach((s,i)=>{
+    el('polyline',{points:s.pts.map(p=>`${X(p[0])},${Y(p[1])}`).join(' '),fill:'none',stroke:s.c,'stroke-width':i===4?3.2:2.4,'stroke-dasharray':s.dash,'stroke-linejoin':'round','stroke-linecap':'round'},svg);
+    s.pts.forEach(p=>el('circle',{cx:X(p[0]),cy:Y(p[1]),r:3,fill:s.c},svg));
+    const ly=T+22+i*30;
+    el('line',{x1:L+pw+16,y1:ly-4,x2:L+pw+44,y2:ly-4,stroke:s.c,'stroke-width':3,'stroke-dasharray':s.dash},svg);
+    const t=el('text',{x:L+pw+50,y:ly,'font-size':12,'font-weight':700,fill:s.c},svg);t.textContent=s.name;
+  });
+  const n1=el('text',{x:L+pw*0.62,y:Y(95)-12,'font-size':11.5,'font-weight':700,fill:'#2e6fd8'},svg);n1.textContent='假性恢復＝hyperfiltration（Cr 1.0→0.6）';
+  const n2=el('text',{x:L+pw*0.42,y:Y(48)-12,'font-size':11.5,'font-weight':700,fill:'#d98a1f'},svg);n2.textContent='反覆 AKI（unsteady）';
+  host.appendChild(svg);
+}
+const CHARTS={gfrcr:chartGFR,biomarker:chartBiomarker,akitraj:chartTraj};
+/* ══════════════ figure setup ══════════════ */
+document.querySelectorAll('figure.flowfig').forEach(fig=>{
+  const key=fig.dataset.flow||fig.dataset.chart;
+  const head=document.createElement('div');head.className='fhead';
+  const ft=document.createElement('span');ft.className='ft';ft.textContent=fig.dataset.ftitle||key;
+  const btns=document.createElement('div');btns.className='fbtns';
+  const bz=document.createElement('button');bz.className='fbtn';bz.textContent='放大';
+  const bd=document.createElement('button');bd.className='fbtn';bd.textContent='下載 SVG';
+  btns.append(bz,bd);head.append(ft,btns);
+  const body=document.createElement('div');body.className='fbody';
+  fig.insertBefore(body,fig.firstChild);fig.insertBefore(head,fig.firstChild);
+  let svg=null;
+  try{
+    if(fig.dataset.flow&&FLOWS[key])svg=drawFlow(body,FLOWS[key],key);
+    else if(fig.dataset.chart&&CHARTS[key]){CHARTS[key](body);svg=body.querySelector('svg');}
+  }catch(err){body.textContent='圖形載入失敗：'+err.message;}
+  if(!svg)return;
+  bz.addEventListener('click',()=>{
+    const mb=document.getElementById('modalbody');mb.innerHTML='';
+    const clone=svg.cloneNode(true);clone.removeAttribute('width');clone.removeAttribute('height');
+    mb.appendChild(clone);
+    document.querySelector('#modalbox .mhead b').textContent=fig.dataset.ftitle||'';
+    document.getElementById('modal').classList.add('open');
+    document.body.style.overflow='hidden';
+  });
+  bd.addEventListener('click',()=>{
+    const clone=svg.cloneNode(true);
+    clone.setAttribute('xmlns',NS);
+    const src='<?xml version="1.0" encoding="UTF-8"?>\n'+new XMLSerializer().serializeToString(clone);
+    const blob=new Blob([src],{type:'image/svg+xml;charset=utf-8'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=key+'.svg';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+  });
+});
+/* ══════════════ calculators ══════════════ */
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)?v:null;};
+const fmt=(v,d)=>v==null?'—':(Math.round(v*10**d)/10**d).toLocaleString('en-US',{maximumFractionDigits:d});
+function verdict(id,cls,txt){const e=$(id);e.className='verdict '+cls;e.textContent=txt;}
+function bind(ids,fn){ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',fn);e.addEventListener('change',fn);}});fn();}
+/* --- HD timing score --- */
+bind(['hd-cr','hd-sx','hd-act','hd-age','hd-cv','hd-poor'],()=>{
+  const cr=num('hd-cr'),age=num('hd-age');
+  const s1=cr==null?0:cr>=8?30:cr>=5?20:cr>=3?10:0;
+  const bonus=((age!=null&&(age<10||age>65))||$('hd-cv').checked||$('hd-poor').checked)?10:0;
+  const s2=parseInt($('hd-sx').value)+parseInt($('hd-act').value)+bonus;
+  const total=s1+s2;
+  $('hd-s1').textContent=s1;$('hd-s2').textContent=s2;$('hd-total').textContent=total;
+  if(cr==null)verdict('hd-verdict','na','請輸入 Cr');
+  else if(total>60)verdict('hd-verdict','bad','總分 >60：建議開始血液透析');
+  else if(total>=40)verdict('hd-verdict','warn','40–60 分：密切評估，準備透析');
+  else verdict('hd-verdict','ok','<40 分：暫可保守治療，持續追蹤');
+});
+/* --- acid-base --- */
+bind(['ac-na','ac-cl','ac-hco3','ac-alb','ac-una','ac-uk','ac-ucl','ac-uosm','ac-uun','ac-uglu'],()=>{
+  const na=num('ac-na'),cl=num('ac-cl'),hco3=num('ac-hco3'),alb=num('ac-alb')??4.5;
+  if(na==null||cl==null||hco3==null){verdict('ac-verdict','na','請輸入血清 Na/Cl/HCO3');return;}
+  const ag=na-cl-hco3,cag=ag+2.5*(4.5-alb);
+  $('ac-ag').textContent=fmt(ag,1);$('ac-cag').textContent=fmt(cag,1);
+  const dd=hco3<24?(cag-12)/(24-hco3):null;
+  $('ac-dd').textContent=fmt(dd,2);
+  const una=num('ac-una'),uk=num('ac-uk'),ucl=num('ac-ucl');
+  const uag=(una!=null&&uk!=null&&ucl!=null)?una+uk-ucl:null;
+  $('ac-uag').textContent=uag==null?'—':(uag<0?'−':'')+Math.abs(Math.round(uag));
+  const uosm=num('ac-uosm'),uun=num('ac-uun')||0,uglu=num('ac-uglu')||0;
+  let uog=null;
+  if(uosm!=null&&una!=null&&uk!=null){uog=uosm-(2*(una+uk)+uun/2.8+uglu/18);$('ac-uog').textContent=fmt(uog,0)+' / '+fmt(uog/2,0);}
+  else $('ac-uog').textContent='—';
+  if(cag>12){
+    let mix='Pure HAGMA';
+    if(dd!=null){if(dd<0.4)mix='合併 NAGMA 為主';else if(dd<0.8)mix='Mixed NAGMA＋HAGMA';else if(dd<=2)mix='Pure HAGMA';else mix='HAGMA＋代謝性鹼中毒';}
+    verdict('ac-verdict','bad','HAGMA（校正 AG '+fmt(cag,1)+'）：'+mix);
+  }else{
+    if(uag==null)verdict('ac-verdict','warn','NAGMA：請加尿液數據判別病因');
+    else if(uag<0)verdict('ac-verdict','ok','NAGMA＋UAG 陰性：NH4⁺ 排除正常→腸胃道失鹼（腹瀉）');
+    else if(uog!=null&&uog>400)verdict('ac-verdict','warn','UAG 陽性但 UOG >400：NH4⁺ 隨非 Cl 陰離子排出（甲苯/酮酸）');
+    else verdict('ac-verdict','bad','NAGMA＋UAG 陽性：腎性酸化缺陷（RTA／CKD）');
+  }
+});
+/* --- eGFR --- */
+bind(['eg-cr','eg-age','eg-wt','eg-sex'],()=>{
+  const cr=num('eg-cr'),age=num('eg-age'),wt=num('eg-wt'),f=$('eg-sex').value==='f';
+  if(cr==null||cr<=0||age==null){verdict('eg-verdict','na','請輸入 Cr 與年齡');return;}
+  const k=f?0.7:0.9,a=cr<=k?(f?-0.329:-0.411):-1.209;
+  const epi=(f?144:141)*Math.pow(cr/k,a)*Math.pow(0.993,age);
+  const mdrd=186*Math.pow(cr,-1.154)*Math.pow(age,-0.203)*(f?0.742:1);
+  const cg=wt!=null?(140-age)*wt*(f?0.85:1)/(72*cr):null;
+  $('eg-epi').textContent=fmt(epi,1);$('eg-mdrd').textContent=fmt(mdrd,1);$('eg-cg').textContent=fmt(cg,1);
+  const st=epi>=90?['G1','ok']:epi>=60?['G2','ok']:epi>=45?['G3a','warn']:epi>=30?['G3b','warn']:epi>=15?['G4','bad']:['G5','bad'];
+  verdict('eg-verdict',st[1],'CKD '+st[0]+'（eGFR '+fmt(epi,0)+'）'+(epi<15?'：評估透析準備':''));
+});
+/* --- FEX / TTKG --- */
+bind(['fe-pcr','fe-ucr','fe-pna','fe-una','fe-pk','fe-uk','fe-pmg','fe-umg','fe-pca','fe-uca','fe-pp','fe-up','fe-bun','fe-uun','fe-posm','fe-uosm'],()=>{
+  const pcr=num('fe-pcr'),ucr=num('fe-ucr');
+  if(pcr==null||ucr==null||ucr<=0){verdict('fe-verdict','na','請輸入血/尿 Cr');return;}
+  const fe=(u,p,corr)=>{const U=num(u),P=num(p);return(U==null||P==null||P<=0)?null:U*pcr/(P*ucr)*100/(corr||1);};
+  const fna=fe('fe-una','fe-pna'),furea=fe('fe-uun','fe-bun'),fk=fe('fe-uk','fe-pk'),
+        fmg=fe('fe-umg','fe-pmg',0.7),fca=fe('fe-uca','fe-pca',0.5),fp=fe('fe-up','fe-pp');
+  $('fe-rna').textContent=fmt(fna,2)+'%';$('fe-rurea').textContent=fmt(furea,1)+'%';
+  $('fe-rk').textContent=fmt(fk,1)+'%';$('fe-rmg').textContent=fmt(fmg,1)+'%';
+  $('fe-rca').textContent=fmt(fca,2)+'%';$('fe-rp').textContent=fmt(fp,1)+'%';
+  const pk=num('fe-pk'),uk=num('fe-uk'),posm=num('fe-posm'),uosm=num('fe-uosm'),una=num('fe-una');
+  let ttkg=null,ttNote='';
+  if(pk&&uk!=null&&posm&&uosm){ttkg=(uk/pk)/(uosm/posm);if(una==null||una<=25||uosm<posm)ttNote='（TTKG 前提未滿足，僅供參考）';}
+  $('fe-ttkg').textContent=fmt(ttkg,1);
+  if(fna==null){verdict('fe-verdict','na','請輸入血/尿 Na');return;}
+  let cls,txt;
+  if(fna<1&&(furea==null||furea<35)){cls='ok';txt='FENa <1%：Prerenal 傾向（容積不足）';}
+  else if(fna>2){cls='bad';txt='FENa >2%：ATN 傾向（腎小管損傷）';}
+  else{cls='warn';txt='FENa 1–2%：灰色地帶，合併 FEUrea 與尿沉渣判斷';}
+  if(ttkg!=null&&ttkg<3&&pk!=null&&pk<3.5)txt+='；低血鉀＋TTKG <3：腎外流失'+ttNote;
+  else if(ttNote)txt+=ttNote;
+  verdict('fe-verdict',cls,txt);
+});
+/* --- nPCR --- */
+bind(['np-uun','np-vol','np-wt','np-intake'],()=>{
+  const uun=num('np-uun'),vol=num('np-vol'),wt=num('np-wt'),intake=num('np-intake');
+  if(uun==null||vol==null){verdict('np-verdict','na','請輸入 UUN 與尿量');return;}
+  const g=uun*vol/100000,brk=g/0.16;
+  $('np-g').textContent=fmt(g,1);$('np-break').textContent=fmt(brk,1);
+  const dpi=wt!=null?6.25*(g+0.031*wt):null;
+  const npcr=wt!=null&&wt>0?6.25*(g/wt+0.031):null;
+  $('np-dpi').textContent=fmt(dpi,1);$('np-npcr').textContent=fmt(npcr,2);
+  if(intake==null){
+    if(npcr!=null&&npcr<0.8)verdict('np-verdict','warn','nPCR <0.8：蛋白攝取不足（死亡率相關）');
+    else verdict('np-verdict','na','輸入實際攝取以判斷異化/同化');
+  }else if(brk>intake*1.05)verdict('np-verdict','bad','Catabolism：裂解 '+fmt(brk,0)+' g > 攝取 '+fmt(intake,0)+' g');
+  else if(brk<intake*0.95)verdict('np-verdict','ok','Anabolism：裂解 '+fmt(brk,0)+' g < 攝取 '+fmt(intake,0)+' g');
+  else verdict('np-verdict','warn','接近平衡（steady state）');
+});
+/* --- sodium correction --- */
+function naModeLabels(){
+  const hyper=$('na-mode').value==='hyper';
+  $('na-deflbl').textContent=hyper?'自由水缺失（L）':'Na deficit（mmol）';
+  $('na-inflbl').textContent=hyper?'建議補水速率（mL/hr）':'3% NaCl（mL/hr）';
+  $('na-bollbl').textContent=hyper?'每日矯正上限':'急救 bolus 建議';
+}
+$('na-mode').addEventListener('change',()=>{
+  if($('na-mode').value==='hyper'){$('na-cur').value=168;$('na-tgt').value=143;$('na-wt').value=50;$('na-rate').value=0.5;}
+  else{$('na-cur').value=112;$('na-tgt').value=118;$('na-wt').value=60;$('na-rate').value=0.5;}
+});
+bind(['na-mode','na-cur','na-tgt','na-wt','na-tbw','na-rate'],()=>{
+  naModeLabels();
+  const hyper=$('na-mode').value==='hyper';
+  const cur=num('na-cur'),tgt=num('na-tgt'),wt=num('na-wt'),coef=parseFloat($('na-tbw').value),rate=num('na-rate');
+  if(cur==null||wt==null){verdict('na-verdict','na','請輸入血 Na 與體重');return;}
+  const tbw=wt*coef;$('na-tbwout').textContent=fmt(tbw,1);
+  if(hyper){
+    if(tgt==null||tgt>=cur){$('na-def').textContent='—';$('na-inf').textContent='—';$('na-bol').textContent='—';verdict('na-verdict','na','高血鈉：目標 Na 須低於目前 Na');return;}
+    const x=(cur-tgt)/tgt*tbw;$('na-def').textContent=fmt(x,2);
+    const hrs=rate&&rate>0?(cur-tgt)/rate:null;
+    $('na-inf').textContent=hrs?fmt(x*1000/hrs,0):'—';
+    $('na-bol').textContent='≤10–12 mmol/日';
+    if(rate!=null&&rate>0.5)verdict('na-verdict','bad','速率 >0.5 mmol/L/hr：過快，腦水腫風險');
+    else verdict('na-verdict','ok','速率 ≤0.5 mmol/L/hr：另加持續性流失，Q4H 追蹤血 Na');
+  }else{
+    if(tgt==null||tgt<=cur){$('na-def').textContent='—';$('na-inf').textContent='—';$('na-bol').textContent='—';verdict('na-verdict','na','低血鈉：目標 Na 須高於目前 Na');return;}
+    const def=tbw*(tgt-cur);$('na-def').textContent=fmt(def,0);
+    $('na-inf').textContent=rate!=null?fmt(wt*rate,0):'—';
+    $('na-bol').textContent=cur<120?'100 mL × 3':cur<130?'50 mL × 1':'監測即可';
+    if(tgt-cur>12)verdict('na-verdict','bad','單日目標上升 >12 mmol/L：超過安全上限');
+    else if(tgt-cur>8)verdict('na-verdict','warn','上升 8–12 mmol/L：ODS 高風險者應 ≤8');
+    else verdict('na-verdict','ok','目標上升 ≤8 mmol/L：安全範圍，Q2–4H 監測');
+  }
+});
+/* ══════════════ navigation ══════════════ */
+const CATCOL={admin:'#0f6e6b',urgent:'#c9403f',lyte:'#2e6fd8',gn:'#7c5cbf',dial:'#d98a1f',tox:'#2e9e6b'};
+const sections=[...document.querySelectorAll('section.topic')];
+const navlist=$('navlist'),emptyNode=navlist.querySelector('.empty');
+const navLinks=new Map();
+sections.forEach(sec=>{
+  const a=document.createElement('a');a.href='#'+sec.id;
+  const no=document.createElement('span');no.className='no';no.textContent=sec.id.slice(1);
+  const dot=document.createElement('span');dot.className='dot';dot.style.background=CATCOL[sec.dataset.cat]||'#0f6e6b';
+  const tx=document.createElement('span');tx.textContent=sec.dataset.title;
+  a.append(no,dot,tx);
+  navlist.insertBefore(a,emptyNode);
+  navLinks.set(sec.id,a);
+  a.addEventListener('click',()=>{closeDrawer();});
+});
+$('navq').addEventListener('input',()=>{
+  const q=$('navq').value.trim().toLowerCase();let hit=0;
+  sections.forEach(sec=>{
+    const hay=(sec.dataset.title+' '+sec.id+' '+sec.textContent).toLowerCase();
+    const show=!q||hay.includes(q);
+    navLinks.get(sec.id).style.display=show?'':'none';
+    if(show)hit++;
+  });
+  emptyNode.style.display=hit?'none':'block';
+});
+/* scrollspy + progress + totop */
+const totop=$('totop'),progress=$('progress');
+let ticking=false;
+function onScroll(){
+  if(ticking)return;ticking=true;
+  requestAnimationFrame(()=>{
+    ticking=false;
+    const doc=document.documentElement;
+    const max=doc.scrollHeight-innerHeight;
+    progress.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%';
+    totop.classList.toggle('show',scrollY>600);
+    let cur=sections[0];
+    for(const s of sections){if(s.getBoundingClientRect().top<=140)cur=s;else break;}
+    navLinks.forEach(a=>a.classList.remove('on'));
+    const a=navLinks.get(cur.id);
+    if(a){a.classList.add('on');
+      const r=a.getBoundingClientRect(),nr=navlist.getBoundingClientRect();
+      if(r.top<nr.top+10||r.bottom>nr.bottom-10)a.scrollIntoView({block:'nearest'});
+    }
+  });
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+totop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+/* reveal */
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px',threshold:0});
+  sections.forEach(s=>io.observe(s));
+}else sections.forEach(s=>s.classList.add('vis'));
+/* mobile drawer */
+const sidebar=$('sidebar'),scrim=$('scrim');
+function closeDrawer(){sidebar.classList.remove('open');scrim.classList.remove('show');}
+$('burger').addEventListener('click',()=>{sidebar.classList.toggle('open');scrim.classList.toggle('show',sidebar.classList.contains('open'));});
+scrim.addEventListener('click',closeDrawer);
+/* modal */
+const modal=$('modal');
+function closeModal(){modal.classList.remove('open');document.body.style.overflow='';}
+$('modalclose').addEventListener('click',closeModal);
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeDrawer();}});
+</script>
+</body>
+</html>
